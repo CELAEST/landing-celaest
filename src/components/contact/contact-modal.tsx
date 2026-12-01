@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { SUPPORT_EMAIL } from "@/lib/constants";
 import { buildContactFallbackBody, buildGmailComposeUrl } from "@/lib/contact";
+import { getUtmAttribution } from "@/lib/utm-attribution";
 import type { ContactModalPreset } from "./contact-context";
 
 interface ContactModalProps {
@@ -95,14 +96,25 @@ export function ContactModal({ isOpen, preset, onClose }: ContactModalProps) {
     });
 
   const trackEvent = (eventName: string, extra?: Record<string, string>) => {
-    const gtag = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
-    if (typeof gtag === "function") {
-      gtag("event", eventName, {
-        source: preset.source || "modal",
-        subject: subject.slice(0, 80),
-        ...extra,
-      });
+    const payload: Record<string, string> = {
+      ...Object.fromEntries(
+        Object.entries(getUtmAttribution()).filter((entry): entry is [string, string] =>
+          Boolean(entry[1]),
+        ),
+      ),
+      source: preset.source || "modal",
+      subject: subject.slice(0, 80),
+      ...extra,
+    };
+    const w = window as unknown as {
+      gtag?: (...args: unknown[]) => void;
+      dataLayer?: unknown[];
+    };
+    if (typeof w.gtag === "function") {
+      w.gtag("event", eventName, payload);
     }
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({ event: eventName, ...payload });
   };
 
   const handleCopyEmail = async () => {
@@ -152,6 +164,7 @@ export function ContactModal({ isOpen, preset, onClose }: ContactModalProps) {
       }
 
       trackEvent("cta_contact_submit");
+      trackEvent("generate_lead");
       setSubmitState("success");
     } catch {
       setSubmitState("error");

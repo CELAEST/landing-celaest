@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { Play, ExternalLink } from "lucide-react";
 
 interface SolutionVideoShowcaseProps {
+  id?: string;
   videoId: string;
   posterUrl?: string;
   eyebrow: string;
@@ -11,12 +12,14 @@ interface SolutionVideoShowcaseProps {
   description: string;
   playLabel: string;
   watchExternalLabel: string;
+  hideExternalLink?: boolean;
 }
 
 /**
  * Lightweight click-to-load 16:9 YouTube facade preserving 100/100 Performance & Best Practices.
  */
 export function SolutionVideoShowcase({
+  id,
   videoId,
   posterUrl,
   eyebrow,
@@ -24,14 +27,16 @@ export function SolutionVideoShowcase({
   description,
   playLabel,
   watchExternalLabel,
+  hideExternalLink = false,
 }: SolutionVideoShowcaseProps) {
   const [isLoaded, setIsLoaded] = useState(false);
   const thumbnailSrc = posterUrl || `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`;
 
   return (
     <section
+      id={id}
       aria-labelledby={`video-heading-${videoId}`}
-      className="py-12 sm:py-16 border-b border-[#24242b]"
+      className="py-12 sm:py-16 border-b border-[#24242b] scroll-mt-24"
     >
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
@@ -44,15 +49,17 @@ export function SolutionVideoShowcase({
           <p className="text-sm text-[#b4b3c0] mt-2 max-w-2xl">{description}</p>
         </div>
 
-        <a
-          href={`https://www.youtube.com/watch?v=${videoId}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#b4b3c0] hover:text-white border border-[#24242b] hover:border-purple-400/50 rounded-full px-4 py-2 transition-colors shrink-0 self-start md:self-auto"
-        >
-          <span>{watchExternalLabel}</span>
-          <ExternalLink className="w-3.5 h-3.5 text-[#a855f7]" aria-hidden="true" />
-        </a>
+        {!hideExternalLink && (
+          <a
+            href={`https://www.youtube.com/watch?v=${videoId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[#b4b3c0] hover:text-white border border-[#24242b] hover:border-purple-400/50 rounded-full px-4 py-2 transition-colors shrink-0 self-start md:self-auto"
+          >
+            <span>{watchExternalLabel}</span>
+            <ExternalLink className="w-3.5 h-3.5 text-[#a855f7]" aria-hidden="true" />
+          </a>
+        )}
       </div>
 
       <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-[#24242b] bg-[#08080c] shadow-[0_20px_60px_rgba(0,0,0,0.65)]">

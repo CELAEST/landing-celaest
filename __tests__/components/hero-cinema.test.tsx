@@ -44,14 +44,20 @@ describe("HeroSection & Editorial Cinema Video Stage", () => {
     expect(esCinemaKeys).toEqual(enCinemaKeys);
   });
 
-  it("opens Editorial Cinema stage on click with preload='none', toggles playback/mute, and closes on Escape", () => {
+  it("opens Editorial Cinema stage on click with preload='metadata', toggles playback/mute, and closes on Escape", () => {
     let pausedState = true;
-    const playSpy = vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(() => {
+    const playSpy = vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(function (
+      this: HTMLMediaElement,
+    ) {
       pausedState = false;
+      this.dispatchEvent(new Event("play"));
       return Promise.resolve();
     });
-    const pauseSpy = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {
+    const pauseSpy = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(function (
+      this: HTMLMediaElement,
+    ) {
       pausedState = true;
+      this.dispatchEvent(new Event("pause"));
     });
 
     const { container } = render(<HeroSection />);
@@ -67,7 +73,7 @@ describe("HeroSection & Editorial Cinema Video Stage", () => {
       configurable: true,
       get: () => pausedState,
     });
-    expect(video.getAttribute("preload")).toBe("none");
+    expect(video.getAttribute("preload")).toBe("metadata");
     expect(video.hasAttribute("playsinline") || video.playsInline).toBe(true);
     expect(container.querySelector(".intent-hero")).not.toHaveClass("is-cinema");
 

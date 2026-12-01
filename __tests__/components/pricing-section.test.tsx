@@ -44,20 +44,20 @@ describe("PricingSection & Geo-Pricing Alignment (Zero Discrepancy)", () => {
     const esEnterprise = DEFAULT_ES_PRICING.plans.find((p) => p.plan_code === "enterprise");
 
     expect(esStarter?.local_price_monthly).toBe(0);
-    expect(esPro?.local_price_monthly).toBe(73000);
-    expect(esPro?.local_price_yearly).toBe(720000);
-    expect(esEnterprise?.local_price_monthly).toBe(250000);
-    expect(esEnterprise?.local_price_yearly).toBe(2500000);
+    expect(esPro?.local_price_monthly).toBe(50000);
+    expect(esPro?.local_price_yearly).toBe(500000);
+    expect(esEnterprise?.local_price_monthly).toBe(170000);
+    expect(esEnterprise?.local_price_yearly).toBe(1700000);
 
     const enStarter = DEFAULT_EN_PRICING.plans.find((p) => p.plan_code === "starter");
     const enPro = DEFAULT_EN_PRICING.plans.find((p) => p.plan_code === "pro");
     const enEnterprise = DEFAULT_EN_PRICING.plans.find((p) => p.plan_code === "enterprise");
 
     expect(enStarter?.local_price_monthly).toBe(0);
-    expect(enPro?.local_price_monthly).toBe(29);
-    expect(enPro?.local_price_yearly).toBe(288);
-    expect(enEnterprise?.local_price_monthly).toBe(99);
-    expect(enEnterprise?.local_price_yearly).toBe(990);
+    expect(enPro?.local_price_monthly).toBe(19);
+    expect(enPro?.local_price_yearly).toBe(190);
+    expect(enEnterprise?.local_price_monthly).toBe(69);
+    expect(enEnterprise?.local_price_yearly).toBe(690);
   });
 
   it("maintains strict ES/EN pricing schema parity without legacy tier keys", () => {
@@ -68,7 +68,7 @@ describe("PricingSection & Geo-Pricing Alignment (Zero Discrepancy)", () => {
     expect(esMessages.pricing.plans.enterprise.price).toBe("99");
   });
 
-  it("renders Starter ($0 forever), Pro (73.000 COP / $29 USD), and Enterprise (250.000 COP / $99 USD) with real signup routes", () => {
+  it("renders Starter ($0 forever), Pro (50.000 COP / $19 USD), and Enterprise (170.000 COP / $69 USD) with real signup routes", () => {
     render(<PricingSection />);
 
     // Plan names and Starter free state
@@ -79,8 +79,8 @@ describe("PricingSection & Geo-Pricing Alignment (Zero Discrepancy)", () => {
     expect(screen.getByText("Sin tarjeta de crédito requerida")).toBeInTheDocument();
 
     // Exact Colombia monthly amounts
-    expect(screen.getByText("73.000")).toBeInTheDocument();
-    expect(screen.getByText("250.000")).toBeInTheDocument();
+    expect(screen.getByText("50.000")).toBeInTheDocument();
+    expect(screen.getByText("170.000")).toBeInTheDocument();
 
     // Real quotas strip
     expect(screen.getByText("100")).toBeInTheDocument();
@@ -99,8 +99,8 @@ describe("PricingSection & Geo-Pricing Alignment (Zero Discrepancy)", () => {
 
     // Switching to yearly keeps Starter at $0 and updates Pro/Enterprise to real CO yearly totals
     fireEvent.click(screen.getByRole("tab", { name: /Anual/i }));
-    expect(screen.getByText("720.000")).toBeInTheDocument();
-    expect(screen.getByText("2.500.000")).toBeInTheDocument();
+    expect(screen.getByText("500.000")).toBeInTheDocument();
+    expect(screen.getByText("1.700.000")).toBeInTheDocument();
     expect(screen.getByText("para siempre")).toBeInTheDocument();
     expect(ctaLinks[1].getAttribute("href")).toContain("plan=pro&billing_cycle=yearly");
     expect(ctaLinks[2].getAttribute("href")).toContain("plan=enterprise&billing_cycle=yearly");
@@ -112,11 +112,11 @@ describe("PricingSection & Geo-Pricing Alignment (Zero Discrepancy)", () => {
 
     expect(screen.getByText("forever")).toBeInTheDocument();
     expect(screen.getByText("No credit card required")).toBeInTheDocument();
-    expect(screen.getByText("29.00")).toBeInTheDocument();
-    expect(screen.getByText("99.00")).toBeInTheDocument();
+    expect(screen.getByText("19.00")).toBeInTheDocument();
+    expect(screen.getByText("69.00")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("tab", { name: /Yearly/i }));
-    expect(screen.getByText("288.00")).toBeInTheDocument();
-    expect(screen.getByText("990.00")).toBeInTheDocument();
+    expect(screen.getByText("190.00")).toBeInTheDocument();
+    expect(screen.getByText("690.00")).toBeInTheDocument();
   });
 });

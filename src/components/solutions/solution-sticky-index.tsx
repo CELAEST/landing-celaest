@@ -13,6 +13,9 @@ interface SolutionStickyIndexProps {
   sections: TocItem[];
   supportPrompt: string;
   contactLabel: string;
+  ctaHref?: string;
+  ctaLabel?: string;
+  ctaNode?: React.ReactNode;
 }
 
 /**
@@ -23,6 +26,9 @@ export function SolutionStickyIndex({
   sections,
   supportPrompt,
   contactLabel,
+  ctaHref,
+  ctaLabel,
+  ctaNode,
 }: SolutionStickyIndexProps) {
   return (
     <aside className="hidden lg:block w-[280px] shrink-0" aria-label={eyebrow}>
@@ -40,6 +46,16 @@ export function SolutionStickyIndex({
             </a>
           ))}
         </nav>
+
+        {ctaNode ||
+          (ctaHref && ctaLabel && (
+            <a
+              href={ctaHref}
+              className="mt-6 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white text-zinc-950 font-medium text-xs tracking-wide hover:bg-zinc-200 transition-colors"
+            >
+              {ctaLabel}
+            </a>
+          ))}
 
         <div className="legal-index-footer">
           <span>{supportPrompt}</span>

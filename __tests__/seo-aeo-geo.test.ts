@@ -85,10 +85,10 @@ describe("SEO, AEO & GEO Enterprise Suite", () => {
       expect(urls).toContain("https://celaest.com/es/guides/ia-privada-zero-training-empresas");
       expect(urls).toContain("https://celaest.com/en/guides/ingles-tecnico-entrevistas-ia");
       expect(urls).toContain("https://celaest.com/es/faq");
-      expect(urls).toHaveLength(34);
+      expect(urls).toHaveLength(32);
       expect(urls).toContain("https://celaest.com/en/faq");
-      expect(urls).toContain("https://celaest.com/llms.txt");
-      expect(urls).toContain("https://celaest.com/llms-full.txt");
+      expect(urls).not.toContain("https://celaest.com/llms.txt");
+      expect(urls).not.toContain("https://celaest.com/llms-full.txt");
 
       const homeEs = entries.find((e) => e.url === "https://celaest.com/es");
       expect(homeEs?.alternates?.languages?.["x-default"]).toBe("https://celaest.com/es");
@@ -240,8 +240,21 @@ describe("SEO, AEO & GEO Enterprise Suite", () => {
       );
 
       expect(faqSchema["@type"]).toBe("FAQPage");
+      expect(faqSchema["@id"]).toBe("https://celaest.com/es/faq#faqpage");
       expect(faqSchema.speakable).toBeDefined();
       expect((faqSchema.mainEntity as unknown[]).length).toBe(1);
+
+      const linguaFaqSchema = generateFAQSchema(
+        [
+          {
+            question: "¿Qué es CELAEST Lingua?",
+            answer: "Plataforma de inglés profesional con IA.",
+          },
+        ],
+        "es",
+        "/solutions/lingua",
+      );
+      expect(linguaFaqSchema["@id"]).toBe("https://celaest.com/es/solutions/lingua#faqpage");
     });
 
     it("generates BreadcrumbList schema with sequential positions", () => {
@@ -254,7 +267,7 @@ describe("SEO, AEO & GEO Enterprise Suite", () => {
       expect(items[1].position).toBe(2);
     });
 
-    it("generates Solution SoftwareApplication schema linked to #organization", () => {
+    it("generates Solution SoftwareApplication schema linked to #organization and #software graph", () => {
       const schema = generateSolutionSchema({
         locale: "es",
         slug: "lingua",
@@ -264,17 +277,29 @@ describe("SEO, AEO & GEO Enterprise Suite", () => {
       });
       expect(schema["@id"]).toBe("https://celaest.com/es/solutions/lingua#software");
       expect(schema.provider).toEqual({ "@id": "https://celaest.com/#organization" });
+      expect(schema.brand).toEqual({ "@id": "https://celaest.com/#organization" });
+      expect(schema.isPartOf).toEqual({ "@id": "https://celaest.com/#software" });
+      expect(schema.sameAs).toEqual(["https://lingua.celaest.com"]);
     });
 
-    it("generates TechArticle schema and valid bilingual RSS 2.0 feeds", () => {
+    it("generates TechArticle schema with normative GEO citations and valid bilingual RSS 2.0 feeds", () => {
       const article = generateTechArticleSchema({
         locale: "es",
         slug: "ia-privada-zero-training-empresas",
         headline: "IA Privada Zero-Training",
         description: "Guía empresarial.",
         datePublished: "2026-11-16",
+        keywords: ["Zero-Training AI", "AI Mesh"],
+        articleSection: "Arquitectura IA",
       });
       expect(article["@type"]).toBe("TechArticle");
+      expect(article.proficiencyLevel).toBe("Expert");
+      expect(article.about).toEqual([
+        { "@id": "https://celaest.com/#organization" },
+        { "@id": "https://celaest.com/#software" },
+      ]);
+      expect(Array.isArray(article.citation)).toBe(true);
+      expect((article.citation as unknown[]).length).toBeGreaterThanOrEqual(5);
       expect(article.author).toEqual({ "@id": "https://celaest.com/#organization" });
 
       const rssEs = buildGuidesRssFeed("es");
@@ -387,8 +412,8 @@ describe("SEO, AEO & GEO Enterprise Suite", () => {
 
       expect(llmsFullContent).toContain("Zero-Training");
       expect(llmsFullContent).toContain("Starter ($0 forever)");
-      expect(llmsFullContent).toContain("Pro ($29/mo");
-      expect(llmsFullContent).toContain("Enterprise ($99/mo");
+      expect(llmsFullContent).toContain("Pro ($19/mo");
+      expect(llmsFullContent).toContain("Enterprise ($69/mo");
     });
   });
 

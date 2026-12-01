@@ -1238,12 +1238,67 @@
           "simulador de entrevistas en inglés con IA",
           "fonética IPA y pronunciación con inteligencia artificial"
         ],
-        "badge": "SAAS EN PRODUCCIÓN · APRENDIZAJE BILINGÜE",
-        "title1": "CELAEST",
-        "title2": "Lingua.",
-        "subtitle": "La plataforma de adquisición de inglés profesional asistida por inteligencia artificial diseñada para ingenieros, ejecutivos, analistas y equipos que necesitan resultados reales en el trabajo.",
-        "ctaPrimary": "Activar CELAEST Lingua",
-        "ctaSecondary": "Ver Planes",
+        "badge": "CELAEST LINGUA · 15 DÍAS GRATIS SIN TARJETA",
+        "title1": "Habla inglés en entrevistas y reuniones",
+        "title2": "con un tutor IA en vivo.",
+        "subtitle": "Practica entrevistas técnicas, reuniones laborales y pronunciación fonética IPA desde tu navegador. Al crear tu cuenta activamos tus 15 días gratis automáticamente y entras directo a practicar.",
+        "ctaPrimary": "Probar 15 días gratis ahora",
+        "ctaSecondary": "Ver demo (1 min)",
+        "trialNote": "Sin tarjeta · Activación automática al iniciar sesión · Luego COP $28.000/mes ($7 USD)",
+        "metricsBadge": "RESULTADOS REALES EN TU NAVEGADOR",
+        "closingTitle": "Empieza a practicar hoy sin tarjeta",
+        "closingSubtitle": "Crea tu cuenta en 30 segundos, activamos tus 15 días gratis automáticamente y entras directo a CELAEST Lingua.",
+        "quickModal": {
+          "eyebrow": "15 DÍAS GRATIS · SIN TARJETA",
+          "title": "Empieza a practicar en CELAEST Lingua",
+          "subtitle": "Inicia sesión en 1 clic con Google para activar tus 15 días gratis automáticamente y entrar directo.",
+          "robotStatus": "Coach IA listo · 15 días gratis",
+          "robotBubble": "¡Hola! Practiquemos tu inglés real en 60 segundos.",
+          "highlights": [
+            "Voz en tiempo real",
+            "Simulador de entrevistas",
+            "Reading & Writing IA"
+          ],
+          "googleButton": "Continuar con Google",
+          "divider": "o si prefieres correo",
+          "loginButton": "Ir al login / registro con correo",
+          "footer": "Luego COP $28.000/mes ($7 USD) · Cancela cuando quieras",
+          "closeLabel": "Cerrar ventana"
+        },
+        "interactiveStage": {
+          "eyebrow": "PRUEBA INTERACTIVA · COACH IA",
+          "title": "Mira cómo te corrige al instante",
+          "tryCta": "Practicar esto con mi voz",
+          "scoreLabel": "Fluidez",
+          "youSaidLabel": "Tú dices",
+          "coachTipLabel": "Versión natural",
+          "scenarios": [
+            {
+              "id": "interview",
+              "tab": "Entrevista",
+              "youSaid": "I have 3 years working in software.",
+              "nativeUpgrade": "I've spent 3 years building software.",
+              "tip": "En entrevistas en inglés suena más natural usar 'spend + tiempo + -ing'.",
+              "score": "94%"
+            },
+            {
+              "id": "meeting",
+              "tab": "Reunión",
+              "youSaid": "Can we move the meeting for tomorrow?",
+              "nativeUpgrade": "Could we push the meeting to tomorrow?",
+              "tip": "Con clientes, 'push to' suena profesional, claro y respetuoso.",
+              "score": "91%"
+            },
+            {
+              "id": "travel",
+              "tab": "Viajes",
+              "youSaid": "I want a coffee without sugar please.",
+              "nativeUpgrade": "Could I get a black coffee, please?",
+              "tip": "Evita sonar directo de más con 'I want'; usa 'Could I get...' como nativo.",
+              "score": "96%"
+            }
+          ]
+        },
         "metrics": [
           { "value": "100%", "label": "En Navegador", "desc": "Windows, macOS, Linux, iOS y Android sin instalaciones." },
           { "value": "IPA", "label": "Fonética Precisa", "desc": "Transcripción fonética y traducción contextual instantánea." },
@@ -1280,6 +1335,10 @@
           {
             "question": "¿Mis audios o textos de práctica se usan para entrenar IAs públicas?",
             "answer": "No. Toda la inferencia de CELAEST Lingua corre sobre nuestra Malla IA B2B bajo políticas estrictas de Cero-Entrenamiento y cifrado TLS 1.3 / AES-256."
+          },
+          {
+            "question": "¿Cuánto cuesta CELAEST Lingua y cómo funcionan los 15 días gratis?",
+            "answer": "Puedes probar CELAEST Lingua 15 días completamente gratis sin tarjeta usando el código WELCOME (incluye 200 interacciones IA en la nube). Después, el acceso standalone cuesta COP $28.000/mes ($7 USD/mes), o también viene incluido dentro del plan Pro (COP $50.000/mes · $19 USD/mes)."
           }
         ]
       },

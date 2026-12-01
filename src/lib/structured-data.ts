@@ -127,13 +127,18 @@ export function generateWebSiteSchema(locale: string = "es"): Record<string, unk
   };
 }
 
-export function generateFAQSchema(faqs: FAQItem[], locale: string = "es"): Record<string, unknown> {
+export function generateFAQSchema(
+  faqs: FAQItem[],
+  locale: string = "es",
+  pagePath: string = "/faq",
+): Record<string, unknown> {
   const isEs = locale === "es";
+  const normalizedPath = pagePath.startsWith("/") ? pagePath : `/${pagePath}`;
 
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": `${SITE_URL}/${locale}/faq#faqpage`,
+    "@id": `${SITE_URL}/${locale}${normalizedPath}#faqpage`,
     inLanguage: isEs ? "es-CO" : "en-US",
     speakable: {
       "@type": "SpeakableSpecification",
@@ -273,6 +278,13 @@ export function generateSolutionSchema({
     inLanguage: locale === "es" ? "es-CO" : "en-US",
     url: `${SITE_URL}/${locale}/solutions/${slug}`,
     featureList,
+    isPartOf: {
+      "@id": `${SITE_URL}/#software`,
+    },
+    brand: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+    sameAs: slug === "lingua" ? ["https://lingua.celaest.com"] : ["https://dashboard.celaest.com"],
     provider: {
       "@id": `${SITE_URL}/#organization`,
     },
@@ -287,18 +299,55 @@ export function generateSolutionSchema({
   };
 }
 
+const NORMATIVE_GEO_CITATIONS = [
+  {
+    "@type": "CreativeWork",
+    name: "ISO/IEC 27001 Information Security Management",
+    url: "https://www.iso.org/standard/27001",
+  },
+  {
+    "@type": "CreativeWork",
+    name: "NIST AI Risk Management Framework (AI RMF 1.0)",
+    url: "https://www.nist.gov/itl/ai-risk-management-framework",
+  },
+  {
+    "@type": "CreativeWork",
+    name: "OWASP Top 10 for Large Language Model Applications",
+    url: "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+  },
+  {
+    "@type": "CreativeWork",
+    name: "EU General Data Protection Regulation (GDPR)",
+    url: "https://gdpr-info.eu/",
+  },
+  {
+    "@type": "CreativeWork",
+    name: "Ley Estatutaria 1581 de 2012 (Régimen General de Protección de Datos Personales - Colombia)",
+    url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=49981",
+  },
+  {
+    "@type": "CreativeWork",
+    name: "Common European Framework of Reference for Languages (CEFR)",
+    url: "https://www.coe.int/en/web/common-european-framework-reference-languages",
+  },
+];
+
 export function generateTechArticleSchema({
   locale,
   slug,
   headline,
   description,
   datePublished,
+  keywords,
+  articleSection,
 }: {
   locale: string;
   slug: string;
   headline: string;
   description: string;
   datePublished: string;
+  keywords?: string[];
+  articleSection?: string;
 }): Record<string, unknown> {
   const url = `${SITE_URL}/${locale}/guides/${slug}`;
   const banner =
@@ -313,15 +362,30 @@ export function generateTechArticleSchema({
     datePublished,
     dateModified: datePublished,
     inLanguage: locale === "es" ? "es-CO" : "en-US",
+    proficiencyLevel: "Expert",
+    ...(articleSection ? { articleSection } : {}),
+    ...(keywords && keywords.length > 0 ? { keywords: keywords.join(", ") } : {}),
     image: banner,
     url,
     mainEntityOfPage: url,
+    isPartOf: {
+      "@id": `${SITE_URL}/#website`,
+    },
+    about: [
+      {
+        "@id": `${SITE_URL}/#organization`,
+      },
+      {
+        "@id": `${SITE_URL}/#software`,
+      },
+    ],
     author: {
       "@id": `${SITE_URL}/#organization`,
     },
     publisher: {
       "@id": `${SITE_URL}/#organization`,
     },
+    citation: NORMATIVE_GEO_CITATIONS,
     speakable: {
       "@type": "SpeakableSpecification",
       cssSelector: ["h1", "h2", ".legal-section-lead"],

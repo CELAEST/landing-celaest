@@ -74,8 +74,10 @@ export default async function GuideDetailPage({ params }: PageProps) {
       headline: `${content.title} ${content.titleHighlight}`,
       description: content.description,
       datePublished: guide.publishedAt,
+      keywords: content.keywords,
+      articleSection: content.category,
     }),
-    generateFAQSchema(content.faqs, locale),
+    generateFAQSchema(content.faqs, locale, `/guides/${slug}`),
     generateBreadcrumbSchema([
       { name: tGlobalNav("home"), url: `${SITE_URL}/${locale}` },
       { name: tGuides("title1"), url: `${SITE_URL}/${locale}/guides` },

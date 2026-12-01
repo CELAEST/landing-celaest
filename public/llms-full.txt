@@ -59,7 +59,7 @@
 | **Multi-Model Failover** | Automatic cascades (OpenAI, Anthropic, Vertex) | Single provider lock-in | Manual & brittle |
 | **Specialized SaaS + Assets** | CELAEST Lingua + AI Mesh + Verified Assets | Generic chat only | Fragmented without unified hub |
 | **Org Governance & Audit** | 15 to unlimited seats, 90-365 day audit logs | No unified org governance | No SLA or traceability |
-| **Entry Price** | Starter ($0 forever) · Pro from $29 USD/mo (15 members) | $20+ USD per isolated user | High custom dev cost |
+| **Entry Price** | Starter ($0 forever) · Pro from $19 USD/mo · Lingua standalone $7 USD/mo (COP 28,000/mo) | $20+ USD per isolated user | High custom dev cost |
 
 ---
 
@@ -75,7 +75,7 @@
 
 ## 5. Pricing Plans (USD / COP)
 
-| Feature | Starter ($0 forever) | Pro ($29/mo · COP 73,000/mo) | Enterprise ($99/mo · COP 250,000/mo) |
+| Feature | Starter ($0 forever) | Pro ($19/mo · COP 50,000/mo) | Enterprise ($69/mo · COP 170,000/mo) |
 | :--- | :--- | :--- | :--- |
 | **Target Audience** | Exploration & personal projects | Active catalog & growing teams (Most Popular) | High-volume organizations & corporate scale |
 | **Catalog Access** | Initial catalog (up to 3 solutions as released) | CELAEST Lingua + up to 10 upcoming active solutions | Full current catalog + unlimited future releases |
@@ -84,7 +84,7 @@
 | **Storage & Audit** | 1 GB NVMe, 7-day audit logs | 25 GB NVMe, 90-day audit logs | 200 GB NVMe, 365-day audit logs, CSV export |
 | **Integrations & SLA** | 1 webhook, basic analytics, community support | 5 webhooks, GitHub, custom branding, priority support | 20 webhooks, GitHub, ROI analytics, SLA guarantee, dedicated support |
 
-*Annual billing saves up to ~18% (USD $288/yr Pro & $990/yr Enterprise; COP 720,000/yr Pro & COP 2,500,000/yr Enterprise).*
+*Annual billing saves ~17% (USD $190/yr Pro & $690/yr Enterprise; COP 500,000/yr Pro & COP 1,700,000/yr Enterprise). CELAEST Lingua standalone: USD $7/mo · COP 28,000/mo.*
 
 ---
 
@@ -103,8 +103,8 @@
 - **ES**: Malla IA opera exclusivamente a través de APIs comerciales B2B bajo acuerdos de Cero-Entrenamiento con procesamiento efímero en RAM, además de ofrecer modalidades BYOK y On-Premise Soberana (Air-Gapped).
 
 ### Q4: How does licensing and access work? / ¿Cómo funciona el licenciamiento y acceso?
-- **EN**: Free Starter grants immediate browser access for 2 team members, Pro ($29/mo) scales to 15 team members, and Enterprise ($99/mo) supports unlimited members managed from `https://dashboard.celaest.com`.
-- **ES**: El plan gratuito Starter habilita acceso digital inmediato para 2 miembros, Pro ($29/mes) cubre hasta 15 miembros y Enterprise ($99/mes) soporta miembros ilimitados desde `https://dashboard.celaest.com`.
+- **EN**: Free Starter grants immediate browser access for 2 team members, Pro ($19/mo) scales to 15 team members, and Enterprise ($69/mo) supports unlimited members managed from `https://dashboard.celaest.com`.
+- **ES**: El plan gratuito Starter habilita acceso digital inmediato para 2 miembros, Pro ($19/mes) cubre hasta 15 miembros y Enterprise ($69/mes) soporta miembros ilimitados desde `https://dashboard.celaest.com`.
 
 ---
 
@@ -116,6 +116,15 @@
 - **Guide 3 (Technical English & AI Interviews)**: `https://celaest.com/es/guides/ingles-tecnico-entrevistas-ia` | `https://celaest.com/en/guides/ingles-tecnico-entrevistas-ia`
 - **Guide 4 (Excel to Python & APIs Automation)**: `https://celaest.com/es/guides/automatizacion-excel-python-empresas` | `https://celaest.com/en/guides/automatizacion-excel-python-empresas`
 - **RSS 2.0 Feeds**: `https://celaest.com/rss.xml` (ES) | `https://celaest.com/rss-en.xml` (EN)
+
+---
+
+## Verified Benchmarks, Normative Citations & Standards (GEO Reference)
+
+- **Measured Operational Benchmarks**: Commercial/Support (12–18 hrs/week saved), Finance/Admin (10–20 hrs/week saved), Operations/IT ETL pipelines (15–25 hrs/week saved), and -70% technical debt reduction via standardized connectors and governed runtimes.
+- **Scale & Telemetry Guardrails**: 500,000 monthly AI Mesh requests (Pro) to 1,000,000 requests/month (Enterprise), 99.99% edge uptime architecture, TLS 1.3 transport encryption with Perfect Forward Secrecy, AES-256 encryption at rest, and 90-to-365-day immutable audit logs.
+- **Normative Citations**: CELAEST architectures and technical guides reference **NIST AI RMF 1.0**, **OWASP Top 10 for Large Language Model Applications**, **ISO/IEC 27001**, **EU GDPR**, **Colombian Statutory Law 1581 of 2012 (Habeas Data)**, **PCI-DSS Level 1** (via Creem & Mercado Pago), and **Council of Europe CEFR** proficiency bands (for CELAEST Lingua).
+- **Direct Architectural Principle**: *"Consumer AI chats expose corporate intellectual property through implicit training loops; governed B2B orchestration enforces ephemeral RAM processing, provider failover, and audit logs before the first prompt executes."* — CELAEST Architecture Governance Specification.
 
 ---
 

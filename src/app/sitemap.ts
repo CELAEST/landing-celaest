@@ -50,21 +50,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   }
 
-  // GEO (Generative Engine Optimization) knowledge documents for AI search crawlers
-  entries.push(
-    {
-      url: `${baseUrl}/llms.txt`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/llms-full.txt`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
-  );
-
   return entries;
 }

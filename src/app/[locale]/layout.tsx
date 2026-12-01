@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
 import { Analytics } from "@/components/analytics";
 import { ContactProvider } from "@/components/contact/contact-context";
@@ -15,17 +15,25 @@ import "@/styles/globals.css";
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  display: "optional",
-  preload: false,
+  display: "swap",
+  preload: true,
   fallback: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Arial", "sans-serif"],
 });
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-display",
-  display: "optional",
-  preload: false,
+  display: "swap",
+  preload: true,
   fallback: ["system-ui", "-apple-system", "Segoe UI", "Roboto", "Arial", "sans-serif"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+  preload: true,
+  fallback: ["ui-monospace", "SFMono-Regular", "Consolas", "monospace"],
 });
 
 export function generateStaticParams() {
@@ -169,7 +177,7 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
   return (
     <html
       lang={locale}
-      className={`${inter.variable} ${spaceGrotesk.variable}`}
+      className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
       style={{ backgroundColor: "#020202", colorScheme: "dark" }}
     >
       <head>
@@ -185,7 +193,10 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
                 'ad_personalization': 'denied'
               });
               gtag('js', new Date());
-              gtag('config', '${GA_MEASUREMENT_ID}', { anonymize_ip: true });
+              gtag('config', '${GA_MEASUREMENT_ID}', {
+                anonymize_ip: true,
+                linker: { domains: ['celaest.com', 'dashboard.celaest.com', 'lingua.celaest.com'] }
+              });
               gtag('config', '${GOOGLE_TAG_ID}');
             `,
           }}

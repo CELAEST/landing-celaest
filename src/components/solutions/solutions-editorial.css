@@ -29,11 +29,12 @@
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  font-family: monospace;
+  font-family: var(--font-mono), ui-monospace, Consolas, monospace;
   font-size: 11px;
-  color: #a78bfa;
+  font-weight: 600;
+  color: #c4b5fd;
   text-transform: uppercase;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.2em;
   margin-bottom: 18px;
 }
 
@@ -44,30 +45,30 @@
 }
 
 .sol-editorial-title {
-  font-family: var(--font-display), "Geist Sans", system-ui, sans-serif;
+  font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
   font-size: clamp(34px, 4.4vw, 58px);
-  line-height: 1.1;
-  letter-spacing: -1.5px;
-  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 700;
   color: #ffffff;
   margin: 0 0 18px;
   text-align: center;
 }
 
 .sol-editorial-title em {
-  color: #a9a8b5;
+  color: #c4b5fd;
   font-style: normal;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .sol-editorial-subtitle {
-  color: #9998a2;
+  color: #c2c1d0;
   font-size: 17px;
-  line-height: 1.5;
-  letter-spacing: -0.25px;
+  line-height: 1.6;
+  letter-spacing: -0.015em;
   max-width: 720px;
   margin: 0 auto 28px;
-  font-weight: 300;
+  font-weight: 400;
   text-align: center;
 }
 
@@ -115,7 +116,7 @@
 }
 
 .sol-pillar-num {
-  font-family: monospace;
+  font-family: var(--font-mono), ui-monospace, Consolas, monospace;
   font-size: 16px;
   font-weight: 700;
   color: #a855f7;
@@ -129,36 +130,36 @@
 }
 
 .sol-pillar-tag {
-  font-family: monospace;
+  font-family: var(--font-mono), ui-monospace, Consolas, monospace;
   font-size: 10px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #9a9aa6;
+  color: #b4b3c4;
   margin-left: auto;
 }
 
 .sol-pillar-title {
-  font-family: var(--font-display), system-ui, sans-serif;
+  font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
   font-size: 24px;
-  font-weight: 600;
-  letter-spacing: -0.6px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   color: #ffffff;
   margin-bottom: 8px;
 }
 
 .sol-pillar-headline {
-  font-size: 14.5px;
+  font-size: 15px;
   color: #c4b5fd;
-  font-weight: 400;
+  font-weight: 500;
   margin-bottom: 12px;
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 .sol-pillar-desc {
-  font-size: 14px;
-  color: #8e8b98;
+  font-size: 14.5px;
+  color: #b4b3c4;
   line-height: 1.6;
-  font-weight: 300;
+  font-weight: 400;
   margin-bottom: 20px;
 }
 
@@ -176,14 +177,14 @@
   align-items: baseline;
   gap: 10px;
   font-size: 13.5px;
-  color: #a9a8b5;
+  color: #c4c3d2;
   line-height: 1.5;
-  font-weight: 300;
+  font-weight: 400;
 }
 
 .sol-pillar-point .dash {
   color: #a855f7;
-  font-family: monospace;
+  font-family: var(--font-mono), ui-monospace, Consolas, monospace;
   flex-shrink: 0;
 }
 
@@ -191,7 +192,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: monospace;
+  font-family: var(--font-mono), ui-monospace, Consolas, monospace;
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -285,12 +286,12 @@
 
 .sol-table th {
   padding: 18px 20px;
-  font-family: monospace;
+  font-family: var(--font-mono), ui-monospace, Consolas, monospace;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #9a9aa6;
+  color: #b4b3c4;
   border-bottom: 1px solid #24242b;
 }
 
@@ -302,8 +303,8 @@
 .sol-table td {
   padding: 18px 20px;
   font-size: 14px;
-  color: #8e8b98;
-  font-weight: 300;
+  color: #b4b3c4;
+  font-weight: 400;
   border-bottom: 1px solid #1b1b22;
 }
 
@@ -456,5 +457,31 @@
 
   .sol-table td.feature-col::before {
     color: #a855f7;
+  }
+}
+
+@keyframes linguaFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes linguaWave {
+  0%, 100% { transform: scaleY(0.35); opacity: 0.55; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+.lingua-robot-float {
+  animation: linguaFloat 4.5s ease-in-out infinite;
+}
+
+.lingua-wave-bar {
+  animation: linguaWave 1.15s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lingua-robot-float,
+  .lingua-wave-bar {
+    animation: none;
   }
 }

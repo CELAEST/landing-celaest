@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import Clarity from "@microsoft/clarity";
 import { CLARITY_PROJECT_ID, GA_MEASUREMENT_ID, GOOGLE_TAG_ID } from "@/lib/constants";
 import { resolveClickConversionEvent } from "@/lib/analytics-events";
+import { captureUtmAttribution, getUtmAttribution } from "@/lib/utm-attribution";
 
 type GtagFn = (command: string, eventName: string, params?: Record<string, string>) => void;
 
@@ -14,7 +15,7 @@ function injectDeferredTelemetry() {
   if (localStorage.getItem("celaest_cookie_consent") === "essential") return;
   scriptsInjected = true;
 
-  if (GA_MEASUREMENT_ID) {
+  if (!GOOGLE_TAG_ID && GA_MEASUREMENT_ID) {
     const gaScript = document.createElement("script");
     gaScript.async = true;
     gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
@@ -22,6 +23,12 @@ function injectDeferredTelemetry() {
   }
 
   if (GOOGLE_TAG_ID) {
+    const w = window as unknown as { dataLayer?: unknown[] };
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({
+      "gtm.start": Date.now(),
+      event: "gtm.js",
+    });
     const gtmScript = document.createElement("script");
     gtmScript.async = true;
     gtmScript.src = `https://www.googletagmanager.com/gtm.js?id=${GOOGLE_TAG_ID}`;
@@ -39,6 +46,8 @@ function injectDeferredTelemetry() {
 
 export function Analytics() {
   useEffect(() => {
+    captureUtmAttribution();
+
     const triggerEvents = [
       "pointermove",
       "pointerdown",
@@ -61,6 +70,9 @@ export function Analytics() {
       });
     }
 
+    // Fallback after initial paint so Meta Pixel & GTM still capture ad clicks without mouse movement
+    const fallbackTimer = window.setTimeout(onFirstInteraction, 1500);
+
     const handleDocumentClick = (event: MouseEvent) => {
       if (localStorage.getItem("celaest_cookie_consent") === "essential") return;
       injectDeferredTelemetry();
@@ -77,7 +89,10 @@ export function Analytics() {
 
       const gtag = (window as unknown as { gtag?: GtagFn }).gtag;
       if (typeof gtag === "function") {
-        gtag("event", payload.name, payload.params);
+        gtag("event", payload.name, {
+          ...getUtmAttribution(),
+          ...payload.params,
+        });
       }
 
       if (CLARITY_PROJECT_ID) {
@@ -91,6 +106,7 @@ export function Analytics() {
 
     document.addEventListener("click", handleDocumentClick, { passive: true });
     return () => {
+      window.clearTimeout(fallbackTimer);
       for (const evt of triggerEvents) {
         window.removeEventListener(evt, onFirstInteraction);
       }

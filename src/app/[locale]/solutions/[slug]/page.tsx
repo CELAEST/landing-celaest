@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { SITE_URL, DASHBOARD_URL } from "@/lib/constants";
 import { buildPageMetadata } from "@/lib/seo";
+import { getAllGuides, getLocalizedGuideContent } from "@/lib/guides";
 import {
   generateAutomationCatalogSchema,
   generateBreadcrumbSchema,
@@ -19,6 +20,11 @@ import { SolutionMetricsBand } from "@/components/solutions/solution-metrics-ban
 import { SolutionVideoShowcase } from "@/components/solutions/solution-video-showcase";
 import { SolutionStickyIndex } from "@/components/solutions/solution-sticky-index";
 import { SolutionFaqList } from "@/components/solutions/solution-faq-list";
+import {
+  LinguaQuickStartProvider,
+  LinguaQuickStartTrigger,
+  type LinguaQuickModalCopy,
+} from "@/components/solutions/lingua-quick-start-modal";
 
 const SOLUTION_SLUGS = ["lingua", "ai-mesh", "automation"] as const;
 type SolutionSlug = (typeof SOLUTION_SLUGS)[number];
@@ -33,6 +39,11 @@ interface SolutionDetailContent {
   subtitle: string;
   ctaPrimary: string;
   ctaSecondary: string;
+  trialNote?: string;
+  metricsBadge?: string;
+  closingTitle?: string;
+  closingSubtitle?: string;
+  quickModal?: LinguaQuickModalCopy;
   metrics: Array<{ value: string; label: string; desc: string }>;
   capabilitiesTitle: string;
   capabilities: Array<{ title: string; description: string }>;
@@ -76,11 +87,19 @@ export default async function SolutionDetailPage({ params }: PageProps) {
   const tNav = await getTranslations({ locale, namespace: "solutions.nav" });
   const tGlobalNav = await getTranslations({ locale, namespace: "nav" });
   const tHub = await getTranslations({ locale, namespace: "solutions.hub" });
+  const tGuides = await getTranslations({ locale, namespace: "solutions.guides" });
   const tFaq = await getTranslations({ locale, namespace: "faq" });
   const tItems = await getTranslations({ locale, namespace: "solutions.items" });
 
   const item = tItems.raw(slug) as SolutionDetailContent;
   const fullName = `${item.title1} ${item.title2}`.replace(/\.$/, "");
+  const isLingua = slug === "lingua";
+  const primaryHref = isLingua
+    ? `${DASHBOARD_URL}/?mode=signup&product=lingua&coupon=WELCOME`
+    : `${DASHBOARD_URL}/?mode=signup`;
+  const googleHref = `${DASHBOARD_URL}/?mode=signup&product=lingua&coupon=WELCOME&provider=google`;
+  const useQuickModal = Boolean(isLingua && item.quickModal);
+  const relatedGuides = getAllGuides().filter((g) => g.targetSolution === slug);
 
   const tabLabels = {
     overview: tNav("tabOverview"),
@@ -124,7 +143,7 @@ export default async function SolutionDetailPage({ params }: PageProps) {
           }),
         ]
       : []),
-    generateFAQSchema(item.faqs, locale),
+    generateFAQSchema(item.faqs, locale, `/solutions/${slug}`),
     generateBreadcrumbSchema([
       { name: tGlobalNav("home"), url: `${SITE_URL}/${locale}` },
       { name: tHub("title1"), url: `${SITE_URL}/${locale}/solutions` },
@@ -132,49 +151,101 @@ export default async function SolutionDetailPage({ params }: PageProps) {
     ]),
   ];
 
-  return (
-    <SolutionShell backLabel={tNav("backToHome")} tabLabels={tabLabels} schemas={schemas}>
-      <header className="sol-editorial-header">
-        <div className="sol-editorial-eyebrow">
-          <span className="rule" />
-          <span>{item.badge}</span>
-          <span className="rule" />
-        </div>
+  const pageContent = (
+    <SolutionShell
+      backLabel={tNav("backToHome")}
+      tabLabels={isLingua ? undefined : tabLabels}
+      schemas={schemas}
+    >
+      {isLingua ? (
+        <header className="-mt-6 sm:-mt-10 mx-auto max-w-3xl text-center flex flex-col items-center pb-14 border-b border-white/[0.08]">
+          <div className="relative h-60 w-60 sm:h-72 sm:w-72 lg:h-80 lg:w-80 flex items-center justify-center mb-3">
+            <div className="absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(167,139,250,0.24),transparent_70%)] blur-2xl" />
+            <img
+              src="/images/lingua-robot.webp"
+              alt="CELAEST Lingua"
+              className="lingua-robot-float relative z-10 h-full w-full object-contain drop-shadow-[0_24px_48px_rgba(0,0,0,0.75)]"
+            />
+          </div>
 
-        <h1 className="sol-editorial-title">
-          <span>{item.title1} </span>
-          <em>{item.title2}</em>
-        </h1>
+          <span className="font-mono text-[11px] uppercase tracking-[0.26em] text-purple-300 mb-4">
+            {item.badge}
+          </span>
 
-        <p className="sol-editorial-subtitle">{item.subtitle}</p>
+          <h1 className="font-display text-4xl sm:text-6xl font-semibold tracking-[-0.03em] leading-[1.06] text-white">
+            <span>{item.title1} </span>
+            <span className="font-normal text-zinc-400">{item.title2}</span>
+          </h1>
 
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <a
-            href={`${DASHBOARD_URL}/?mode=signup`}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-zinc-950 font-medium text-sm hover:bg-zinc-200 transition-colors"
-          >
-            <span>{item.ctaPrimary}</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
-          <Link
-            href="/#pricing"
-            prefetch={false}
-            className="inline-flex items-center px-6 py-3 rounded-full border border-[#24242b] text-zinc-200 font-medium text-sm hover:border-purple-400/50 hover:text-white transition-colors"
-          >
-            {item.ctaSecondary}
-          </Link>
-        </div>
-      </header>
+          <p className="mt-5 text-base sm:text-lg text-zinc-300 max-w-xl leading-relaxed">
+            {item.subtitle}
+          </p>
 
-      <SolutionMetricsBand
-        badge={item.badge}
-        lead1={tNav("impactLead1")}
-        lead2={tNav("impactLead2")}
-        metrics={item.metrics}
-      />
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            {useQuickModal ? (
+              <LinguaQuickStartTrigger className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors cursor-pointer">
+                <span>{item.ctaPrimary}</span>
+                <ArrowRight className="w-4 h-4" />
+              </LinguaQuickStartTrigger>
+            ) : (
+              <a
+                href={primaryHref}
+                className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors"
+              >
+                <span>{item.ctaPrimary}</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+            )}
+            <a
+              href="#lingua-demo"
+              className="px-4 py-3 text-sm text-zinc-400 hover:text-white transition-colors"
+            >
+              {item.ctaSecondary} →
+            </a>
+          </div>
 
-      {slug === "lingua" && (
+          {item.trialNote && <p className="mt-4 text-xs text-zinc-500">{item.trialNote}</p>}
+        </header>
+      ) : (
+        <header className="sol-editorial-header">
+          <div className="sol-editorial-eyebrow">
+            <span className="rule" />
+            <span>{item.badge}</span>
+            <span className="rule" />
+          </div>
+
+          <h1 className="sol-editorial-title">
+            <span>{item.title1} </span>
+            <em>{item.title2}</em>
+          </h1>
+
+          <p className="sol-editorial-subtitle">{item.subtitle}</p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3 w-full max-w-md sm:max-w-none mx-auto">
+            <a
+              href={primaryHref}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-white text-zinc-950 font-semibold text-sm hover:bg-zinc-200 transition-colors"
+            >
+              <span>{item.ctaPrimary}</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
+            <Link
+              href="/#pricing"
+              prefetch={false}
+              className="w-full sm:w-auto inline-flex items-center justify-center px-6 py-3.5 rounded-full border border-[#24242b] text-zinc-200 font-medium text-sm hover:border-purple-400/50 hover:text-white transition-colors"
+            >
+              {item.ctaSecondary}
+            </Link>
+          </div>
+          {item.trialNote && (
+            <p className="mt-4 text-xs font-mono text-zinc-300 tracking-wide">{item.trialNote}</p>
+          )}
+        </header>
+      )}
+
+      {isLingua && (
         <SolutionVideoShowcase
+          id="lingua-demo"
           videoId="P6eigqaFWB0"
           posterUrl="/images/lingua-video-thumbnail.webp"
           eyebrow={tNav("linguaVideoEyebrow")}
@@ -182,8 +253,16 @@ export default async function SolutionDetailPage({ params }: PageProps) {
           description={tNav("linguaVideoDescription")}
           playLabel={tNav("linguaVideoPlay")}
           watchExternalLabel={tNav("linguaVideoWatchExternal")}
+          hideExternalLink
         />
       )}
+
+      <SolutionMetricsBand
+        badge={item.metricsBadge || item.badge}
+        lead1={tNav("impactLead1")}
+        lead2={tNav("impactLead2")}
+        metrics={item.metrics}
+      />
 
       <div className="legal-editorial-grid pt-4">
         <div className="w-full">
@@ -220,6 +299,85 @@ export default async function SolutionDetailPage({ params }: PageProps) {
             questionPrefix={tNav("faqPrefix")}
             faqs={item.faqs}
           />
+
+          {item.closingTitle && (
+            <section className="mt-12 rounded-3xl border border-white/[0.09] bg-[#07070b] p-7 sm:p-10 text-center">
+              {isLingua && (
+                <div className="relative mx-auto mb-4 h-20 w-20 flex items-center justify-center">
+                  <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(167,139,250,0.25),transparent_70%)] blur-md" />
+                  <img
+                    src="/images/lingua-robot.webp"
+                    alt="CELAEST Lingua"
+                    className="lingua-robot-float relative z-10 h-20 w-20 object-contain"
+                  />
+                </div>
+              )}
+              <h2 className="font-display text-2xl sm:text-3xl font-semibold text-white tracking-tight">
+                {item.closingTitle}
+              </h2>
+              {item.closingSubtitle && (
+                <p className="mt-3 text-sm sm:text-base text-zinc-400 max-w-xl mx-auto leading-relaxed">
+                  {item.closingSubtitle}
+                </p>
+              )}
+              <div className="mt-6 flex justify-center">
+                {useQuickModal ? (
+                  <LinguaQuickStartTrigger className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-zinc-950 font-semibold text-sm hover:bg-zinc-200 transition-colors cursor-pointer">
+                    <span>{item.ctaPrimary}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </LinguaQuickStartTrigger>
+                ) : (
+                  <a
+                    href={primaryHref}
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white text-zinc-950 font-semibold text-sm hover:bg-zinc-200 transition-colors"
+                  >
+                    <span>{item.ctaPrimary}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                )}
+              </div>
+              {item.trialNote && <p className="mt-4 text-xs text-zinc-500">{item.trialNote}</p>}
+            </section>
+          )}
+
+          {relatedGuides.length > 0 && (
+            <section className="mt-14 pt-10 border-t border-[#24242b]">
+              <div className="mb-6">
+                <h2 className="sol-section-heading">
+                  {tGuides("title1")} <em>{tGuides("title2")}</em>
+                </h2>
+              </div>
+              <div className="grid gap-4 sm:grid-cols-2">
+                {relatedGuides.map((guide) => {
+                  const guideContent = getLocalizedGuideContent(guide, locale);
+                  return (
+                    <Link
+                      key={guide.slug}
+                      href={`/guides/${guide.slug}`}
+                      className="group flex flex-col justify-between rounded-2xl border border-[#24242b] bg-[#0a0a0e]/70 p-5 transition-colors hover:border-purple-400/50"
+                    >
+                      <div>
+                        <span className="font-mono text-[11px] uppercase tracking-widest text-[#a855f7] block mb-2">
+                          {guideContent.category} ·{" "}
+                          {tGuides("minRead", { minutes: guide.readMinutes })}
+                        </span>
+                        <h3 className="text-base font-medium text-white group-hover:text-purple-300 transition-colors mb-2">
+                          {guideContent.title} {guideContent.titleHighlight}
+                        </h3>
+                        <p className="text-sm text-[#a9a8b5] line-clamp-2 mb-4">
+                          {guideContent.description}
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center gap-2 text-xs font-medium text-white group-hover:text-purple-300">
+                        <span>{tGuides("readGuide")}</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+          )}
         </div>
 
         <SolutionStickyIndex
@@ -227,8 +385,31 @@ export default async function SolutionDetailPage({ params }: PageProps) {
           sections={tocSections}
           supportPrompt={tNav("supportPrompt")}
           contactLabel={tFaq("contactSupport")}
+          ctaHref={isLingua ? primaryHref : undefined}
+          ctaLabel={isLingua ? item.ctaPrimary : undefined}
+          ctaNode={
+            useQuickModal ? (
+              <LinguaQuickStartTrigger className="mt-6 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white text-zinc-950 font-medium text-xs tracking-wide hover:bg-zinc-200 transition-colors cursor-pointer">
+                {item.ctaPrimary}
+              </LinguaQuickStartTrigger>
+            ) : undefined
+          }
         />
       </div>
     </SolutionShell>
   );
+
+  if (useQuickModal && item.quickModal) {
+    return (
+      <LinguaQuickStartProvider
+        copy={item.quickModal}
+        googleHref={googleHref}
+        loginHref={primaryHref}
+      >
+        {pageContent}
+      </LinguaQuickStartProvider>
+    );
+  }
+
+  return pageContent;
 }

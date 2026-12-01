@@ -1238,12 +1238,67 @@
           "AI English interview simulator",
           "IPA phonetics and AI pronunciation coaching"
         ],
-        "badge": "LIVE SAAS · BILINGUAL ACQUISITION",
-        "title1": "CELAEST",
-        "title2": "Lingua.",
-        "subtitle": "The AI-assisted professional English acquisition platform built for engineers, executives, analysts, and global teams who need workplace fluency.",
-        "ctaPrimary": "Activate CELAEST Lingua",
-        "ctaSecondary": "View Pricing",
+        "badge": "CELAEST LINGUA · 15 DAYS FREE · NO CARD",
+        "title1": "Speak English in interviews and meetings",
+        "title2": "with a live AI voice coach.",
+        "subtitle": "Practice technical interviews, workplace meetings, and IPA pronunciation straight in your browser. Sign up and we automatically activate your 15-day free trial and open Lingua right away.",
+        "ctaPrimary": "Start 15-Day Free Trial",
+        "ctaSecondary": "Watch Demo (1 min)",
+        "trialNote": "No card required · Auto-activated on sign up · Then $7 USD/mo (COP $28,000/mo)",
+        "metricsBadge": "BUILT FOR DAILY WORKPLACE FLUENCY",
+        "closingTitle": "Start practicing today with no credit card",
+        "closingSubtitle": "Create your account in 30 seconds, get your 15-day free trial activated automatically, and jump straight into CELAEST Lingua.",
+        "quickModal": {
+          "eyebrow": "15 DAYS FREE · NO CARD REQUIRED",
+          "title": "Start practicing on CELAEST Lingua",
+          "subtitle": "Sign in with Google in 1 click to auto-activate your 15-day free trial and jump straight in.",
+          "robotStatus": "AI Coach ready · 15 days free",
+          "robotBubble": "Hi! Let's practice real English in 60 seconds.",
+          "highlights": [
+            "Real-time voice",
+            "Interview simulator",
+            "AI Reading & Writing"
+          ],
+          "googleButton": "Continue with Google",
+          "divider": "or use email instead",
+          "loginButton": "Go to email login / sign up",
+          "footer": "Then $7 USD/mo (COP $28,000/mo) · Cancel anytime",
+          "closeLabel": "Close modal"
+        },
+        "interactiveStage": {
+          "eyebrow": "INTERACTIVE PREVIEW · AI COACH",
+          "title": "See how your AI Coach corrects you live",
+          "tryCta": "Practice this with my voice",
+          "scoreLabel": "Fluency",
+          "youSaidLabel": "You say",
+          "coachTipLabel": "Native upgrade",
+          "scenarios": [
+            {
+              "id": "interview",
+              "tab": "Interview",
+              "youSaid": "I have 3 years working in software.",
+              "nativeUpgrade": "I've spent 3 years building software.",
+              "tip": "In tech interviews, 'spent + time + -ing' sounds confident and natural.",
+              "score": "94%"
+            },
+            {
+              "id": "meeting",
+              "tab": "Client Call",
+              "youSaid": "Can we move the meeting for tomorrow?",
+              "nativeUpgrade": "Could we push the meeting to tomorrow?",
+              "tip": "With clients, 'push to' sounds polished, collaborative, and clear.",
+              "score": "91%"
+            },
+            {
+              "id": "travel",
+              "tab": "Everyday",
+              "youSaid": "I want a coffee without sugar please.",
+              "nativeUpgrade": "Could I get a black coffee, please?",
+              "tip": "Skip blunt 'I want' requests — 'Could I get...' sounds effortlessly fluent.",
+              "score": "96%"
+            }
+          ]
+        },
         "metrics": [
           { "value": "100%", "label": "Browser-Ready", "desc": "Runs on Windows, macOS, Linux, iOS, and Android." },
           { "value": "IPA", "label": "Phonetic Precision", "desc": "Instant IPA transcription and contextual definitions." },
@@ -1280,6 +1335,10 @@
           {
             "question": "Are my practice recordings or texts used to train public AI models?",
             "answer": "Never. All CELAEST Lingua inference runs over our B2B AI Mesh under binding Zero-Training policies and TLS 1.3 / AES-256 encryption."
+          },
+          {
+            "question": "How much does CELAEST Lingua cost and how does the 15-day free trial work?",
+            "answer": "You can try CELAEST Lingua free for 15 days with no credit card using code WELCOME (includes 200 cloud AI requests). Afterward, standalone access is $7 USD/mo (COP $28,000/mo), or it is also included inside the Pro plan ($19 USD/mo · COP $50,000/mo)."
           }
         ]
       },
