@@ -86,6 +86,7 @@ export default async function HomePage({ params }: PageProps) {
     title1: tLinguaHome("title1"),
     title2: tLinguaHome("title2"),
     subtitle: tLinguaHome("subtitle"),
+    specs: tLinguaHome.raw("specs") as string[],
     primaryCta: tLinguaHome("primaryCta"),
     emailCta: tLinguaHome("emailCta"),
     detailsCta: tLinguaHome("detailsCta"),

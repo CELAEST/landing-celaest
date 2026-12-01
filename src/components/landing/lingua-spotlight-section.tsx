@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { DASHBOARD_URL } from "@/lib/constants";
 import { LinguaInteractiveRobot } from "./lingua-interactive-robot";
@@ -17,6 +16,7 @@ export interface LinguaHomeCopy {
   title1: string;
   title2: string;
   subtitle: string;
+  specs: string[];
   primaryCta: string;
   emailCta: string;
   detailsCta: string;
@@ -83,7 +83,6 @@ export function LinguaSpotlightSection({ copy, quickModal }: LinguaSpotlightSect
               whisper={whisper}
               expressionOverride={ctaHovered ? "happy" : null}
               onInteract={() => setClickCount((c) => c + 1)}
-              showPulse
             />
           </div>
 
@@ -102,7 +101,18 @@ export function LinguaSpotlightSection({ copy, quickModal }: LinguaSpotlightSect
               {copy.subtitle}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4">
+            {copy.specs.length > 0 && (
+              <div className="mt-6 flex flex-wrap items-center gap-5 border-y border-white/[0.08] py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
+                {copy.specs.map((spec, idx) => (
+                  <React.Fragment key={spec}>
+                    {idx > 0 && <span className="text-white/20">·</span>}
+                    <span>{spec}</span>
+                  </React.Fragment>
+                ))}
+              </div>
+            )}
+
+            <div className="mt-8 flex flex-wrap items-center gap-5">
               <a
                 href={googleHref}
                 onMouseEnter={() => setCtaHovered(true)}
@@ -120,10 +130,9 @@ export function LinguaSpotlightSection({ copy, quickModal }: LinguaSpotlightSect
               <Link
                 href="/solutions/lingua"
                 prefetch={false}
-                className="ml-auto sm:ml-2 inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors"
+                className="text-sm text-zinc-400 hover:text-white transition-colors"
               >
-                <span>{copy.detailsCta}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                {copy.detailsCta}
               </Link>
             </div>
           </div>

@@ -1512,13 +1512,18 @@
   },
   "linguaHome": {
     "eyebrowLeft": "CELAEST LINGUA",
-    "eyebrowRight": "1-CLICK START",
-    "title1": "Your AI English coach",
-    "title2": "ready in your browser.",
-    "subtitle": "Sign in with one click and practice interviews, conversation, and IPA pronunciation today.",
+    "eyebrowRight": "15 DAYS FREE",
+    "title1": "Speak real English",
+    "title2": "with your live AI coach.",
+    "subtitle": "Practice technical interviews, meetings, and pronunciation straight in your browser. No card required.",
+    "specs": [
+      "15 days free",
+      "24/7 AI voice",
+      "No downloads"
+    ],
     "primaryCta": "Try 15 days free",
     "emailCta": "or use email →",
-    "detailsCta": "View details",
+    "detailsCta": "View full page →",
     "whisperIdle": "“Ready to speak English today?”",
     "whisperHover": "“Let’s go! 15 days free, no card.”",
     "whisperClicks": [

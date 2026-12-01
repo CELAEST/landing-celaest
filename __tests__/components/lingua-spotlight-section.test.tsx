@@ -26,8 +26,10 @@ const homeCopy: LinguaHomeCopy = {
   eyebrowLeft: "CELAEST LINGUA",
   eyebrowRight: "ENTRA EN 1 CLIC",
   title1: "Tu tutor de inglés IA",
-  title2: "listo en tu navegador.",
-  subtitle: "Inicia sesión en un clic y entrena hoy mismo.",
+  title2: "con tu tutor IA en vivo.",
+  subtitle:
+    "Practica entrevistas técnicas, reuniones y pronunciación directo desde tu navegador. Sin tarjeta.",
+  specs: ["15 días gratis", "Voz IA 24/7", "Sin descargas"],
   primaryCta: "Probar 15 días gratis",
   emailCta: "o usar correo →",
   detailsCta: "Ver detalles",

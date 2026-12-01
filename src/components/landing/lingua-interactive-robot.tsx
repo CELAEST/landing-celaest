@@ -7,7 +7,6 @@ export type RobotExpression = "normal" | "happy" | "wink" | "excited";
 interface LinguaInteractiveRobotProps {
   whisper?: string;
   onInteract?: () => void;
-  showPulse?: boolean;
   expressionOverride?: RobotExpression | null;
   caption?: React.ReactNode;
 }
@@ -21,7 +20,6 @@ const CLICK_EXPRESSIONS: RobotExpression[] = ["happy", "wink", "excited", "norma
 export function LinguaInteractiveRobot({
   whisper,
   onInteract,
-  showPulse = false,
   expressionOverride = null,
   caption,
 }: LinguaInteractiveRobotProps) {
@@ -99,18 +97,11 @@ export function LinguaInteractiveRobot({
         className="group relative h-72 w-72 sm:h-96 sm:w-96 lg:h-[430px] lg:w-[430px] flex items-center justify-center cursor-pointer focus:outline-none"
       >
         <div
-          className="absolute inset-4 rounded-full blur-3xl transition-opacity duration-300 opacity-85 group-hover:opacity-100"
+          className="absolute inset-4 rounded-full blur-3xl opacity-85"
           style={{
-            background: `radial-gradient(circle at ${look.gx}% ${look.gy}%, rgba(167,139,250,0.32), rgba(56,189,248,0.14) 48%, transparent 74%)`,
+            background: `radial-gradient(circle at ${look.gx}% ${look.gy}%, rgba(167,139,250,0.28), rgba(56,189,248,0.12) 48%, transparent 74%)`,
           }}
         />
-
-        {showPulse && (
-          <span
-            aria-hidden="true"
-            className="absolute inset-12 rounded-full border border-purple-400/20 scale-95 group-hover:scale-105 group-hover:border-purple-400/40 transition-all duration-500"
-          />
-        )}
 
         <div
           className="lingua-robot-float relative z-10 h-full w-full transition-transform duration-150 ease-out"

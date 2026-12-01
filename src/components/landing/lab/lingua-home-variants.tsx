@@ -57,7 +57,6 @@ export function LinguaHomeOption1A({ onOpenModal }: LinguaHomeVariantProps) {
           <LinguaInteractiveRobot
             whisper={VOICE_GREETINGS[step % VOICE_GREETINGS.length]}
             onInteract={() => setStep((s) => s + 1)}
-            showPulse
             caption={
               <span className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.2em] text-zinc-500">
                 Mueve el cursor o haz clic en el coach
@@ -133,7 +132,6 @@ export function LinguaHomeOption1B({ onOpenModal, googleHref }: LinguaHomeVarian
             }
             expressionOverride={ctaHovered ? "happy" : null}
             onInteract={() => setPulseCount((c) => c + 1)}
-            showPulse
           />
         </div>
 
@@ -203,7 +201,6 @@ export function LinguaHomeOption1C({ onOpenModal }: LinguaHomeVariantProps) {
               const next = SCENARIO_PILLS[(idx + 1) % SCENARIO_PILLS.length];
               setActiveId(next.id);
             }}
-            showPulse
             caption={
               <div className="mt-2 inline-flex items-center gap-5 border-b border-white/10 pb-2">
                 {SCENARIO_PILLS.map((item) => (
