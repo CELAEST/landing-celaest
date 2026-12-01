@@ -66,61 +66,63 @@ export function LinguaSpotlightSection({ copy }: LinguaSpotlightSectionProps) {
     <section
       id="lingua"
       aria-labelledby="lingua-spotlight-title"
-      className="relative border-y border-white/[0.08] py-16 sm:py-24"
+      className="relative bg-brand-dark overflow-hidden"
     >
-      <div className="eco-container max-w-[85rem] mx-auto px-6 sm:px-10 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-        <div className="lg:col-span-6">
-          <LinguaInteractiveRobot
-            whisper={whisper}
-            expressionOverride={ctaHovered ? "happy" : null}
-            onInteract={() => setClickCount((c) => c + 1)}
-          />
-        </div>
-
-        <div className="lg:col-span-6 text-left">
-          <div className="inline-flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-400 mb-5">
-            <span>{copy.eyebrowLeft}</span>
-            <span className="w-8 h-px bg-white/25" />
-            <span className="text-purple-300">{copy.eyebrowRight}</span>
+      <div className="eco-container max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-12 items-stretch border-t border-b border-[#24242b]">
+          <div className="lg:col-span-6 flex items-center justify-center py-12 sm:py-16 lg:pr-12 border-b lg:border-b-0 lg:border-r border-[#24242b]">
+            <LinguaInteractiveRobot
+              whisper={whisper}
+              expressionOverride={ctaHovered ? "happy" : null}
+              onInteract={() => setClickCount((c) => c + 1)}
+            />
           </div>
 
-          <h2 id="lingua-spotlight-title" className="landing-section-title font-display">
-            {copy.title1} <em className="not-italic text-zinc-400 font-normal">{copy.title2}</em>
-          </h2>
-
-          <p className="mt-4 text-base sm:text-lg text-zinc-300 max-w-xl leading-relaxed">
-            {copy.subtitle}
-          </p>
-
-          {copy.specs.length > 0 && (
-            <div className="mt-6 flex flex-wrap items-center gap-5 border-y border-white/[0.08] py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
-              {copy.specs.map((spec, idx) => (
-                <React.Fragment key={spec}>
-                  {idx > 0 && <span className="text-white/20">·</span>}
-                  <span>{spec}</span>
-                </React.Fragment>
-              ))}
+          <div className="lg:col-span-6 flex flex-col justify-center text-left py-12 sm:py-16 lg:pl-12">
+            <div className="inline-flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-400 mb-5">
+              <span>{copy.eyebrowLeft}</span>
+              <span className="w-8 h-px bg-white/25" />
+              <span className="text-purple-300">{copy.eyebrowRight}</span>
             </div>
-          )}
 
-          <div className="mt-8 flex flex-wrap items-center gap-5">
-            <a
-              href={googleHref}
-              onMouseEnter={() => setCtaHovered(true)}
-              onMouseLeave={() => setCtaHovered(false)}
-              className="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors"
-            >
-              <GoogleMark />
-              <span>{copy.primaryCta}</span>
-            </a>
+            <h2 id="lingua-spotlight-title" className="landing-section-title font-display">
+              {copy.title1} <em className="not-italic text-zinc-400 font-normal">{copy.title2}</em>
+            </h2>
 
-            <Link
-              href="/solutions/lingua"
-              prefetch={false}
-              className="text-sm text-zinc-400 hover:text-white transition-colors"
-            >
-              {copy.detailsCta}
-            </Link>
+            <p className="mt-4 text-base sm:text-lg text-zinc-300 max-w-xl leading-relaxed">
+              {copy.subtitle}
+            </p>
+
+            {copy.specs.length > 0 && (
+              <div className="mt-6 flex flex-wrap items-center gap-5 border-y border-white/[0.08] py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
+                {copy.specs.map((spec, idx) => (
+                  <React.Fragment key={spec}>
+                    {idx > 0 && <span className="text-white/20">·</span>}
+                    <span>{spec}</span>
+                  </React.Fragment>
+                ))}
+              </div>
+            )}
+
+            <div className="mt-8 flex flex-wrap items-center gap-5">
+              <a
+                href={googleHref}
+                onMouseEnter={() => setCtaHovered(true)}
+                onMouseLeave={() => setCtaHovered(false)}
+                className="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors"
+              >
+                <GoogleMark />
+                <span>{copy.primaryCta}</span>
+              </a>
+
+              <Link
+                href="/solutions/lingua"
+                prefetch={false}
+                className="text-sm text-zinc-400 hover:text-white transition-colors"
+              >
+                {copy.detailsCta}
+              </Link>
+            </div>
           </div>
         </div>
       </div>
