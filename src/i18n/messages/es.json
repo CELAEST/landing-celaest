@@ -1509,5 +1509,22 @@
     "errors": {
       "network": "No pudimos conectar con el servidor en este momento. Usa el botón de Gmail abajo y tu mensaje ya irá prellenado."
     }
+  },
+  "linguaHome": {
+    "eyebrowLeft": "CELAEST LINGUA",
+    "eyebrowRight": "ENTRA EN 1 CLIC",
+    "title1": "Tu tutor de inglés IA",
+    "title2": "listo en tu navegador.",
+    "subtitle": "Inicia sesión en un clic y entrena entrevistas, conversación y pronunciación IPA hoy mismo.",
+    "primaryCta": "Probar 15 días gratis",
+    "emailCta": "o usar correo →",
+    "detailsCta": "Ver detalles",
+    "whisperIdle": "“Ready to speak English today?”",
+    "whisperHover": "“¡Vamos! 15 días gratis sin tarjeta.”",
+    "whisperClicks": [
+      "“Let’s nail your next interview.”",
+      "“Pronuncia claro desde el día 1.”",
+      "“Practice real conversations live.”"
+    ]
   }
 }

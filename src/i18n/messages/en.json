@@ -1509,5 +1509,22 @@
     "errors": {
       "network": "Could not reach the server right now. Use the Gmail button below with your message already pre-filled."
     }
+  },
+  "linguaHome": {
+    "eyebrowLeft": "CELAEST LINGUA",
+    "eyebrowRight": "1-CLICK START",
+    "title1": "Your AI English coach",
+    "title2": "ready in your browser.",
+    "subtitle": "Sign in with one click and practice interviews, conversation, and IPA pronunciation today.",
+    "primaryCta": "Try 15 days free",
+    "emailCta": "or use email →",
+    "detailsCta": "View details",
+    "whisperIdle": "“Ready to speak English today?”",
+    "whisperHover": "“Let’s go! 15 days free, no card.”",
+    "whisperClicks": [
+      "“Let’s nail your next interview.”",
+      "“Speak naturally from day one.”",
+      "“Practice real conversations live.”"
+    ]
   }
 }

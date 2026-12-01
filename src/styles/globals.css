@@ -158,6 +158,21 @@
     40%           { opacity: 1;    transform: scale(1.1); }
   }
 
+  @keyframes linguaFloat {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(-6px); }
+  }
+
+  .lingua-robot-float {
+    animation: linguaFloat 4.5s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .lingua-robot-float {
+      animation: none;
+    }
+  }
+
   .animate-marquee {
     animation: marquee 55s linear infinite;
     will-change: transform;

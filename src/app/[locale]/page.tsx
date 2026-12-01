@@ -5,6 +5,11 @@ import type { Locale } from "@/i18n/routing";
 import { Header } from "@/components/landing/header";
 import { SectionProgressNav } from "@/components/landing/section-progress-nav";
 import { HeroSection } from "@/components/landing/hero-section";
+import {
+  LinguaSpotlightSection,
+  type LinguaHomeCopy,
+} from "@/components/landing/lingua-spotlight-section";
+import type { LinguaQuickModalCopy } from "@/components/solutions/lingua-quick-start-modal";
 import { VolumetricAura } from "@/components/landing/lab";
 import { Footer } from "@/components/landing/footer";
 import { buildPageMetadata } from "@/lib/seo";
@@ -69,7 +74,28 @@ export default async function HomePage({ params }: PageProps) {
   setRequestLocale(locale);
 
   const tFaq = await getTranslations({ locale, namespace: "faq" });
+  const tLinguaHome = await getTranslations({ locale, namespace: "linguaHome" });
+  const tSolutionsItems = await getTranslations({
+    locale,
+    namespace: "solutions.items",
+  });
   const questions = tFaq.raw("questions") as FAQItem[];
+  const linguaHomeCopy = {
+    eyebrowLeft: tLinguaHome("eyebrowLeft"),
+    eyebrowRight: tLinguaHome("eyebrowRight"),
+    title1: tLinguaHome("title1"),
+    title2: tLinguaHome("title2"),
+    subtitle: tLinguaHome("subtitle"),
+    primaryCta: tLinguaHome("primaryCta"),
+    emailCta: tLinguaHome("emailCta"),
+    detailsCta: tLinguaHome("detailsCta"),
+    whisperIdle: tLinguaHome("whisperIdle"),
+    whisperHover: tLinguaHome("whisperHover"),
+    whisperClicks: tLinguaHome.raw("whisperClicks") as string[],
+  } satisfies LinguaHomeCopy;
+  const linguaItem = tSolutionsItems.raw("lingua") as {
+    quickModal: LinguaQuickModalCopy;
+  };
 
   return (
     <div className="min-h-screen bg-brand-dark relative overflow-x-hidden">
@@ -117,6 +143,7 @@ export default async function HomePage({ params }: PageProps) {
       <main>
         <SectionProgressNav />
         <HeroSection />
+        <LinguaSpotlightSection copy={linguaHomeCopy} quickModal={linguaItem.quickModal} />
         <Suspense fallback={null}>
           <div className="cv-section">
             <ProductsSection />
