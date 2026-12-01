@@ -69,8 +69,8 @@ export function LinguaSpotlightSection({ copy }: LinguaSpotlightSectionProps) {
       className="relative bg-brand-dark overflow-hidden"
     >
       <div className="eco-container max-w-[85rem] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-12 items-stretch border-t border-b border-[#24242b]">
-          <div className="lg:col-span-6 flex items-center justify-center py-12 sm:py-16 lg:pr-12 border-b lg:border-b-0 lg:border-r border-[#24242b]">
+        <div className="grid min-[1081px]:grid-cols-[44%_56%] items-stretch border-t border-b border-[#24242b]">
+          <div className="flex items-center justify-center py-12 sm:py-16 min-[1081px]:pr-10 border-b min-[1081px]:border-b-0 min-[1081px]:border-r border-[#24242b]">
             <LinguaInteractiveRobot
               whisper={whisper}
               expressionOverride={ctaHovered ? "happy" : null}
@@ -78,7 +78,7 @@ export function LinguaSpotlightSection({ copy }: LinguaSpotlightSectionProps) {
             />
           </div>
 
-          <div className="lg:col-span-6 flex flex-col justify-center text-left py-12 sm:py-16 lg:pl-12">
+          <div className="flex flex-col justify-center text-left py-12 sm:py-16 min-[1081px]:pl-12">
             <div className="inline-flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-400 mb-5">
               <span>{copy.eyebrowLeft}</span>
               <span className="w-8 h-px bg-white/25" />
