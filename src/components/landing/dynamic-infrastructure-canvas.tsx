@@ -6,12 +6,14 @@ import * as THREE from "three";
 import { getBrainParticleData, BrainParticleData } from "./brain-data-loader";
 
 // =====================================================================
-// CELAEST · Ultra-High Performance Particle UI Brain Canvas
-// GPU Direct Binary Stream · Zero MeshSurfaceSampling · 60 FPS Locked
+// CELAEST · GPU-Optimized Particle Brain Canvas (Zero-Jank 60 FPS)
+// Analytical Curl Flow · Stride Subsampling · Visibility Pause
 // =====================================================================
 
-const LAYER_A_COUNT = 18000; // estructura (Particle Emitter 2)
-const LAYER_B_COUNT = 9000; // superficie con flujo (Particle Emitter)
+const LAYER_A_DESKTOP = 11000;
+const LAYER_B_DESKTOP = 5000;
+const LAYER_A_COMPACT = 7500;
+const LAYER_B_COMPACT = 3500;
 
 const VERTEX_SHADER = /* glsl */ `
   uniform float uTime;
@@ -19,10 +21,10 @@ const VERTEX_SHADER = /* glsl */ `
   uniform vec3  uMousePos;
   uniform vec3  uColorMain;
   uniform vec3  uColorAccent;
-  uniform float uAccentMix;   // proporción de partículas con color de acento (0..1)
-  uniform float uDrift;       // intensidad del flujo curl-noise
-  uniform float uSize;        // tamaño base de la partícula
-  uniform float uLifeSpeed;   // velocidad del ciclo de vida
+  uniform float uAccentMix;
+  uniform float uDrift;
+  uniform float uSize;
+  uniform float uLifeSpeed;
 
   attribute vec3  aNormal;
   attribute float aSeed;
@@ -31,106 +33,41 @@ const VERTEX_SHADER = /* glsl */ `
   varying vec3  vColor;
   varying float vAlpha;
 
-  // ---- Simplex 3D noise (Ashima / Ian McEwan) ----
-  vec3 mod289(vec3 x){ return x - floor(x * (1.0 / 289.0)) * 289.0; }
-  vec4 mod289(vec4 x){ return x - floor(x * (1.0 / 289.0)) * 289.0; }
-  vec4 permute(vec4 x){ return mod289(((x * 34.0) + 1.0) * x); }
-  vec4 taylorInvSqrt(vec4 r){ return 1.79284291400159 - 0.85373472095314 * r; }
-
-  float snoise(vec3 v){
-    const vec2 C = vec2(1.0/6.0, 1.0/3.0);
-    const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
-    vec3 i  = floor(v + dot(v, C.yyy));
-    vec3 x0 = v - i + dot(i, C.xxx);
-    vec3 g  = step(x0.yzx, x0.xyz);
-    vec3 l  = 1.0 - g;
-    vec3 i1 = min(g.xyz, l.zxy);
-    vec3 i2 = max(g.xyz, l.zxy);
-    vec3 x1 = x0 - i1 + C.xxx;
-    vec3 x2 = x0 - i2 + C.yyy;
-    vec3 x3 = x0 - D.yyy;
-    i = mod289(i);
-    vec4 p = permute( permute( permute(
-              i.z + vec4(0.0, i1.z, i2.z, 1.0))
-            + i.y + vec4(0.0, i1.y, i2.y, 1.0))
-            + i.x + vec4(0.0, i1.x, i2.x, 1.0));
-    float n_ = 0.142857142857;
-    vec3  ns = n_ * D.wyz - D.xzx;
-    vec4 j  = p - 49.0 * floor(p * ns.z * ns.z);
-    vec4 x_ = floor(j * ns.z);
-    vec4 y_ = floor(j - 7.0 * x_);
-    vec4 x  = x_ * ns.x + ns.yyyy;
-    vec4 y  = y_ * ns.x + ns.yyyy;
-    vec4 h  = 1.0 - abs(x) - abs(y);
-    vec4 b0 = vec4(x.xy, y.xy);
-    vec4 b1 = vec4(x.zw, y.zw);
-    vec4 s0 = floor(b0) * 2.0 + 1.0;
-    vec4 s1 = floor(b1) * 2.0 + 1.0;
-    vec4 sh = -step(h, vec4(0.0));
-    vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
-    vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
-    vec3 p0 = vec3(a0.xy, h.x);
-    vec3 p1 = vec3(a0.zw, h.y);
-    vec3 p2 = vec3(a1.xy, h.z);
-    vec3 p3 = vec3(a1.zw, h.w);
-    vec4 norm = taylorInvSqrt(vec4(dot(p0,p0), dot(p1,p1), dot(p2,p2), dot(p3,p3)));
-    p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
-    vec4 m = max(0.6 - vec4(dot(x0,x0), dot(x1,x1), dot(x2,x2), dot(x3,x3)), 0.0);
-    m = m * m;
-    return 42.0 * dot(m * m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
-  }
-
-  // ---- Curl noise (campo vectorial sin divergencia, flujo orgánico) ----
-  vec3 curlNoise(vec3 p) {
-    float e = 0.1;
-    vec3 dx = vec3(e, 0.0, 0.0);
-    vec3 dy = vec3(0.0, e, 0.0);
-    vec3 dz = vec3(0.0, 0.0, e);
-    float p_x0 = snoise(p - dx);
-    float p_x1 = snoise(p + dx);
-    float p_y0 = snoise(p - dy);
-    float p_y1 = snoise(p + dy);
-    float p_z0 = snoise(p - dz);
-    float p_z1 = snoise(p + dz);
-    float x = p_y1 - p_y0 - p_z1 + p_z0;
-    float y = p_z1 - p_z0 - p_x1 + p_x0;
-    float z = p_x1 - p_x0 - p_y1 + p_y0;
-    return normalize(vec3(x, y, z) + 1e-5);
+  // Divergence-free analytical trig curl (~6 ALU ops vs ~380 ops for 6x 3D Simplex)
+  vec3 fastCurl(vec3 p) {
+    float sx = sin(p.y * 1.45 + p.z * 0.95);
+    float sy = cos(p.z * 1.45 - p.x * 0.95);
+    float sz = sin(p.x * 1.45 + p.y * 0.95);
+    return normalize(vec3(
+      sx - cos(p.z * 1.15),
+      sy + sin(p.x * 1.15),
+      sz - cos(p.y * 1.15)
+    ) + 1e-5);
   }
 
   void main() {
     vec3 pos = position;
 
-    // ---- Ciclo de vida (Lifetime infinito, Linear Fade Out) ----
     float life = fract(aPhase + uTime * uLifeSpeed);
-
-    // ---- Drift orgánico sutil: respiro mínimo para que la forma mande ----
-    float breathe = sin(life * 3.14159) * 0.5 + 0.15; // 0..1 con pico a la mitad
+    float breathe = sin(life * 3.14159) * 0.5 + 0.15;
     vec3 normalPush = aNormal * (0.015 + aSeed * 0.04) * breathe;
-    vec3 flow       = curlNoise(pos * 0.5 + uTime * 0.16 + aSeed * 6.2831);
+    vec3 flow       = fastCurl(pos * 0.55 + uTime * 0.28 + aSeed * 6.2831);
     vec3 drift      = normalPush + flow * breathe * uDrift * (0.4 + aSeed * 0.7);
     pos += drift;
 
-    // ---- Force Attract: las partículas se UNEN hacia el cursor (gather + swirl) ----
-    vec3  toCursor    = uMousePos - pos;
-    float dist        = length(toCursor);
-    float radius      = 2.2;
-    float attract     = smoothstep(radius, 0.0, dist) * uHover;
+    vec3  toCursor = uMousePos - pos;
+    float dist     = length(toCursor);
+    float attract  = smoothstep(2.2, 0.0, dist) * uHover;
 
-    // Branching optimizado: solo calcula curl swirl en las partículas atraídas
     if (attract > 0.001) {
-      vec3  swirlNoise  = curlNoise(pos * 1.6 + uTime * 0.7 + aSeed * 3.14);
+      vec3 swirlNoise = fastCurl(pos * 1.5 + uTime * 0.9 + aSeed * 3.14);
       pos += toCursor * attract * 0.40 * (0.7 + aSeed * 0.5);
       pos += swirlNoise * attract * 0.45;
     }
 
-    // ---- Color (mezcla principal/acento según seed) ----
     float accent = step(1.0 - uAccentMix, aSeed);
     vColor       = mix(uColorMain, uColorAccent, accent);
 
-    // =====================================================================
-    //  SILUETA 3D · Rim lighting + backface fade (clave para ver el cerebro)
-    // =====================================================================
     vec4 sampledMV  = modelViewMatrix * vec4(position, 1.0);
     vec3 viewNormal = normalize(normalMatrix * aNormal);
     vec3 viewDir    = normalize(-sampledMV.xyz);
@@ -139,12 +76,10 @@ const VERTEX_SHADER = /* glsl */ `
     float rim       = pow(1.0 - abs(facing), 1.4);
     float silhouette = front * 0.45 + rim * 0.85;
 
-    // ---- Brillo: variación por seed + halo en hover ----
     float brightness = 0.55 + 0.5 * pow(1.0 - life, 1.4);
     brightness      += attract * 1.2;
     vColor *= brightness;
 
-    // ---- Alpha: silueta + fade vital + variación por seed ----
     vAlpha  = silhouette;
     vAlpha *= (1.0 - life * 0.85);
     vAlpha *= (0.40 + aSeed * 0.60);
@@ -169,8 +104,34 @@ const FRAGMENT_SHADER = /* glsl */ `
   }
 `;
 
+function subsampleLayer(
+  positions: Float32Array,
+  normals: Float32Array,
+  targetCount: number,
+): { positions: Float32Array; normals: Float32Array; count: number } {
+  const available = Math.floor(positions.length / 3);
+  const count = Math.min(available, targetCount);
+  if (count >= available) {
+    return { positions, normals, count: available };
+  }
+  const sampledPos = new Float32Array(count * 3);
+  const sampledNorm = new Float32Array(count * 3);
+  const step = available / count;
+  for (let i = 0; i < count; i++) {
+    const srcIdx = Math.min(available - 1, Math.floor(i * step)) * 3;
+    const dstIdx = i * 3;
+    sampledPos[dstIdx] = positions[srcIdx];
+    sampledPos[dstIdx + 1] = positions[srcIdx + 1];
+    sampledPos[dstIdx + 2] = positions[srcIdx + 2];
+    sampledNorm[dstIdx] = normals[srcIdx];
+    sampledNorm[dstIdx + 1] = normals[srcIdx + 1];
+    sampledNorm[dstIdx + 2] = normals[srcIdx + 2];
+  }
+  return { positions: sampledPos, normals: sampledNorm, count };
+}
+
 type LayerProps = {
-  count: number;
+  targetCount: number;
   positions: Float32Array;
   normals: Float32Array;
   config: {
@@ -185,25 +146,38 @@ type LayerProps = {
   pointer3D: React.MutableRefObject<THREE.Vector3>;
 };
 
-const ParticleLayer = ({ count, positions, normals, config, isHovered, pointer3D }: LayerProps) => {
+const ParticleLayer = ({
+  targetCount,
+  positions,
+  normals,
+  config,
+  isHovered,
+  pointer3D,
+}: LayerProps) => {
   const materialRef = useRef<THREE.ShaderMaterial>(null);
 
-  // BufferGeometry instanciada en 0ms directo desde el TypedArray binario
   const geometry = useMemo(() => {
+    const sampled = subsampleLayer(positions, normals, targetCount);
     const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    geo.setAttribute("aNormal", new THREE.BufferAttribute(normals, 3));
+    geo.setAttribute("position", new THREE.BufferAttribute(sampled.positions, 3));
+    geo.setAttribute("aNormal", new THREE.BufferAttribute(sampled.normals, 3));
 
-    const seeds = new Float32Array(count);
-    const phases = new Float32Array(count);
-    for (let i = 0; i < count; i++) {
+    const seeds = new Float32Array(sampled.count);
+    const phases = new Float32Array(sampled.count);
+    for (let i = 0; i < sampled.count; i++) {
       seeds[i] = Math.random();
       phases[i] = Math.random();
     }
     geo.setAttribute("aSeed", new THREE.BufferAttribute(seeds, 1));
     geo.setAttribute("aPhase", new THREE.BufferAttribute(phases, 1));
     return geo;
-  }, [positions, normals, count]);
+  }, [positions, normals, targetCount]);
+
+  useEffect(() => {
+    return () => {
+      geometry.dispose();
+    };
+  }, [geometry]);
 
   const uniforms = useMemo(
     () => ({
@@ -262,16 +236,14 @@ const ParticleBrain = ({
   data: BrainParticleData;
 }) => {
   const { viewport } = useThree();
-  // Auto-fit: The brain model spans ~6.2 units horizontally in local coordinate space.
-  // When canvas aspect ratio narrows, scale down proportionally so particles NEVER clip at the camera frustum boundary.
   const autoFitScale = Math.min(1, Math.max(0.65, viewport.width / 7.6));
   const effectiveScale = scaleMultiplier * autoFitScale;
+  const isCompact = scaleMultiplier < 0.9;
 
   return (
     <group rotation={[0, 0.35, 0]} scale={[effectiveScale, effectiveScale, effectiveScale]}>
-      {/* Capa A · Estructura densa interior */}
       <ParticleLayer
-        count={LAYER_A_COUNT}
+        targetCount={isCompact ? LAYER_A_COMPACT : LAYER_A_DESKTOP}
         positions={data.layerA.positions}
         normals={data.layerA.normals}
         isHovered={isHovered}
@@ -281,13 +253,12 @@ const ParticleBrain = ({
           colorAccent: "#E2E8F0",
           accentMix: 0.18,
           drift: 0.1,
-          size: 1.7,
+          size: 1.95,
           lifeSpeed: 0.12,
         }}
       />
-      {/* Capa B · Flujo de superficie */}
       <ParticleLayer
-        count={LAYER_B_COUNT}
+        targetCount={isCompact ? LAYER_B_COMPACT : LAYER_B_DESKTOP}
         positions={data.layerB.positions}
         normals={data.layerB.normals}
         isHovered={isHovered}
@@ -297,7 +268,7 @@ const ParticleBrain = ({
           colorAccent: "#CBD5E1",
           accentMix: 0.3,
           drift: 0.28,
-          size: 2.2,
+          size: 2.45,
           lifeSpeed: 0.18,
         }}
       />
@@ -305,7 +276,6 @@ const ParticleBrain = ({
   );
 };
 
-// Tracker: convierte el cursor 2D → 3D sobre el plano Z=0 (centro del cerebro)
 const PointerTracker = ({
   isHovered,
   pointer3D,
@@ -351,6 +321,15 @@ export default function DynamicInfrastructureCanvas({
 }: DynamicInfrastructureCanvasProps) {
   const pointer3D = useRef(new THREE.Vector3(999, 999, 999));
   const [data, setData] = useState<BrainParticleData | null>(null);
+  const [isTabVisible, setIsTabVisible] = useState(
+    () => typeof document === "undefined" || document.visibilityState === "visible",
+  );
+
+  useEffect(() => {
+    const onVisChange = () => setIsTabVisible(document.visibilityState === "visible");
+    document.addEventListener("visibilitychange", onVisChange);
+    return () => document.removeEventListener("visibilitychange", onVisChange);
+  }, []);
 
   useEffect(() => {
     let active = true;
@@ -365,9 +344,14 @@ export default function DynamicInfrastructureCanvas({
   return (
     <Canvas
       camera={{ position: [0, 0, 8], fov: 45 }}
-      dpr={[1, 1.5]}
-      frameloop={visible ? "always" : "never"}
-      gl={{ antialias: false, alpha: true, powerPreference: "high-performance", stencil: false }}
+      dpr={[1, 1.25]}
+      frameloop={visible && isTabVisible ? "always" : "never"}
+      gl={{
+        antialias: false,
+        alpha: true,
+        powerPreference: "default",
+        stencil: false,
+      }}
     >
       <Suspense fallback={null}>
         {data && (

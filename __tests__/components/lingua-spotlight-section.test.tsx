@@ -24,36 +24,25 @@ vi.mock("@/i18n/navigation", () => ({
 
 const homeCopy: LinguaHomeCopy = {
   eyebrowLeft: "CELAEST LINGUA",
-  eyebrowRight: "ENTRA EN 1 CLIC",
-  title1: "Tu tutor de inglés IA",
+  eyebrowRight: "15 DÍAS GRATIS",
+  title1: "Habla inglés real",
   title2: "con tu tutor IA en vivo.",
   subtitle:
     "Practica entrevistas técnicas, reuniones y pronunciación directo desde tu navegador. Sin tarjeta.",
   specs: ["15 días gratis", "Voz IA 24/7", "Sin descargas"],
   primaryCta: "Probar 15 días gratis",
-  emailCta: "o usar correo →",
-  detailsCta: "Ver detalles",
+  detailsCta: "Ver página completa →",
   whisperIdle: "“Ready to speak English today?”",
   whisperHover: "“¡Vamos! 15 días gratis sin tarjeta.”",
   whisperClicks: ["“Let’s nail your next interview.”"],
 };
 
-const quickModal = {
-  eyebrow: "15 DÍAS GRATIS · SIN TARJETA",
-  title: "Empieza a practicar en CELAEST Lingua",
-  subtitle: "Sin tarjeta · Activación automática al entrar",
-  googleButton: "Continuar con Google",
-  divider: "o si prefieres correo",
-  loginButton: "Ir al login / registro con correo",
-  footer: "Luego COP $28.000/mes ($7 USD)",
-  closeLabel: "Cerrar ventana",
-};
-
 describe("LinguaSpotlightSection", () => {
-  it("renders inverted Z-section, smiles on CTA hover, cycles robot expression on click, and opens email modal", () => {
-    render(<LinguaSpotlightSection copy={homeCopy} quickModal={quickModal} />);
+  it("renders inverted Z-section without email clutter, smiles on CTA hover, and cycles robot expression on click", () => {
+    render(<LinguaSpotlightSection copy={homeCopy} />);
 
     expect(screen.getByText("“Ready to speak English today?”")).toBeInTheDocument();
+    expect(screen.queryByText(/usar correo/i)).not.toBeInTheDocument();
 
     const googleCta = screen.getByRole("link", { name: "Probar 15 días gratis" });
     expect(googleCta).toHaveAttribute("href", expect.stringContaining("provider=google"));
@@ -65,7 +54,9 @@ describe("LinguaSpotlightSection", () => {
     fireEvent.click(screen.getByRole("button", { name: "Interactuar con Lingua AI Coach" }));
     expect(screen.getByText("“Let’s nail your next interview.”")).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "o usar correo →" }));
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Ver página completa →" })).toHaveAttribute(
+      "href",
+      "/solutions/lingua",
+    );
   });
 });

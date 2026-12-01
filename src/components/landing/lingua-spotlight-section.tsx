@@ -4,11 +4,6 @@ import React, { useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { DASHBOARD_URL } from "@/lib/constants";
 import { LinguaInteractiveRobot } from "./lingua-interactive-robot";
-import {
-  LinguaQuickStartProvider,
-  LinguaQuickStartTrigger,
-  type LinguaQuickModalCopy,
-} from "../solutions/lingua-quick-start-modal";
 
 export interface LinguaHomeCopy {
   eyebrowLeft: string;
@@ -18,7 +13,6 @@ export interface LinguaHomeCopy {
   subtitle: string;
   specs: string[];
   primaryCta: string;
-  emailCta: string;
   detailsCta: string;
   whisperIdle: string;
   whisperHover: string;
@@ -27,7 +21,6 @@ export interface LinguaHomeCopy {
 
 interface LinguaSpotlightSectionProps {
   copy: LinguaHomeCopy;
-  quickModal: LinguaQuickModalCopy;
 }
 
 function GoogleMark() {
@@ -55,14 +48,13 @@ function GoogleMark() {
 
 /**
  * Clean Z-Pattern Lingua showcase positioned right below the Hero:
- * Expressive cursor-tracking robot on the Left, direct 1-click trial CTA on the Right.
+ * Expressive cursor-tracking robot on the Left, direct 1-click Google trial CTA on the Right.
  */
-export function LinguaSpotlightSection({ copy, quickModal }: LinguaSpotlightSectionProps) {
+export function LinguaSpotlightSection({ copy }: LinguaSpotlightSectionProps) {
   const [ctaHovered, setCtaHovered] = useState(false);
   const [clickCount, setClickCount] = useState(0);
 
   const googleHref = `${DASHBOARD_URL}/?mode=signup&product=lingua&coupon=WELCOME&provider=google`;
-  const loginHref = `${DASHBOARD_URL}/?mode=signup&product=lingua&coupon=WELCOME`;
 
   const whisper = ctaHovered
     ? copy.whisperHover
@@ -71,73 +63,67 @@ export function LinguaSpotlightSection({ copy, quickModal }: LinguaSpotlightSect
       : copy.whisperIdle;
 
   return (
-    <LinguaQuickStartProvider copy={quickModal} googleHref={googleHref} loginHref={loginHref}>
-      <section
-        id="lingua"
-        aria-labelledby="lingua-spotlight-title"
-        className="relative border-y border-white/[0.08] py-16 sm:py-24"
-      >
-        <div className="eco-container max-w-[85rem] mx-auto px-6 sm:px-10 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div className="lg:col-span-6">
-            <LinguaInteractiveRobot
-              whisper={whisper}
-              expressionOverride={ctaHovered ? "happy" : null}
-              onInteract={() => setClickCount((c) => c + 1)}
-            />
+    <section
+      id="lingua"
+      aria-labelledby="lingua-spotlight-title"
+      className="relative border-y border-white/[0.08] py-16 sm:py-24"
+    >
+      <div className="eco-container max-w-[85rem] mx-auto px-6 sm:px-10 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="lg:col-span-6">
+          <LinguaInteractiveRobot
+            whisper={whisper}
+            expressionOverride={ctaHovered ? "happy" : null}
+            onInteract={() => setClickCount((c) => c + 1)}
+          />
+        </div>
+
+        <div className="lg:col-span-6 text-left">
+          <div className="inline-flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-400 mb-5">
+            <span>{copy.eyebrowLeft}</span>
+            <span className="w-8 h-px bg-white/25" />
+            <span className="text-purple-300">{copy.eyebrowRight}</span>
           </div>
 
-          <div className="lg:col-span-6 text-left">
-            <div className="inline-flex items-center gap-4 font-mono text-[11px] uppercase tracking-[0.24em] text-zinc-400 mb-5">
-              <span>{copy.eyebrowLeft}</span>
-              <span className="w-8 h-px bg-white/25" />
-              <span className="text-purple-300">{copy.eyebrowRight}</span>
+          <h2 id="lingua-spotlight-title" className="landing-section-title font-display">
+            {copy.title1} <em className="not-italic text-zinc-400 font-normal">{copy.title2}</em>
+          </h2>
+
+          <p className="mt-4 text-base sm:text-lg text-zinc-300 max-w-xl leading-relaxed">
+            {copy.subtitle}
+          </p>
+
+          {copy.specs.length > 0 && (
+            <div className="mt-6 flex flex-wrap items-center gap-5 border-y border-white/[0.08] py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
+              {copy.specs.map((spec, idx) => (
+                <React.Fragment key={spec}>
+                  {idx > 0 && <span className="text-white/20">·</span>}
+                  <span>{spec}</span>
+                </React.Fragment>
+              ))}
             </div>
+          )}
 
-            <h2 id="lingua-spotlight-title" className="landing-section-title font-display">
-              {copy.title1} <em className="not-italic text-zinc-400 font-normal">{copy.title2}</em>
-            </h2>
+          <div className="mt-8 flex flex-wrap items-center gap-5">
+            <a
+              href={googleHref}
+              onMouseEnter={() => setCtaHovered(true)}
+              onMouseLeave={() => setCtaHovered(false)}
+              className="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors"
+            >
+              <GoogleMark />
+              <span>{copy.primaryCta}</span>
+            </a>
 
-            <p className="mt-4 text-base sm:text-lg text-zinc-300 max-w-xl leading-relaxed">
-              {copy.subtitle}
-            </p>
-
-            {copy.specs.length > 0 && (
-              <div className="mt-6 flex flex-wrap items-center gap-5 border-y border-white/[0.08] py-3 font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-400">
-                {copy.specs.map((spec, idx) => (
-                  <React.Fragment key={spec}>
-                    {idx > 0 && <span className="text-white/20">·</span>}
-                    <span>{spec}</span>
-                  </React.Fragment>
-                ))}
-              </div>
-            )}
-
-            <div className="mt-8 flex flex-wrap items-center gap-5">
-              <a
-                href={googleHref}
-                onMouseEnter={() => setCtaHovered(true)}
-                onMouseLeave={() => setCtaHovered(false)}
-                className="inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors"
-              >
-                <GoogleMark />
-                <span>{copy.primaryCta}</span>
-              </a>
-
-              <LinguaQuickStartTrigger className="text-sm text-zinc-300 hover:text-white underline underline-offset-4 decoration-white/25 transition-colors px-2 py-2 cursor-pointer">
-                {copy.emailCta}
-              </LinguaQuickStartTrigger>
-
-              <Link
-                href="/solutions/lingua"
-                prefetch={false}
-                className="text-sm text-zinc-400 hover:text-white transition-colors"
-              >
-                {copy.detailsCta}
-              </Link>
-            </div>
+            <Link
+              href="/solutions/lingua"
+              prefetch={false}
+              className="text-sm text-zinc-400 hover:text-white transition-colors"
+            >
+              {copy.detailsCta}
+            </Link>
           </div>
         </div>
-      </section>
-    </LinguaQuickStartProvider>
+      </div>
+    </section>
   );
 }
