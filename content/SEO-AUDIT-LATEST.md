@@ -1,6 +1,6 @@
 # CELAEST — Live SEO / AEO / GEO Scorecard
 
-- **Última ejecución:** `2026-11-23T00:11:30.679Z`
+- **Última ejecución:** `2026-11-23T19:43:10.288Z`
 - **Estado Técnico Global:** **PASS (100% Técnico)**
 - **URLs en Sitemap:** `34` (`32` páginas HTML auditadas)
 - **Títulos duplicados:** `0` · **Descripciones duplicadas:** `0`

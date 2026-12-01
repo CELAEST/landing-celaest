@@ -109,3 +109,26 @@ Registra `https://celaest.com/en` (o `/es`) en estos 4 directorios gratuitos usa
    - Español: `https://celaest.com/rss.xml`
    - Inglés: `https://celaest.com/rss-en.xml`
 4. Desde ese momento, cada nueva guía que agreguemos a `src/content/guides.json` y despleguemos entrará automáticamente a tu cola programada de redes sociales, y además ya tendrás sus copias optimizadas en `content/social-kits/<slug>/`.
+
+---
+
+## 5. Compendio de Referentes SEO / AEO / GEO Aplicado a CELAEST
+
+| Referente | Principio Central | Qué está implementado en CELAEST | Qué ejecutar en operación |
+| :--- | :--- | :--- | :--- |
+| **Princeton / Georgia Tech (KDD 2024 GEO)** | *Statistics + Citations + Quotations* (+40% a +115% visibilidad en LLMs) | `TechArticle` JSON-LD con `citation` normativas (ISO 27001, NIST AI RMF, OWASP LLM, CEFR, GDPR, Ley 1581) + sección de métricas en `llms.txt` y `llms-full.txt` | Incluir cifras verificables y marcos normativos en cada nueva guía |
+| **Kevin Indig (*Growth Memo*)** | *Consensus Gap & Extraction Density* | Tablas departamentales, respuestas directas y telemetría cross-subdomain (`G-6G3ZXG8P6L`, `GTM-5K4V332D`, UTMs `.celaest.com`) | Construir consenso externo: Product Hunt, TAAFT, Futurepedia, AlternativeTo, Reddit/comunidades |
+| **Koray Tuğberk Gübür (*Holistic SEO*)** | *Semantic Graph & Hub-and-Spoke Loops* | `@id` únicos en `FAQPage`, grafo enlazado (`isPartOf`, `brand`, `sameAs`) y enlaces bidireccionales `/solutions/*` ⇄ `/guides/*` | Crear cada nueva guía ligada a un `targetSolution` específico |
+| **Aleyda Solis (*Orainti*)** | *AI Search Technical Crawling & Internationalization* | Static export edge, `worker.js` 301 1-hop, `hreflang` simétrico ES/EN/`x-default`, `robots.txt` abierto a bots IA | Auditar Search Console y cobertura de sitemaps tras cada despliegue |
+| **Lily Ray (*Amsive*)** | *E-E-A-T & Entity Disambiguation* | `disambiguatingDescription` vs `celeste` / `cela est`, GitHub `Verified`, YouTube y LinkedIn unificados a `https://celaest.com/es` | Mantener descripciones, logos y URLs idénticos en cada perfil nuevo |
+| **Eli Schwartz (*Product-Led SEO*)** | *High-Intent Use-Case Pages* | Landings dedicadas por producto (`/solutions/lingua`, `/solutions/automation`, `/solutions/ai-mesh`) | Dirigir anuncios por dolor específico hacia la solución exacta (con UTM), nunca genérico al home |
+| **Ross Simmonds (*Foundation Inc.*)** | *Create Once, Distribute Forever* | 4 Social Kits completos en `content/social-kits/` + RSS feeds bilingües | Publicar 1 activo → distribuir en LinkedIn, Shorts, X y Newsletter de forma continua |
+
+---
+
+## 6. Checklist Pre-Pauta (Fase 2: GA4 + GTM + Meta Pixel)
+
+1. **GA4 (`G-6G3ZXG8P6L`):** marcar `sign_up`, `begin_checkout` y `purchase` como **Eventos clave** + vincular Search Console + añadir los 3 dominios (`celaest.com`, `dashboard.celaest.com`, `lingua.celaest.com`) en enlaces entre dominios.
+2. **Meta Business Suite:** verificar `celaest.com` vía registro `TXT` en Cloudflare DNS y crear Meta Pixel.
+3. **GTM (`GTM-5K4V332D`):** conectar Meta Pixel (`PageView`, `CompleteRegistration` en `sign_up`, `InitiateCheckout` en `begin_checkout`, `Purchase` en `purchase`) y publicar contenedor sin redeployar código.
+4. **YouTube (`@celaest`):** completar verificación única en YouTube Studio para habilitar enlaces clicables en descripciones de video.
