@@ -23,6 +23,7 @@ export function GrowthLeadsPanel({
 }: GrowthLeadsPanelProps) {
   const [filter, setFilter] = useState<LeadStatus>("pending");
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
 
   const getStatus = (id: string): LeadStatus => statuses[id] ?? "pending";
   const counts = {
@@ -41,7 +42,7 @@ export function GrowthLeadsPanel({
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           {(
             [
               ["pending", "Pendientes"],
@@ -62,6 +63,9 @@ export function GrowthLeadsPanel({
               {label} ({counts[key]})
             </button>
           ))}
+          <span className="ml-1 rounded-full border border-amber-400/20 bg-amber-400/5 px-3 py-1 text-[11px] text-amber-200/80">
+            Máx. 1–2 respuestas por comunidad al día para evitar spam
+          </span>
         </div>
 
         <div className="flex items-center gap-3">
@@ -121,14 +125,18 @@ export function GrowthLeadsPanel({
                 <p className="text-xs text-zinc-400 leading-relaxed">{lead.snippet}</p>
               )}
 
-              <div className="rounded-xl border border-white/[0.07] bg-black/40 p-3.5 text-xs text-zinc-200 whitespace-pre-line leading-relaxed">
-                {lead.suggestedReply}
-              </div>
+              <textarea
+                rows={4}
+                aria-label={`Respuesta sugerida para ${lead.title}`}
+                value={drafts[lead.id] ?? lead.suggestedReply}
+                onChange={(e) => setDrafts((prev) => ({ ...prev, [lead.id]: e.target.value }))}
+                className="w-full rounded-xl border border-white/[0.08] bg-black/40 p-3.5 text-xs text-zinc-200 leading-relaxed focus:border-purple-400/60 focus:outline-none resize-y"
+              />
 
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <button
                   type="button"
-                  onClick={() => handleCopy(lead.id, lead.suggestedReply)}
+                  onClick={() => handleCopy(lead.id, drafts[lead.id] ?? lead.suggestedReply)}
                   className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors cursor-pointer"
                 >
                   {copiedId === lead.id ? (

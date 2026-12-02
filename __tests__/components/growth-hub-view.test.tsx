@@ -32,6 +32,19 @@ describe("GrowthHubView", () => {
       expect(screen.getByText("Tengo entrevista en inglés mañana")).toBeInTheDocument();
     });
 
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText },
+      configurable: true,
+    });
+
+    const textarea = screen.getByLabelText(
+      /Respuesta sugerida para Tengo entrevista en inglés mañana/i,
+    );
+    fireEvent.change(textarea, { target: { value: "Respuesta personalizada" } });
+    fireEvent.click(screen.getByRole("button", { name: /Copiar respuesta/i }));
+    expect(writeText).toHaveBeenCalledWith("Respuesta personalizada");
+
     fireEvent.click(screen.getByRole("button", { name: /Marcar respondido/i }));
     expect(screen.getByText(/Respondidos \(1\)/i)).toBeInTheDocument();
 
@@ -44,5 +57,73 @@ describe("GrowthHubView", () => {
     expect(screen.getByText(/Responder 3 hilos calientes en Reddit/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: /Responder 3 hilos calientes en Reddit/i }));
     expect(screen.getAllByText("1 / 3").length).toBeGreaterThanOrEqual(1);
+  });
+
+  it("diversifies leads by capping at 2 per subreddit and interleaving round-robin", () => {
+    const sample: hubData.GrowthLead[] = [
+      {
+        id: "e1",
+        subreddit: "EnglishLearning",
+        title: "E1",
+        snippet: "",
+        url: "u",
+        createdUtc: 100,
+        numComments: 0,
+        suggestedReply: "",
+      },
+      {
+        id: "e2",
+        subreddit: "EnglishLearning",
+        title: "E2",
+        snippet: "",
+        url: "u",
+        createdUtc: 99,
+        numComments: 0,
+        suggestedReply: "",
+      },
+      {
+        id: "e3",
+        subreddit: "EnglishLearning",
+        title: "E3",
+        snippet: "",
+        url: "u",
+        createdUtc: 98,
+        numComments: 0,
+        suggestedReply: "",
+      },
+      {
+        id: "c1",
+        subreddit: "Colombia",
+        title: "C1",
+        snippet: "",
+        url: "u",
+        createdUtc: 90,
+        numComments: 0,
+        suggestedReply: "",
+      },
+      {
+        id: "c2",
+        subreddit: "Colombia",
+        title: "C2",
+        snippet: "",
+        url: "u",
+        createdUtc: 89,
+        numComments: 0,
+        suggestedReply: "",
+      },
+      {
+        id: "d1",
+        subreddit: "devcolombia",
+        title: "D1",
+        snippet: "",
+        url: "u",
+        createdUtc: 80,
+        numComments: 0,
+        suggestedReply: "",
+      },
+    ];
+
+    const result = hubData.diversifyLeads(sample);
+    expect(result.map((r) => r.id)).toEqual(["e1", "c1", "d1", "e2", "c2"]);
   });
 });
