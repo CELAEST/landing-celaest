@@ -29,6 +29,7 @@ export interface GuideLocalizedContent {
 export interface GuideRecord {
   slug: string;
   publishedAt: string;
+  updatedAt?: string;
   readMinutes: number;
   targetSolution: "ai-mesh" | "lingua" | "automation";
   es: GuideLocalizedContent;

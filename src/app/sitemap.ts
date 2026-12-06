@@ -1,14 +1,14 @@
 import type { MetadataRoute } from "next";
 import { routing } from "@/i18n/routing";
 import { SITE_URL } from "@/lib/constants";
-import { getAllGuideSlugs } from "@/lib/guides";
+import { getAllGuides } from "@/lib/guides";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
-  const now = new Date();
-  const guidePages = getAllGuideSlugs().map((slug) => ({
+  const guidePages = getAllGuides().map(({slug, updatedAt, publishedAt}) => ({
+    lastModified: updatedAt ?? publishedAt,
     path: `/guides/${slug}`,
     changeFrequency: "weekly" as const,
     priority: 0.85,
@@ -42,7 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const locale of routing.locales) {
       entries.push({
         url: `${baseUrl}/${locale}${page.path}`,
-        lastModified: now,
+        ...("lastModified" in page ? { lastModified: page.lastModified } : {}),
         changeFrequency: page.changeFrequency,
         priority: page.priority,
         alternates: { languages },

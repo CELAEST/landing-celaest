@@ -333,6 +333,8 @@ const NORMATIVE_GEO_CITATIONS = [
 ];
 
 export function generateTechArticleSchema({
+  languageGuide = false,
+  updatedAt,
   locale,
   slug,
   headline,
@@ -348,6 +350,8 @@ export function generateTechArticleSchema({
   datePublished: string;
   keywords?: string[];
   articleSection?: string;
+  languageGuide?: boolean;
+  updatedAt?: string;
 }): Record<string, unknown> {
   const url = `${SITE_URL}/${locale}/guides/${slug}`;
   const banner =
@@ -355,14 +359,14 @@ export function generateTechArticleSchema({
 
   return {
     "@context": "https://schema.org",
-    "@type": "TechArticle",
+    "@type": languageGuide ? "Article" : "TechArticle",
     "@id": `${url}#article`,
     headline,
     description,
     datePublished,
-    dateModified: datePublished,
+    dateModified: updatedAt ?? datePublished,
     inLanguage: locale === "es" ? "es-CO" : "en-US",
-    proficiencyLevel: "Expert",
+    ...(!languageGuide && { proficiencyLevel: "Expert" }),
     ...(articleSection ? { articleSection } : {}),
     ...(keywords && keywords.length > 0 ? { keywords: keywords.join(", ") } : {}),
     image: banner,
@@ -385,7 +389,7 @@ export function generateTechArticleSchema({
     publisher: {
       "@id": `${SITE_URL}/#organization`,
     },
-    citation: NORMATIVE_GEO_CITATIONS,
+    ...(!languageGuide && { citation: NORMATIVE_GEO_CITATIONS }),
     speakable: {
       "@type": "SpeakableSpecification",
       cssSelector: ["h1", "h2", ".legal-section-lead"],

@@ -55,8 +55,9 @@ export default async function GuideDetailPage({ params }: PageProps) {
 
   const content = getLocalizedGuideContent(guide, locale);
 
+  const rehearsal = slug === "ingles-tecnico-entrevistas-ia";
   const tocSections = [
-    ...(guide.targetSolution === "lingua"
+    ...(rehearsal
       ? [{ id: "practice", number: "↗", title: locale === "es" ? "Ensayo guiado" : "Guided rehearsal" }]
       : []),
     ...content.sections.map((s) => ({
@@ -78,6 +79,8 @@ export default async function GuideDetailPage({ params }: PageProps) {
       headline: `${content.title} ${content.titleHighlight}`,
       description: content.description,
       datePublished: guide.publishedAt,
+      updatedAt: guide.updatedAt,
+      languageGuide: guide.targetSolution === "lingua",
       keywords: content.keywords,
       articleSection: content.category,
     }),
@@ -114,7 +117,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
 
       <div className="legal-editorial-grid pt-4">
         <div className="w-full">
-          {guide.targetSolution === "lingua" && (
+          {rehearsal && (
             <InterviewPractice
               questions={content.sections.map(({ id, title, summary, paragraphs }) => ({
                 id,
@@ -131,6 +134,17 @@ export default async function GuideDetailPage({ params }: PageProps) {
             ))}
           </div>
 
+          {guide.targetSolution === "lingua" && (
+            <Link
+              className="my-8 inline-flex items-center gap-3 text-violet-300 underline underline-offset-4 hover:text-white"
+              href={rehearsal ? "/guides/tell-me-about-yourself-sin-experiencia" : "/guides/ingles-tecnico-entrevistas-ia#practice"}
+            >
+              {rehearsal
+                ? (locale === "es" ? "Cómo presentarte en inglés sin experiencia laboral" : "How to introduce yourself with no work experience")
+                : (locale === "es" ? "Ensayar tres preguntas con audio y cronómetro" : "Rehearse three questions with audio and a timer")}
+              <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+            </Link>
+          )}
           <SolutionFaqList
             title1={tFaq("title1")}
             title2={tFaq("title2")}

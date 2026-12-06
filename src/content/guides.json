@@ -429,7 +429,8 @@
         ],
         "cta": "Open CELAEST Lingua to practice out loud with an AI tutor. You can start a 15-day trial without a card."
       }
-    }
+    },
+    "updatedAt": "2026-12-06"
   },
   {
     "slug": "automatizacion-excel-python-empresas",
@@ -570,6 +571,176 @@
           "Centralized internal licensing and staging-ready code governance"
         ],
         "cta": "Explore CELAEST automation assets and plans"
+      }
+    }
+  },
+  {
+    "slug": "tell-me-about-yourself-sin-experiencia",
+    "publishedAt": "2026-12-06",
+    "readMinutes": 3,
+    "targetSolution": "lingua",
+    "es": {
+      "category": "INGLÉS · PRIMER EMPLEO",
+      "title": "Cómo responder “Tell me about yourself”",
+      "titleHighlight": "sin experiencia laboral",
+      "seoTitle": "Tell me about yourself sin experiencia | 3 ejemplos",
+      "description": "Prepara tu primera entrevista en inglés con tres respuestas para atención al cliente, desarrollo y administración. Adapta una a tu experiencia y ensáyala en voz alta.",
+      "keywords": [
+        "cómo presentarme en inglés sin experiencia",
+        "tell me about yourself primer empleo"
+      ],
+      "sections": [
+        {
+          "id": "plantilla",
+          "title": "¿Qué digo si todavía no he trabajado?",
+          "summary": "Elige una tarea del puesto que ya hayas hecho en clase, en casa o como voluntario. Explica qué hiciste, cómo lo hiciste y por qué te interesa repetirlo en ese empleo.",
+          "paragraphs": [
+            "“I’m studying ___. In a recent project, I ___ so that ___. I’d like to use that experience to ___.” Si ya terminaste tus estudios, abre con “I recently finished a course in ___”.",
+            "Por ejemplo, “I’m organized” dice poco. “I made a shared calendar so our group could see every deadline” le permite al entrevistador imaginar cómo trabajas. Usa solo detalles que puedas explicar si te pregunta más."
+          ],
+          "number": "01"
+        },
+        {
+          "id": "servicio",
+          "title": "Atención al cliente y call center",
+          "summary": "Si la vacante pide escuchar y resolver dudas, cuenta una ocasión en la que ayudaste a alguien a entender algo.",
+          "paragraphs": [
+            "“I’m a business student looking for my first customer service role. During orientation, I helped new students register for classes. When someone got stuck, I asked them to show me the last step they completed. I’d like to use that same approach to help customers over the phone.”",
+            "Si te preguntan “What if you don’t know the answer?”, prueba con “I’d check the information with my team and let the customer know when to expect an update.”"
+          ],
+          "number": "02"
+        },
+        {
+          "id": "desarrollo",
+          "title": "Desarrollo de software junior",
+          "summary": "Distingue lo que hizo tu equipo de la parte que resolviste tú.",
+          "paragraphs": [
+            "“I recently finished a web development course. My team built a booking app, and I worked on the sign-up form. I noticed people kept entering dates in the wrong format, so I added an example under the field. I’d like to work on features that make everyday tasks easier.”",
+            "Prepárate para “How did you test it?”. Si solo lo probaron con compañeros, dilo con precisión. “I asked two classmates to fill out the form without my help.”"
+          ],
+          "number": "03"
+        },
+        {
+          "id": "administracion",
+          "title": "Auxiliar administrativo",
+          "summary": "Una tarea cotidiana puede demostrar que sabes revisar información y detectar errores.",
+          "paragraphs": [
+            "“I’m finishing a business administration course. I volunteered at a school event and kept track of registrations in a spreadsheet. I found duplicate entries and checked them with the organizers before we printed the badges. I’d like to bring that attention to detail to your office.”",
+            "Ante “How did you spot the duplicates?”, explica el paso concreto. “I sorted the list by email address and checked the matching rows.”"
+          ],
+          "number": "04"
+        },
+        {
+          "id": "ensayo",
+          "title": "Ensaya tu propia respuesta en 45 segundos",
+          "summary": "Lee la oferta y subraya un verbo, por ejemplo help, build o organize. Escribe tres pistas en una hoja y cierra el guion.",
+          "paragraphs": [
+            "Usa los primeros 10 segundos para presentarte, 25 para contar tu ejemplo y los últimos 10 para conectarlo con la vacante. Son tiempos de práctica, no una regla de entrevista.",
+            "En el segundo intento cambia la pregunta a “Can you walk me through your background?”. Si logras mantener el ejemplo con otras palabras, ya puedes practicar una repregunta."
+          ],
+          "number": "05"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿Cómo digo que sería mi primer empleo en inglés?",
+          "answer": "“This would be my first paid role.” Después enlaza una experiencia concreta con “I’ve already had a chance to practice this skill in…” y menciona dónde la practicaste."
+        },
+        {
+          "question": "¿Y si no estudio ni he hecho prácticas?",
+          "answer": "Usa un proyecto personal real. Por ejemplo, si llevas los pedidos de un negocio familiar, puedes explicar “I keep track of orders and check delivery dates with customers.”"
+        }
+      ],
+      "socialHooks": {
+        "hook": "¿Primera entrevista en inglés?",
+        "takeaways": [
+          "Elige una tarea real",
+          "Explica tu aporte",
+          "Ensaya una repregunta"
+        ],
+        "cta": "Practica tu presentación en Entrevistas de Lingua y recibe comentarios sobre tu respuesta con una cuenta con acceso."
+      }
+    },
+    "en": {
+      "category": "ENGLISH · FIRST JOB",
+      "title": "How to answer “Tell me about yourself”",
+      "titleHighlight": "with no work experience",
+      "seoTitle": "Tell me about yourself with no experience | 3 answers",
+      "description": "Try three first-job interview answers for customer support, software development and office work. Build a short introduction from a real project and rehearse it.",
+      "keywords": [
+        "tell me about yourself no work experience",
+        "first job interview answers"
+      ],
+      "sections": [
+        {
+          "id": "plantilla",
+          "title": "What can I say before my first job?",
+          "summary": "Pick a task from the job posting that you have already tried at school, at home or as a volunteer. Explain what you did, how you did it and why you want to do it again.",
+          "paragraphs": [
+            "“I’m studying ___. In a recent project, I ___ so that ___. I’d like to use that experience to ___.” If you have finished studying, try “I recently finished a course in ___.”",
+            "Make “I’m organized” concrete. “I made a shared calendar so our group could see every deadline” shows how you work. Choose details you can discuss in a follow-up."
+          ],
+          "number": "01"
+        },
+        {
+          "id": "servicio",
+          "title": "Customer service and call centers",
+          "summary": "Use a moment when you helped someone understand a confusing step.",
+          "paragraphs": [
+            "“I’m a business student looking for my first customer service role. During orientation, I helped new students register for classes. When someone got stuck, I asked them to show me the last step they completed. I’d like to use that same approach to help customers over the phone.”",
+            "If asked “What if you don’t know the answer?”, try “I’d check the information with my team and let the customer know when to expect an update.”"
+          ],
+          "number": "02"
+        },
+        {
+          "id": "desarrollo",
+          "title": "Junior software development",
+          "summary": "Separate the team’s project from the part you handled.",
+          "paragraphs": [
+            "“I recently finished a web development course. My team built a booking app, and I worked on the sign-up form. I noticed people kept entering dates in the wrong format, so I added an example under the field. I’d like to work on features that make everyday tasks easier.”",
+            "Expect “How did you test it?” Be precise about who tried it. “I asked two classmates to fill out the form without my help.”"
+          ],
+          "number": "03"
+        },
+        {
+          "id": "administracion",
+          "title": "Administrative assistant",
+          "summary": "Show how you caught an error during an everyday task.",
+          "paragraphs": [
+            "“I’m finishing a business administration course. I volunteered at a school event and kept track of registrations in a spreadsheet. I found duplicate entries and checked them with the organizers before we printed the badges. I’d like to bring that attention to detail to your office.”",
+            "For “How did you spot the duplicates?”, describe the process. “I sorted the list by email address and checked the matching rows.”"
+          ],
+          "number": "04"
+        },
+        {
+          "id": "ensayo",
+          "title": "Rehearse a 45-second introduction",
+          "summary": "Circle one verb in the job posting, such as help, build or organize. Write three cues on paper and put the script away.",
+          "paragraphs": [
+            "Try 10 seconds for your introduction, 25 for the example and 10 to connect it to the role. Adjust the timing to your pace.",
+            "On your second attempt, use “Can you walk me through your background?” Keep the example and change the wording. Then try a follow-up question."
+          ],
+          "number": "05"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How do I say this is my first job?",
+          "answer": "“This would be my first paid role.” Follow it with “I’ve already had a chance to practice this skill in…” and name the setting."
+        },
+        {
+          "question": "What if I have never had an internship or taken a course?",
+          "answer": "Choose a real personal project. If you help run a family business, for instance, you could say “I keep track of orders and check delivery dates with customers.”"
+        }
+      ],
+      "socialHooks": {
+        "hook": "Getting ready for your first interview?",
+        "takeaways": [
+          "Pick a real task",
+          "Explain your part",
+          "Try a follow-up"
+        ],
+        "cta": "Use the Interviews section of Lingua to practice your introduction and get feedback. An eligible account is required."
       }
     }
   }

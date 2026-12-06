@@ -85,7 +85,11 @@ describe("SEO, AEO & GEO Enterprise Suite", () => {
       expect(urls).toContain("https://celaest.com/es/guides/ia-privada-zero-training-empresas");
       expect(urls).toContain("https://celaest.com/en/guides/ingles-tecnico-entrevistas-ia");
       expect(urls).toContain("https://celaest.com/es/faq");
-      expect(urls).toHaveLength(32);
+      expect(urls).toHaveLength(34);
+      for (const lang of ["es", "en"]) {
+        expect(urls).toContain(`https://celaest.com/${lang}/guides/tell-me-about-yourself-sin-experiencia`);
+      }
+      expect(entries.find(e => e.url === "https://celaest.com/es")?.lastModified).toBeUndefined();
       expect(urls).toContain("https://celaest.com/en/faq");
       expect(urls).not.toContain("https://celaest.com/llms.txt");
       expect(urls).not.toContain("https://celaest.com/llms-full.txt");
