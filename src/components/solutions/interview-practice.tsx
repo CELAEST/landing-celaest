@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Headphones, Pause, Play, RotateCcw, Timer } from "lucide-react";
+import { DASHBOARD_URL, LINGUA_INTERVIEW_URL } from "@/lib/constants";
 
 const RESPONSE_SECONDS = 60;
 
@@ -111,12 +112,12 @@ export function InterviewPractice({ questions, locale }: InterviewPracticeProps)
           id="interview-practice-heading"
           className="font-display text-2xl font-semibold tracking-tight sm:text-3xl"
         >
-          {spanish ? "Simulacro de entrevista en inglés" : "English interview practice"}
+          {spanish ? "Ensayo guiado de entrevista en inglés" : "Guided English interview rehearsal"}
         </h2>
         <p className="mt-2 max-w-[54ch] text-sm leading-relaxed text-zinc-300">
           {spanish
-            ? "Escucha la pregunta, responde en voz alta y compara con el ejemplo."
-            : "Listen to the question, answer aloud, and compare with the sample."}
+            ? "Escucha las preguntas, ensaya tu respuesta por tu cuenta y compárala con el ejemplo. Este ejercicio no graba ni evalúa tu voz."
+            : "Listen to the questions, rehearse on your own, and compare with the sample. This exercise does not record or assess your voice."}
         </p>
       </header>
 
@@ -242,6 +243,37 @@ export function InterviewPractice({ questions, locale }: InterviewPracticeProps)
             <ArrowRight className="size-4" aria-hidden="true" />
           </button>
         )}
+
+        <div className="rounded-2xl border border-violet-300/25 bg-violet-400/10 p-4 sm:p-5">
+          <h3 className="font-display text-lg font-semibold text-white">
+            {spanish ? "Recibe comentarios sobre tu respuesta" : "Get feedback on your answer"}
+          </h3>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+            {spanish
+              ? "En Entrevistas de Lingua puedes responder con el micrófono o por escrito. El evaluador revisa el texto de tu respuesta y te sugiere cómo mejorar claridad, gramática y vocabulario."
+              : "In Lingua Interviews, answer with your microphone or by typing. The evaluator reviews your answer as text and suggests how to improve its clarity, grammar, and vocabulary."}
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+            <a
+              href={LINGUA_INTERVIEW_URL}
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-violet-200 px-4 text-sm font-semibold text-[#1c102f] transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+            >
+              {spanish ? "Abrir evaluador en Lingua" : "Open the Lingua evaluator"}
+              <ArrowRight className="size-4" aria-hidden="true" />
+            </a>
+            <a
+              href={`${DASHBOARD_URL}/?mode=signup&product=lingua&coupon=WELCOME`}
+              className="inline-flex min-h-11 items-center text-sm font-medium text-violet-100 underline underline-offset-4"
+            >
+              {spanish ? "Crear cuenta de prueba" : "Create a trial account"}
+            </a>
+          </div>
+          <p className="mt-2 text-xs leading-relaxed text-zinc-300">
+            {spanish
+              ? "La evaluación requiere una cuenta con acceso a Lingua. Si al entrar se abre el panel principal, selecciona Entrevistas."
+              : "Evaluation requires an account with Lingua access. If you land on the main workspace after signing in, select Interviews."}
+          </p>
+        </div>
       </div>
     </section>
   );

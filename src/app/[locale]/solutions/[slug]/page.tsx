@@ -4,7 +4,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
-import { SITE_URL, DASHBOARD_URL } from "@/lib/constants";
+import { SITE_URL, DASHBOARD_URL, LINGUA_INTERVIEW_URL } from "@/lib/constants";
 import { buildPageMetadata } from "@/lib/seo";
 import { getAllGuides, getLocalizedGuideContent } from "@/lib/guides";
 import {
@@ -205,11 +205,17 @@ export default async function SolutionDetailPage({ params }: PageProps) {
           </div>
 
           {item.trialNote && <p className="mt-4 text-xs text-zinc-500">{item.trialNote}</p>}
+          <a
+            href={LINGUA_INTERVIEW_URL}
+            className="mt-4 text-sm text-violet-200 underline underline-offset-4 hover:text-white"
+          >
+            {locale === "es" ? "Ya tengo acceso: abrir el evaluador" : "Already have access? Open the evaluator"}
+          </a>
           <Link
             href="/guides/ingles-tecnico-entrevistas-ia#practice"
             className="mt-4 text-sm text-violet-200 underline underline-offset-4 hover:text-white"
           >
-            {locale === "es" ? "Practicar 3 preguntas sin registro" : "Practice 3 questions without an account"}
+            {locale === "es" ? "Ver 3 preguntas y respuestas de ejemplo" : "See 3 questions and sample answers"}
           </Link>
         </header>
       ) : (

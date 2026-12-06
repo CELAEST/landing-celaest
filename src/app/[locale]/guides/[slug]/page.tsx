@@ -57,7 +57,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
 
   const tocSections = [
     ...(guide.targetSolution === "lingua"
-      ? [{ id: "practice", number: "↗", title: locale === "es" ? "Simulacro" : "Practice" }]
+      ? [{ id: "practice", number: "↗", title: locale === "es" ? "Ensayo guiado" : "Guided rehearsal" }]
       : []),
     ...content.sections.map((s) => ({
       id: s.id,
