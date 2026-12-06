@@ -83,12 +83,11 @@ export function LinguaQuickStartProvider({
           role="dialog"
           aria-modal="true"
           aria-labelledby="lingua-quick-modal-title"
-          onClick={() => setIsOpen(false)}
+          onClick={(event) => {
+            if (event.target === event.currentTarget) setIsOpen(false);
+          }}
         >
-          <div
-            className="relative w-full max-w-[380px] rounded-3xl border border-white/[0.09] bg-[#07070b] px-7 py-8 text-center shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
-            onClick={(e) => e.stopPropagation()}
-          >
+          <div className="relative w-full max-w-[380px] rounded-3xl border border-white/[0.09] bg-[#07070b] px-7 py-8 text-center shadow-[0_32px_90px_rgba(0,0,0,0.85)]">
             <button
               type="button"
               onClick={() => setIsOpen(false)}
@@ -153,7 +152,12 @@ interface LinguaQuickStartTriggerProps {
 export function LinguaQuickStartTrigger({ className, children }: LinguaQuickStartTriggerProps) {
   const ctx = useContext(QuickStartContext);
   return (
-    <button type="button" onClick={() => ctx?.open()} className={className}>
+    <button
+      type="button"
+      data-lingua-quick-start={ctx ? "open" : undefined}
+      onClick={() => ctx?.open()}
+      className={className}
+    >
       {children}
     </button>
   );

@@ -1343,8 +1343,8 @@
         ]
       },
       "ai-mesh": {
-        "seoTitle": "Malla IA (AI Mesh): Orquestación Multi-Modelo Privada para Empresas",
-        "seoDescription": "Conecta y orquesta OpenAI, Anthropic y Google Vertex en una sola capa empresarial con failover automático, Cero-Entrenamiento garantizado, modo BYOK y despliegue On-Premise.",
+        "seoTitle": "Malla IA para empresas: orquestación y control de modelos",
+        "seoDescription": "Evalúa Malla IA para tus procesos de empresa. Compara modelos con un caso de soporte y elige entre API empresarial, claves propias o despliegue en tu red.",
         "keywords": [
           "Malla IA",
           "AI Mesh empresarial",
@@ -1355,7 +1355,7 @@
         "badge": "INFRAESTRUCTURA IA · SOBERANÍA DE DATOS",
         "title1": "Malla IA",
         "title2": "(AI Mesh).",
-        "subtitle": "Unifica los mejores modelos de lenguaje bajo una sola arquitectura con conmutación automática ante fallos, control de presupuestos y garantía vinculante de Cero-Entrenamiento.",
+        "subtitle": "Gestiona los modelos que usa tu equipo para tareas como clasificar solicitudes de soporte. Elige dónde se procesan los datos y configura un modelo de respaldo si tu plan admite varios modelos.",
         "ctaPrimary": "Desplegar Malla IA",
         "ctaSecondary": "Hablar con Ventas Enterprise",
         "metrics": [
@@ -1383,6 +1383,10 @@
           }
         ],
         "faqs": [
+          {
+            "question": "¿Cómo evalúo Malla IA con un proceso de mi empresa?",
+            "answer": "Para evaluar la clasificación de solicitudes de soporte, toma 20 mensajes anonimizados y pide a tu equipo que etiquete cada uno como incidencia, facturación o consulta. Envía al modelo los mismos mensajes con esas tres opciones. Cuenta cuántas respuestas coinciden con el equipo y revisa los errores que enviarían una incidencia urgente a la cola equivocada. Si tu plan admite varios modelos, repite la prueba y compara aciertos, tiempo de respuesta y coste por solicitud antes de decidir qué modelo usar."
+          },
           {
             "question": "¿Cómo garantiza Malla IA que nuestros datos no entrenen modelos públicos?",
             "answer": "A diferencia de los planes gratuitos de consumo, Malla IA opera exclusivamente a través de APIs comerciales empresariales con contratos vinculantes de Zero-Training y procesamiento efímero en RAM, además de ofrecer BYOK y despliegue On-Premise."

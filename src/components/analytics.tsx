@@ -79,11 +79,14 @@ export function Analytics() {
 
       const target = event.target as HTMLElement | null;
       const anchor = target?.closest("a");
-      if (!anchor) return;
+      const trigger = target?.closest('button[data-lingua-quick-start="open"]');
+      if (!anchor && !trigger) return;
 
-      const href = anchor.getAttribute("href");
-      const label = anchor.getAttribute("aria-label") || anchor.textContent || "";
-      const payload = resolveClickConversionEvent(href, window.location.pathname, label);
+      const href = anchor?.getAttribute("href") ?? null;
+      const label = anchor?.getAttribute("aria-label") || anchor?.textContent || "";
+      const payload = trigger
+        ? { name: "lingua_trial_modal_open", params: { source_path: window.location.pathname } }
+        : resolveClickConversionEvent(href, window.location.pathname, label);
 
       if (!payload) return;
 

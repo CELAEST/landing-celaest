@@ -45,6 +45,7 @@ export function resolveClickConversionEvent(
         return {
           name: "cta_signup_click",
           params: {
+            ...(url.searchParams.get("product") === "lingua" ? { product: "lingua" } : {}),
             plan,
             billing_cycle: billingCycle,
             source_path: sourcePath,

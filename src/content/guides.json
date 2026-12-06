@@ -304,10 +304,10 @@
     "targetSolution": "lingua",
     "es": {
       "category": "CELAEST LINGUA · CARRERA",
-      "title": "Cómo dominar el inglés técnico y superar entrevistas internacionales con IA",
-      "titleHighlight": "(Método Práctico)",
-      "seoTitle": "Inglés Técnico y Entrevistas Internacionales con IA | CELAEST Lingua",
-      "description": "Guía práctica para ingenieros, analistas y ejecutivos: por qué fallan las apps gamificadas y cómo usar fonética IPA, lectura contextual y simuladores IA reales.",
+      "title": "Entrevista de trabajo en inglés",
+      "titleHighlight": "3 preguntas con respuestas de ejemplo",
+      "seoTitle": "Entrevista en inglés: 3 preguntas y respuestas para practicar",
+      "description": "Ensaya tu presentación, explica un logro y defiende una decisión en inglés. Incluye respuestas de ejemplo para perfiles técnicos y un ejercicio oral de cinco minutos.",
       "keywords": [
         "inglés técnico con IA",
         "preparar entrevistas en inglés con inteligencia artificial",
@@ -318,60 +318,60 @@
         {
           "id": "problema-apps",
           "number": "01",
-          "title": "Por qué las apps tradicionales no te preparan para una reunión o entrevista",
-          "summary": "Memorizar frases aisladas durante cinco minutos al día no desarrolla fluidez bajo presión en una llamada técnica o ejecutiva.",
+          "title": "Tell me about yourself",
+          "summary": "Preséntate en tres frases: qué haces, un ejemplo de tu trabajo y qué buscas en este puesto.",
           "paragraphs": [
-            "Quienes trabajan en tecnología, finanzas u operaciones no necesitan traducir frases genéricas de viaje; necesitan explicar arquitectura de sistemas, métricas de negocio, bloqueos de proyecto y responder preguntas difíciles en entrevistas reales.",
-            "El salto real ocurre cuando entrenas con vocabulario de tu industria, escuchas la pronunciación exacta con referencia fonética IPA y practicas hablar en escenarios laborales realistas."
+            "Ejemplo para una analista: “I’m a data analyst working with sales teams. Last quarter I built a dashboard that helped our team spot missing orders. I’d like to bring that experience to a role where I can work more closely with operations.”",
+            "Tu turno: sustituye el puesto y el proyecto por los tuyos. Di tu respuesta en voz alta en 45 segundos. Después responde sin mirar tus notas: “What was your part in that project?”"
           ]
         },
         {
           "id": "lectura-fonetica",
           "number": "02",
-          "title": "Lectura contextual + Fonética IPA al instante",
-          "summary": "Comprender textos técnicos sin interrumpir tu ritmo y corregir errores de pronunciación desde la raíz.",
+          "title": "Tell me about a problem you solved",
+          "summary": "Cuenta un problema concreto con el método STAR: situación, tarea, acción y resultado.",
           "paragraphs": [
-            "En CELAEST Lingua cada lectura está enfocada en contextos reales de negocio y tecnología. Al seleccionar cualquier término técnico o expresión ejecutiva obtienes su transcripción fonética IPA, audio claro y traducción contextual precisa.",
-            "Esto elimina la falsa confianza de leer en silencio y te permite pronunciar con seguridad términos clave durante presentaciones o daily standups."
+            "Ejemplo para un desarrollador: “Our checkout was failing during peak hours. I was responsible for finding the cause. I traced the failures to a slow database query and added an index. The next time traffic peaked, customers could finish their orders.”",
+            "Tu turno: elige una incidencia que hayas resuelto. Usa “I” al describir tu contribución y “we” para el resultado del equipo. Si conoces el impacto, cuantifícalo con una cifra que puedas explicar."
           ]
         },
         {
           "id": "simulador-entrevistas",
           "number": "03",
-          "title": "Simulador de entrevistas y coaching oral 24/7 en navegador",
-          "summary": "Practica respuestas reales a cualquier hora sin coordinar agendas ni pagar mentorías costosas por hora.",
+          "title": "Why did you choose that approach?",
+          "summary": "Cuando te pidan justificar una decisión, compara dos opciones y menciona una desventaja de la que elegiste.",
           "paragraphs": [
-            "CELAEST Lingua opera 100% en el navegador (Windows, macOS, Linux, iOS y Android) con activación inmediata tras el pago. Puedes entrenar entrevistas simuladas adaptadas a tu cargo y recibir retroalimentación estructurada sobre claridad y vocabulario.",
-            "Para empresas, una sola suscripción Pro ($29/mes) cubre hasta 15 miembros del equipo desde un panel centralizado, y Enterprise ($99/mes) escala a miembros ilimitados."
+            "Ejemplo para operaciones: “We considered replacing the reporting tool or automating the spreadsheet we already used. I chose the spreadsheet because the team needed a working report by Friday. The trade-off was that someone still had to review the data.”",
+            "Simulación de cinco minutos: dedica un minuto a anotar tres palabras clave para cada respuesta. Habla durante tres minutos, uno por pregunta. En el minuto final, escucha una grabación o repite la frase que más te costó. Comprueba si un oyente podría explicar qué decidiste y por qué."
           ]
         }
       ],
       "faqs": [
         {
-          "question": "¿CELAEST Lingua sirve para ingenieros y perfiles financieros?",
-          "answer": "Sí. Está diseñado específicamente para vocabulario profesional, técnico, financiero y ejecutivo, con simulador de entrevistas adaptado a tu rol."
+          "question": "¿Cómo pido que repitan una pregunta en inglés?",
+          "answer": "Para pedir una repetición, prueba con “Could you repeat the last part, please?”. Para aclarar el alcance, pregunta “Do you mean the technical problem or the impact on the team?”. Después responde al punto que te confirmen."
         },
         {
-          "question": "¿Se puede contratar para todo un equipo de trabajo?",
-          "answer": "Sí. El plan Starter ($0) cubre 2 miembros, Pro ($29/mes) permite gestionar hasta 15 miembros y Enterprise ($99/mes) ofrece miembros ilimitados."
+          "question": "¿Qué digo si necesito tiempo para pensar?",
+          "answer": "Puedes decir “Let me think of a specific example”. Haz una pausa breve, elige un caso de tu experiencia y empieza por situar al entrevistador: “In my last role, we had to…”."
         }
       ],
       "socialHooks": {
-        "hook": "Perder un salario en dólares o un ascenso global casi nunca es por falta de habilidad técnica; suele ser por no poder defender tu trabajo en inglés.",
+        "hook": "Tres preguntas para ensayar antes de una entrevista de trabajo en inglés.",
         "takeaways": [
-          "Por qué las apps gamificadas no sirven para entrevistas técnicas o ejecutivas",
-          "Cómo combinar lectura de tu industria con fonética IPA exacta",
-          "Entrenamiento oral 24/7 en navegador para profesionales y equipos B2B"
+          "Presenta tu experiencia en 45 segundos",
+          "Describe tu aportación con el método STAR",
+          "Practica una repregunta sobre tu decisión"
         ],
-        "cta": "Activa CELAEST Lingua hoy mismo en tu navegador"
+        "cta": "Abre CELAEST Lingua para ensayar la entrevista en voz alta con un tutor de IA."
       }
     },
     "en": {
       "category": "CELAEST LINGUA · CAREER",
-      "title": "How to Master Technical English and Ace Global Interviews with AI",
-      "titleHighlight": "(Practical Playbook)",
-      "seoTitle": "Technical English & AI Interview Prep Playbook | CELAEST Lingua",
-      "description": "A practical guide for engineers, analysts, and executives: why casual apps fall short and how IPA phonetics, domain reading, and AI mock interviews build workplace fluency.",
+      "title": "Job interviews in English",
+      "titleHighlight": "Three questions with sample answers",
+      "seoTitle": "Job interview in English: 3 questions and sample answers",
+      "description": "Practice introducing yourself, explaining a project and defending a decision in English. Try three sample answers and a five-minute speaking drill.",
       "keywords": [
         "technical English with AI",
         "AI interview simulator in English",
@@ -382,52 +382,52 @@
         {
           "id": "why-apps-fail",
           "number": "01",
-          "title": "Why casual language apps fail in real meetings and interviews",
-          "summary": "Tap-to-translate streaks never build spontaneous fluency for architecture reviews, stakeholder calls, or technical interviews.",
+          "title": "Tell me about yourself",
+          "summary": "Use three sentences to explain what you do, give a recent example and connect it to the role.",
           "paragraphs": [
-            "Engineers, analysts, and executives don't need tourist flashcards—they need to explain system trade-offs, business KPIs, and complex roadblocks clearly under interview pressure.",
-            "Real progress happens when reading, pronunciation, and speaking drills revolve around actual workplace domains."
+            "“I’m a data analyst working with sales teams. Last quarter I built a dashboard that helped our team spot missing orders. I’d like to bring that experience to a role where I can work more closely with operations.”",
+            "Replace the role and project with your own. Give yourself 45 seconds. Then answer a follow-up without your notes: “What was your part in that project?”"
           ]
         },
         {
           "id": "contextual-ipa",
           "number": "02",
-          "title": "Contextual domain reading with instant IPA phonetics",
-          "summary": "Eliminate guesswork on technical pronunciation before stepping into live global calls.",
+          "title": "Tell me about a problem you solved",
+          "summary": "Use STAR to explain the situation, task, action and result.",
           "paragraphs": [
-            "Inside CELAEST Lingua, clicking any term during technical or business reading immediately surfaces its exact IPA phonetic transcription, clear pronunciation audio, and domain-accurate meaning.",
-            "Teams retain precision without breaking reading flow."
+            "“Our checkout was failing during peak hours. I was responsible for finding the cause. I traced the failures to a slow database query and added an index. The next time traffic peaked, customers could finish their orders.”",
+            "Pick an incident you worked on. Use “I” for your contribution and “we” for the team’s result. Include a number if you can explain how it was measured."
           ]
         },
         {
           "id": "browser-coaching",
           "number": "03",
-          "title": "On-demand AI interview coaching right in your browser",
-          "summary": "Rehearse role-specific interviews 24/7 across desktop and mobile with zero software installation.",
+          "title": "Why did you choose that approach?",
+          "summary": "Compare two options and name one drawback of the one you chose.",
           "paragraphs": [
-            "CELAEST Lingua runs 100% in any modern web browser with immediate activation upon signup. Professionals train real interview answers while receiving structured clarity feedback.",
-            "For corporate teams, Pro ($29/mo) unlocks centralized access for up to 15 team members, and Enterprise ($99/mo) supports unlimited seats."
+            "“We considered replacing the reporting tool or automating the spreadsheet we already used. I chose the spreadsheet because the team needed a working report by Friday. The trade-off was that someone still had to review the data.”",
+            "Try a five-minute mock interview. Spend the first minute writing three cues per question. Speak for one minute per answer. In the final minute, listen back or repeat the hardest sentence. Could a listener explain what you chose and why?"
           ]
         }
       ],
       "faqs": [
         {
-          "question": "Is CELAEST Lingua suited for software engineers and finance teams?",
-          "answer": "Yes. It focuses on professional, technical, and executive communication with role-adapted interview simulations and instant IPA lookup."
+          "question": "How do I ask the interviewer to repeat a question?",
+          "answer": "Try “Could you repeat the last part, please?” To clarify the scope, ask “Do you mean the technical problem or the impact on the team?” Then address the part they confirm."
         },
         {
-          "question": "Can companies roll out CELAEST Lingua for multiple employees?",
-          "answer": "Yes. Starter ($0) covers 2 members, Pro ($29/mo) covers up to 15 team members, and Enterprise ($99/mo) supports unlimited team seats from one dashboard."
+          "question": "What can I say if I need time to think?",
+          "answer": "Say “Let me think of a specific example.” Pause, pick one experience and give the interviewer the setting: “In my last role, we had to…”"
         }
       ],
       "socialHooks": {
-        "hook": "Strong engineers rarely miss global opportunities for lack of technical skill—they miss them when explaining their work under interview pressure.",
+        "hook": "Practice three questions before your next job interview in English.",
         "takeaways": [
-          "Why casual streak apps fail technical and executive interviews",
-          "Pairing domain reading with instant IPA phonetics",
-          "Browser-based 24/7 AI oral coaching for solo pros and corporate teams"
+          "Introduce yourself in 45 seconds",
+          "Explain your contribution using STAR",
+          "Answer a follow-up about a decision"
         ],
-        "cta": "Start CELAEST Lingua in your browser today"
+        "cta": "Open CELAEST Lingua to practice out loud with an AI tutor. You can start a 15-day trial without a card."
       }
     }
   },
