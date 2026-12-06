@@ -755,5 +755,141 @@
         "cta": "Use the Interviews section of Lingua to practice your introduction and get feedback. An eligible account is required."
       }
     }
+  },
+  {
+    "slug": "entrevista-call-center-ingles",
+    "targetSolution": "lingua",
+    "publishedAt": "2026-12-06",
+    "readMinutes": 3,
+    "es": {
+      "category": "INGLÉS · SERVICIO AL CLIENTE",
+      "title": "Entrevista de call center en inglés",
+      "titleHighlight": "con una llamada de práctica",
+      "seoTitle": "Entrevista de call center en inglés | Práctica gratis",
+      "description": "Atiende a un cliente molesto en tres turnos sin registrarte. Elige tus respuestas en inglés, descubre cómo mejorarlas y ensaya dos preguntas de entrevista.",
+      "keywords": [
+        "entrevista de call center en inglés",
+        "role play en inglés para call center"
+      ],
+      "sections": [
+        {
+          "id": "motivacion",
+          "number": "01",
+          "title": "Why do you want to work in a call center?",
+          "summary": "Cuenta una experiencia en la que ayudaste a alguien. Elige una habilidad que puedas demostrar, aunque sea tu primer empleo.",
+          "paragraphs": [
+            "“I enjoy helping people solve problems. At my last volunteer event, I helped visitors find their appointments. I learned to ask one clear question at a time, especially when someone was in a hurry.”",
+            "Cambia el evento por una situación tuya. Si te preguntan “What did you ask?”, responde con la primera pregunta que hiciste. Por ejemplo, “Do you have your booking confirmation?”"
+          ]
+        },
+        {
+          "id": "cliente",
+          "number": "02",
+          "title": "How would you handle an angry customer?",
+          "summary": "Deja que el cliente explique lo ocurrido y confirma qué quiere resolver antes de proponer una solución.",
+          "paragraphs": [
+            "“I’d let the customer finish, summarize the issue and check the order history. If I needed more time, I’d agree on a specific time to call back.”",
+            "“I understand” queda más claro si especificas qué entendiste. Prueba con “You were expecting the package yesterday and you need it for tomorrow. Is that right?”"
+          ]
+        },
+        {
+          "id": "cobro",
+          "number": "03",
+          "title": "Role play en inglés para call center con un cobro duplicado",
+          "summary": "Practica con otra persona. Pídele que lea las líneas del cliente y cubre las del agente antes de responder.",
+          "paragraphs": [
+            "Customer — “I was charged twice for the same order.”",
+            "Agent — “I’m sorry about that. Could you tell me whether both charges have gone through or one is still pending?”",
+            "Customer — “One says pending.”",
+            "Agent — “Thanks for checking. Let me review the payment history before we decide on the next step.”",
+            "Ahora cambia “One says pending” por “Both charges went through”. ¿Cómo cambiaría tu respuesta? Una opción es “I’ll check both transactions and explain how we can open a billing case.”"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿Qué digo si no entiendo al cliente en inglés?",
+          "answer": "Pide que repita el dato concreto. “Could you repeat the last four digits, please?” Después confirma lo que escuchaste con “Did you say four eight two one?”"
+        },
+        {
+          "question": "¿Cómo puedo poner al cliente en espera en inglés?",
+          "answer": "Explica el motivo y pide permiso. “May I put you on hold for a minute while I check the account?” Espera su respuesta y, al volver, empieza con “Thanks for waiting.”"
+        }
+      ],
+      "socialHooks": {
+        "hook": "¿Qué responderías si un pedido no llega a tiempo?",
+        "takeaways": [
+          "Reconoce la urgencia",
+          "Consulta el historial",
+          "Acuerda un seguimiento"
+        ],
+        "cta": "Ensaya respuestas propias con el tutor de inglés de Lingua."
+      }
+    },
+    "en": {
+      "category": "ENGLISH · CUSTOMER SERVICE",
+      "title": "Call center interview in English",
+      "titleHighlight": "with a practice call",
+      "seoTitle": "Call center interview in English | Free practice call",
+      "description": "Handle an upset customer in three turns without signing up. Choose your replies, get feedback and rehearse two common call center interview questions.",
+      "keywords": [
+        "call center interview in English",
+        "customer service role play"
+      ],
+      "sections": [
+        {
+          "id": "motivacion",
+          "number": "01",
+          "title": "Why do you want to work in a call center?",
+          "summary": "Choose a time you helped someone. Show one skill you can bring to the job, even if it is your first role.",
+          "paragraphs": [
+            "“I enjoy helping people solve problems. At my last volunteer event, I helped visitors find their appointments. I learned to ask one clear question at a time, especially when someone was in a hurry.”",
+            "Replace the event with your own experience. If asked “What did you ask?”, give the actual question. For instance, “Do you have your booking confirmation?”"
+          ]
+        },
+        {
+          "id": "cliente",
+          "number": "02",
+          "title": "How would you handle an angry customer?",
+          "summary": "Let the customer finish and confirm what they need before offering a solution.",
+          "paragraphs": [
+            "“I’d let the customer finish, summarize the issue and check the order history. If I needed more time, I’d agree on a specific time to call back.”",
+            "Make “I understand” specific. Try “You were expecting the package yesterday and you need it for tomorrow. Is that right?”"
+          ]
+        },
+        {
+          "id": "cobro",
+          "number": "03",
+          "title": "Role play a duplicate charge",
+          "summary": "Ask a partner to read the customer lines. Cover the agent’s lines and try answering before you look.",
+          "paragraphs": [
+            "Customer — “I was charged twice for the same order.”",
+            "Agent — “I’m sorry about that. Could you tell me whether both charges have gone through or one is still pending?”",
+            "Customer — “One says pending.”",
+            "Agent — “Thanks for checking. Let me review the payment history before we decide on the next step.”",
+            "Now replace “One says pending” with “Both charges went through”. How would your reply change? Try “I’ll check both transactions and explain how we can open a billing case.”"
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What if I miss part of the customer’s response?",
+          "answer": "Ask for the specific detail. “Could you repeat the last four digits, please?” Then confirm what you heard with “Did you say four eight two one?”"
+        },
+        {
+          "question": "How do I put a caller on hold politely?",
+          "answer": "Explain why and ask permission. “May I put you on hold for a minute while I check the account?” Wait for their answer and say “Thanks for waiting” when you return."
+        }
+      ],
+      "socialHooks": {
+        "hook": "What would you say about a late order?",
+        "takeaways": [
+          "Acknowledge urgency",
+          "Check the history",
+          "Agree on a follow-up"
+        ],
+        "cta": "Practice your own answers with Lingua."
+      }
+    }
   }
 ]

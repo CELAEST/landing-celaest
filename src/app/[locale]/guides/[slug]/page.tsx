@@ -17,6 +17,7 @@ import { SolutionStickyIndex } from "@/components/solutions/solution-sticky-inde
 import { SolutionFaqList } from "@/components/solutions/solution-faq-list";
 import { LegalSectionView } from "@/components/legal/legal-section-view";
 import { InterviewPractice } from "@/components/solutions/interview-practice";
+import { CallCenterPractice } from "@/components/solutions/call-center-practice";
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => getAllGuideSlugs().map((slug) => ({ locale, slug })));
@@ -56,7 +57,9 @@ export default async function GuideDetailPage({ params }: PageProps) {
   const content = getLocalizedGuideContent(guide, locale);
 
   const rehearsal = slug === "ingles-tecnico-entrevistas-ia";
+  const callCenter = slug === "entrevista-call-center-ingles";
   const tocSections = [
+    ...(callCenter ? [{ id: "practice", number: "↗", title: locale === "es" ? "Llamada de práctica" : "Practice call" }] : []),
     ...(rehearsal
       ? [{ id: "practice", number: "↗", title: locale === "es" ? "Ensayo guiado" : "Guided rehearsal" }]
       : []),
@@ -117,6 +120,7 @@ export default async function GuideDetailPage({ params }: PageProps) {
 
       <div className="legal-editorial-grid pt-4">
         <div className="w-full">
+          {callCenter && <CallCenterPractice locale={locale} />}
           {rehearsal && (
             <InterviewPractice
               questions={content.sections.map(({ id, title, summary, paragraphs }) => ({
@@ -143,6 +147,11 @@ export default async function GuideDetailPage({ params }: PageProps) {
                 Comparar modelos de inteligencia artificial con Malla IA
               </Link>
             </nav>
+          )}
+          {guide.targetSolution === "lingua" && !callCenter && (
+            <Link href="/guides/entrevista-call-center-ingles#practice" className="mt-8 block text-violet-300 underline underline-offset-4 hover:text-white">
+              {locale === "es" ? "Practicar una llamada de call center en inglés" : "Practice a call center interview in English"}
+            </Link>
           )}
           {guide.targetSolution === "lingua" && (
             <Link
