@@ -134,6 +134,16 @@ export default async function GuideDetailPage({ params }: PageProps) {
             ))}
           </div>
 
+          {locale === "es" && slug === "catalogo-tienda-automatizaciones-ia-workflows" && (
+            <nav aria-label="Recursos para automatizar procesos" className="my-8 flex flex-col gap-4 text-violet-300 underline underline-offset-4">
+              <Link href="/guides/automatizacion-excel-python-empresas">
+                Cómo automatizar informes con Excel y Python
+              </Link>
+              <Link href="/solutions/ai-mesh">
+                Comparar modelos de inteligencia artificial con Malla IA
+              </Link>
+            </nav>
+          )}
           {guide.targetSolution === "lingua" && (
             <Link
               className="my-8 inline-flex items-center gap-3 text-violet-300 underline underline-offset-4 hover:text-white"

@@ -6,10 +6,10 @@
     "targetSolution": "automation",
     "es": {
       "category": "CATÁLOGO DE AUTOMATIZACIONES · WORKFLOWS",
-      "title": "Catálogo y Tienda de Automatizaciones con IA: Qué Procesos Automatizar por Departamento y Cuánto Ahorra tu Empresa",
-      "titleHighlight": "(Guía Completa 2026)",
-      "seoTitle": "Guía de Automatización con IA y Workflows B2B",
-      "description": "Qué es un catálogo y tienda de automatizaciones con IA, mapa completo de workflows por departamento (Comercial, Finanzas, Operaciones, RRHH) y cuánto tiempo ahorra en Colombia, LATAM y global.",
+      "title": "Cómo automatizar procesos con IA",
+      "titleHighlight": "en ventas, finanzas y operaciones",
+      "seoTitle": "Automatización de procesos con IA y flujos sin código",
+      "description": "Aprende a detectar solicitudes de compra, evitar duplicados en el CRM y calcular el tiempo que ahorras. Compara flujos sin código, macros de Excel y Python.",
       "keywords": [
         "catálogo de automatizaciones con IA",
         "tienda de automatizaciones",
@@ -21,62 +21,73 @@
         {
           "id": "que-es-catalogo-ia",
           "number": "01",
-          "title": "Qué es un catálogo y tienda de automatizaciones con IA y cómo funciona un workflow",
-          "summary": "Un catálogo y tienda de automatizaciones con IA es una recopilación organizada y verificada de workflows (flujos de trabajo), agentes de inteligencia artificial, scripts de Python, macros de Excel y aplicaciones SaaS listas para conectar herramientas y eliminar tareas repetitivas.",
+          "title": "¿Por dónde empezar la gestión de procesos con IA?",
+          "summary": "Elige una tarea que se repita y tenga un resultado fácil de comprobar. Por ejemplo, convertir los mensajes de un formulario en tareas para el equipo comercial.",
           "paragraphs": [
-            "En lugar de programar integraciones desde cero durante semanas o depender de plantillas sueltas sin soporte ni control de seguridad, una tienda o catálogo empresarial como CELAEST centraliza activos auditados listos para activar en producción.",
-            "Cada workflow conecta un disparador (nuevo lead, archivo recibido, webhook de GitHub o cierre contable) con una acción automatizada (orquestación en Malla IA, actualización en Google Sheets, alerta en Slack o bot de WhatsApp/Telegram) bajo gobierno centralizado."
+            "Una regla puede detectar si el correo ya está en tu CRM. La IA resulta útil cuando hay que interpretar texto libre. Si alguien escribe “necesito una cotización para 25 puestos antes del viernes”, el sistema puede proponer una categoría, una cantidad y una fecha para que ventas las confirme.",
+            "Antes de elegir una herramienta, toma diez solicitudes anteriores y anota qué habría tenido que hacer el equipo con cada una. Incluye un contacto repetido, un mensaje ambiguo y una consulta de soporte. Esos casos te permitirán comparar el resultado del flujo con decisiones reales."
           ]
         },
         {
           "id": "mapa-por-departamento",
           "number": "02",
-          "title": "Mapa de automatizaciones por departamento: Comercial, Finanzas, Operaciones y RRHH",
-          "summary": "Clasificar las automatizaciones por área permite priorizar primero los flujos con mayor retorno inmediato en horas ahorradas.",
+          "title": "Cómo crear un flujo de ventas sin código",
+          "summary": "Combina un formulario, un editor visual de automatizaciones y un CRM. Comprueba primero que el editor permita buscar registros, crear condiciones y enviar tareas a revisión.",
           "paragraphs": [
-            "Dentro del ecosistema CELAEST organizamos las soluciones y activos digitales según la necesidad real de cada departamento:"
+            "Este es un ejemplo de diseño. Las integraciones disponibles dependen del catálogo, los permisos y el plan de cada herramienta."
           ],
           "points": [
-            "Comercial, Ventas y Atención al Cliente (12–18 h/semana ahorradas): bots conversacionales para WhatsApp y Telegram con IA, calificación automática de leads y sincronización CRM + Slack.",
-            "Finanzas, Contabilidad y Administración (10–20 h/semana ahorradas): macros de Excel VBA de grado producción para conciliación bancaria, cierres contables y reportes gerenciales sin errores manuales.",
-            "Operaciones, Datos e Ingeniería (15–25 h/semana ahorradas): scripts de Python verificados, pipelines ETL, web scraping estructurado, puentes con Google Sheets y webhooks de GitHub.",
-            "Talento y RRHH (Fluidez 24/7): CELAEST Lingua para adquisición de inglés técnico y ejecutivo con fonética IPA y simulador de entrevistas laborales en navegador.",
-            "Dirección, TI y Ciberseguridad (0% filtración): Malla IA (AI Mesh) para orquestar OpenAI, Anthropic y Google Vertex con failover automático, Cero-Entrenamiento, BYOK u On-Premise."
+            "Recibe el formulario y busca el correo en el CRM. Si ya existe, incorpora el mensaje a su historial en vez de crear otro contacto.",
+            "Enriquece la ficha con la empresa y el sector si ya figuran en tus fuentes autorizadas. Deja en blanco los datos que no puedas comprobar.",
+            "Identifica señales de intención de compra. Una petición de precio, cantidad y fecha merece revisión comercial. Una duda sobre una factura existente corresponde a soporte.",
+            "Guarda junto a la categoría la frase que justifica la decisión. Si no hay evidencia clara, deriva el caso a una persona.",
+            "Crea una tarea con responsable y fecha. Vuelve a procesar el mismo formulario para comprobar que no se creen dos tareas."
           ]
         },
         {
           "id": "por-que-ecosistema-gobernado",
           "number": "03",
-          "title": "Por qué elegir un ecosistema gobernado frente a plantillas sueltas",
-          "summary": "Operado desde Colombia con alcance internacional, CELAEST unifica licencias, auditoría y aplicaciones SaaS desde Starter ($0) y Pro ($29 USD/mes).",
+          "title": "Cuándo usar Excel, Python o un editor visual",
+          "summary": "Elige según el origen de los datos, la frecuencia del proceso y quién se encargará de corregir los errores.",
           "paragraphs": [
-            "Descargar scripts aislados de foros o pagar múltiples herramientas fragmentadas multiplica la deuda técnica y deja a la empresa sin trazabilidad ni soporte.",
-            "En CELAEST reduces hasta 70% la deuda técnica, multiplicas 3x la eficiencia operativa y escalas con control de hasta 15 miembros en el plan Pro ($29 USD/mes) o miembros ilimitados y acceso automático a todos los futuros lanzamientos en el plan Enterprise ($99 USD/mes)."
+            "En finanzas, una macro de Excel puede comparar dos hojas por referencia e importe y separar las diferencias para revisión. Prueba primero dos pagos del mismo valor con referencias distintas.",
+            "En operaciones, un script de Python puede consolidar archivos de varias sedes. Si una sede cambia el nombre de una columna, el proceso debe señalar el archivo afectado antes de mezclar los datos.",
+            "En ventas, un editor visual suele ser suficiente cuando el formulario y el CRM ya tienen conectores. Si necesitas clasificar mensajes con distintos modelos, compara sus resultados con las mismas solicitudes antes de elegir."
+          ]
+        },
+        {
+          "number": "04",
+          "id": "calcular-ahorro",
+          "title": "Cómo medir el ahorro de una automatización",
+          "summary": "Multiplica el número de casos por los minutos que ahorras en cada uno y resta el tiempo de revisión y mantenimiento.",
+          "paragraphs": [
+            "Ejemplo hipotético. Si tramitas 80 solicitudes a la semana y pasas de 6 a 2 minutos por caso, recuperas 320 minutos. Si dedicas 50 minutos a resolver excepciones y 30 a mantenimiento, el ahorro neto es de 240 minutos, es decir, 4 horas semanales.",
+            "Durante la prueba registra también los duplicados, las solicitudes mal clasificadas y el tiempo hasta la primera respuesta. Si los errores aumentan, revisa la regla que los produce antes de ampliar el flujo."
           ]
         }
       ],
       "faqs": [
         {
-          "question": "¿Dónde encontrar un catálogo de automatizaciones con IA confiable en Colombia y Latinoamérica?",
-          "answer": "CELAEST (celaest.com) ofrece un catálogo verificado de automatizaciones con IA, workflows empresariales, scripts de Python, macros de Excel, orquestación Malla IA (Zero-Training) y CELAEST Lingua, operado desde Colombia con alcance internacional en español e inglés."
+          "question": "¿Puedo automatizar ventas sin saber programar?",
+          "answer": "Sí, cuando tus herramientas ofrecen conectores para las operaciones que necesitas. Comprueba que puedas buscar un contacto antes de crearlo y consultar el historial de errores."
         },
         {
-          "question": "¿Cuál es la diferencia entre una plantilla suelta y un ecosistema como CELAEST?",
-          "answer": "Las plantillas sueltas no tienen gobierno de licencias, auditoría ni soporte. CELAEST combina workflows y activos verificados listos para validar en sandbox con aplicaciones SaaS activas, control de dispositivos, registros de auditoría de hasta 365 días y SLA empresarial."
+          "question": "¿Qué señales de compra conviene revisar primero?",
+          "answer": "Prioriza peticiones explícitas de cotización, disponibilidad, plazos o una demostración. Una visita aislada a una página no basta para deducir que alguien quiere comprar."
         },
         {
-          "question": "¿Cuánto tiempo y dinero ahorra una empresa al automatizar sus flujos de trabajo?",
-          "answer": "Dependiendo del área, los equipos ahorran entre 10 y 25 horas semanales en reportes manuales, conciliaciones y extracción de datos, reduciendo hasta 70% su deuda técnica con Starter gratuito ($0) y planes Pro desde $29 USD/mes."
+          "question": "¿Cómo elijo una automatización del catálogo de CELAEST?",
+          "answer": "Busca el tipo de archivo o aplicación que utilizas, revisa qué datos necesita y compara el resultado esperado con un caso de prueba de tu empresa. Confirma las integraciones antes de contratar."
         }
       ],
       "socialHooks": {
-        "hook": "¿Cuánto tiempo pierde tu empresa cada semana en tareas repetitivas que un workflow verificado ya resuelve en segundos?",
+        "hook": "¿Cuánto tiempo recuperas al automatizar solicitudes comerciales?",
         "takeaways": [
-          "Qué automatizar primero en Comercial, Finanzas, Operaciones, TI y RRHH",
-          "Ahorro real estimado de 10 a 25 horas por semana por equipo",
-          "Por qué unificar workflows, scripts Python, macros Excel y Malla IA en un solo catálogo"
+          "Evita contactos duplicados",
+          "Distingue ventas de soporte",
+          "Descuenta el tiempo de revisión"
         ],
-        "cta": "Explora el Catálogo y Tienda de Automatizaciones CELAEST"
+        "cta": "Consulta las automatizaciones de Excel, Python y conectores de CELAEST."
       }
     },
     "en": {
@@ -153,7 +164,8 @@
         ],
         "cta": "Explore the CELAEST AI Automation Catalog & Workflow Store"
       }
-    }
+    },
+    "updatedAt": "2026-12-06"
   },
   {
     "slug": "ia-privada-zero-training-empresas",

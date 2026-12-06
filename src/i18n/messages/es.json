@@ -1241,7 +1241,7 @@
         "badge": "CELAEST LINGUA · 15 DÍAS GRATIS SIN TARJETA",
         "title1": "Practica tu entrevista de trabajo en inglés",
         "title2": "con un tutor de IA en vivo.",
-        "subtitle": "Practica entrevistas técnicas, reuniones laborales y pronunciación fonética IPA desde tu navegador. Al crear tu cuenta activamos tus 15 días gratis automáticamente y entras directo a practicar.",
+        "subtitle": "Responde por voz o por escrito y recibe sugerencias sobre la claridad, la gramática y el vocabulario de tu respuesta. Practica desde el navegador con 15 días gratis sin tarjeta.",
         "ctaPrimary": "Empezar a practicar inglés",
         "ctaSecondary": "Ver demo (1 min)",
         "trialNote": "Sin tarjeta · Activación automática al iniciar sesión · Luego COP $28.000/mes ($7 USD)",
@@ -1325,6 +1325,14 @@
         ],
         "faqs": [
           {
+            "question": "¿Cómo practicar una entrevista de trabajo en inglés gratis?",
+            "answer": "Empieza con las tres preguntas de la guía abierta. Puedes escuchar el audio, ensayar con cronómetro y consultar respuestas de ejemplo sin registrarte. Para recibir comentarios sobre tu respuesta, activa la prueba de Lingua y abre Entrevistas."
+          },
+          {
+            "question": "¿Qué puedo ensayar para una entrevista de call center en inglés?",
+            "answer": "Prueba con “How would you handle an upset customer?”. Explica cómo escucharías al cliente, confirmarías el problema y acordarías el siguiente paso. Por ejemplo, “I’d check the order details and let the customer know when I can give them an update.”"
+          },
+          {
             "question": "¿En qué se diferencia CELAEST Lingua de apps tradicionales como Duolingo?",
             "answer": "Las apps tradicionales están pensadas para vocabulario básico gamificado. CELAEST Lingua está construido para profesionales y empresas: trabaja con escenarios técnicos y ejecutivos reales, análisis léxico instantáneo con fonética IPA, entrenamiento oral fluido con IA y simulación de entrevistas laborales."
           },
@@ -1343,7 +1351,7 @@
         ]
       },
       "ai-mesh": {
-        "seoTitle": "Malla IA para empresas: orquestación y control de modelos",
+        "seoTitle": "Malla IA para empresas y gestión de modelos de IA",
         "seoDescription": "Evalúa Malla IA para tus procesos de empresa. Compara modelos con un caso de soporte y elige entre API empresarial, claves propias o despliegue en tu red.",
         "keywords": [
           "Malla IA",
@@ -1354,8 +1362,8 @@
         ],
         "badge": "INFRAESTRUCTURA IA · SOBERANÍA DE DATOS",
         "title1": "Malla IA",
-        "title2": "(AI Mesh).",
-        "subtitle": "Gestiona los modelos que usa tu equipo para tareas como clasificar solicitudes de soporte. Elige dónde se procesan los datos y configura un modelo de respaldo si tu plan admite varios modelos.",
+        "title2": "para empresas.",
+        "subtitle": "Gestiona varios modelos de inteligencia artificial desde una misma plataforma. Compara sus respuestas, decide dónde procesar los datos y configura un respaldo si tu plan lo permite.",
         "ctaPrimary": "Desplegar Malla IA",
         "ctaSecondary": "Hablar con Ventas Enterprise",
         "metrics": [
@@ -1383,6 +1391,10 @@
           }
         ],
         "faqs": [
+          {
+            "question": "¿Qué es una malla de IA y para qué sirve?",
+            "answer": "Una malla de IA conecta varios modelos con las aplicaciones de una empresa. En soporte, por ejemplo, puedes comparar qué modelo distingue mejor una solicitud de reembolso de una incidencia técnica. Mide los errores, el coste por solicitud y el tiempo de respuesta antes de elegir."
+          },
           {
             "question": "¿Cómo evalúo Malla IA con un proceso de mi empresa?",
             "answer": "Para evaluar la clasificación de solicitudes de soporte, toma 20 mensajes anonimizados y pide a tu equipo que etiquete cada uno como incidencia, facturación o consulta. Envía al modelo los mismos mensajes con esas tres opciones. Cuenta cuántas respuestas coinciden con el equipo y revisa los errores que enviarían una incidencia urgente a la cola equivocada. Si tu plan admite varios modelos, repite la prueba y compara aciertos, tiempo de respuesta y coste por solicitud antes de decidir qué modelo usar."
@@ -1417,7 +1429,7 @@
         "badge": "CATÁLOGO DE AUTOMATIZACIONES · WORKFLOWS B2B",
         "title1": "Automatiza informes y tareas de empresa",
         "title2": "con Excel y Python.",
-        "subtitle": "Activos digitales auditados —scripts Python, macros Excel VBA, conectores API y flujos autónomos— incorporados progresivamente a tu espacio de trabajo para entregar ROI medible.",
+        "subtitle": "Concilia pagos en Excel, combina archivos con Python o conecta aplicaciones mediante una API. Revisa los requisitos de cada automatización en el catálogo antes de elegirla.",
         "ctaPrimary": "Explorar Catálogo",
         "ctaSecondary": "Ver Planes",
         "metrics": [
@@ -1445,6 +1457,10 @@
           }
         ],
         "faqs": [
+          {
+            "question": "¿Qué procesos de mi empresa puedo automatizar sin código?",
+            "answer": "Si ya existe un conector para tu formulario y tu CRM, puedes registrar solicitudes y asignar tareas con un editor visual. Para conciliar extractos o consolidar archivos, comprueba si una macro o un script del catálogo admite el formato que utilizas."
+          },
           {
             "question": "¿Cómo se incorporan las nuevas automatizaciones al catálogo?",
             "answer": "Cada script, macro y conector pasa por auditoría técnica y pruebas de seguridad antes de publicarse. Con Starter ($0) accedes a hasta 3 soluciones iniciales, con Pro ($29/mes) hasta 10 soluciones activas, y con Enterprise ($99/mes) obtienes acceso ilimitado automático a todos los futuros lanzamientos."
