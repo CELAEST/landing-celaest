@@ -16,6 +16,7 @@ import { SolutionShell } from "@/components/solutions/solution-shell";
 import { SolutionStickyIndex } from "@/components/solutions/solution-sticky-index";
 import { SolutionFaqList } from "@/components/solutions/solution-faq-list";
 import { LegalSectionView } from "@/components/legal/legal-section-view";
+import { InterviewPractice } from "@/components/solutions/interview-practice";
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => getAllGuideSlugs().map((slug) => ({ locale, slug })));
@@ -55,6 +56,9 @@ export default async function GuideDetailPage({ params }: PageProps) {
   const content = getLocalizedGuideContent(guide, locale);
 
   const tocSections = [
+    ...(guide.targetSolution === "lingua"
+      ? [{ id: "practice", number: "↗", title: locale === "es" ? "Simulacro" : "Practice" }]
+      : []),
     ...content.sections.map((s) => ({
       id: s.id,
       number: s.number,
@@ -110,6 +114,12 @@ export default async function GuideDetailPage({ params }: PageProps) {
 
       <div className="legal-editorial-grid pt-4">
         <div className="w-full">
+          {guide.targetSolution === "lingua" && (
+            <InterviewPractice
+              questions={content.sections.map(({ id, title }) => ({ id, title }))}
+              locale={locale}
+            />
+          )}
           <div className="pb-12 border-b border-[#24242b]">
             {content.sections.map((section) => (
               <LegalSectionView key={section.id} section={section} />

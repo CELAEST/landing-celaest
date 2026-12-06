@@ -205,6 +205,12 @@ export default async function SolutionDetailPage({ params }: PageProps) {
           </div>
 
           {item.trialNote && <p className="mt-4 text-xs text-zinc-500">{item.trialNote}</p>}
+          <Link
+            href="/guides/ingles-tecnico-entrevistas-ia#practice"
+            className="mt-4 text-sm text-violet-200 underline underline-offset-4 hover:text-white"
+          >
+            {locale === "es" ? "Practicar 3 preguntas sin registro" : "Practice 3 questions without an account"}
+          </Link>
         </header>
       ) : (
         <header className="sol-editorial-header">
