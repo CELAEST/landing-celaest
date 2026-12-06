@@ -1,10 +1,15 @@
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   LinguaQuickStartProvider,
   LinguaQuickStartTrigger,
 } from "@/components/solutions/lingua-quick-start-modal";
+
+import { Analytics } from "@/components/analytics";
+
+vi.mock("@microsoft/clarity", () => ({ default: { init: vi.fn(), event: vi.fn() } }));
+afterEach(() => vi.unstubAllGlobals());
 
 const copy = {
   eyebrow: "15 DÍAS GRATIS · SIN TARJETA",
@@ -20,12 +25,15 @@ const copy = {
 
 describe("LinguaQuickStartModal", () => {
   it("opens compact Google + fallback login modal on click and closes on Escape", () => {
+    const gtag = vi.fn();
+    vi.stubGlobal("gtag", gtag);
     render(
       <LinguaQuickStartProvider
         copy={copy}
         googleHref="https://dashboard.celaest.com/?mode=signup&product=lingua&coupon=WELCOME&provider=google"
         loginHref="https://dashboard.celaest.com/?mode=signup&product=lingua&coupon=WELCOME"
       >
+        <Analytics />
         <LinguaQuickStartTrigger>Probar 15 días gratis ahora</LinguaQuickStartTrigger>
       </LinguaQuickStartProvider>,
     );
@@ -47,6 +55,15 @@ describe("LinguaQuickStartModal", () => {
       "href",
       "https://dashboard.celaest.com/?mode=signup&product=lingua&coupon=WELCOME",
     );
+
+    googleLink.addEventListener("click", (event) => event.preventDefault(), { once: true });
+    fireEvent.click(googleLink);
+    expect(gtag.mock.calls.map(([, name]) => name)).toEqual([
+      "lingua_trial_modal_open",
+      "cta_signup_click",
+    ]);
+    expect(gtag.mock.calls[1][2]).toMatchObject({ product: "lingua" });
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
 
     fireEvent.keyDown(window, { key: "Escape" });
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
