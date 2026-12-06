@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRight, Headphones, Pause, Play, RotateCcw, Timer } from "lucide-react";
 
 const RESPONSE_SECONDS = 60;
 
 interface InterviewQuestion {
   id: string;
   title: string;
+  summary: string;
+  example: string;
 }
 
 interface InterviewPracticeProps {
@@ -18,14 +21,11 @@ export function InterviewPractice({ questions, locale }: InterviewPracticeProps)
   const [questionIndex, setQuestionIndex] = useState(0);
   const [secondsLeft, setSecondsLeft] = useState(RESPONSE_SECONDS);
   const [endsAt, setEndsAt] = useState<number | null>(null);
-  const [canSpeak, setCanSpeak] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [audioError, setAudioError] = useState(false);
+  const audioRef = useRef<HTMLAudioElement>(null);
   const question = questions[questionIndex];
   const spanish = locale === "es";
-
-  useEffect(() => {
-    setCanSpeak("speechSynthesis" in window && "SpeechSynthesisUtterance" in window);
-    return () => window.speechSynthesis?.cancel();
-  }, []);
 
   useEffect(() => {
     if (endsAt === null) return;
@@ -35,86 +35,214 @@ export function InterviewPractice({ questions, locale }: InterviewPracticeProps)
       setSecondsLeft(remaining);
       if (remaining === 0) setEndsAt(null);
     }, 200);
-
     return () => window.clearInterval(timer);
   }, [endsAt]);
 
-  function selectQuestion(index: number) {
-    window.speechSynthesis?.cancel();
-    setQuestionIndex(index);
+  function resetTimer() {
     setEndsAt(null);
     setSecondsLeft(RESPONSE_SECONDS);
   }
 
-  function playQuestion() {
-    const utterance = new SpeechSynthesisUtterance(question.title);
-    utterance.lang = "en-US";
-    window.speechSynthesis.cancel();
-    window.speechSynthesis.speak(utterance);
+  function selectQuestion(index: number) {
+    if (index === questionIndex) return;
+    if (audioRef.current && !audioRef.current.paused) audioRef.current.pause();
+    setPlaying(false);
+    setAudioError(false);
+    setQuestionIndex(index);
+    resetTimer();
   }
+
+  async function toggleAudio() {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (!audio.paused) {
+      audio.pause();
+      return;
+    }
+
+    setAudioError(false);
+    try {
+      await audio.play();
+    } catch (error) {
+      if (
+        audioRef.current === audio &&
+        !(error instanceof DOMException && error.name === "AbortError")
+      ) {
+        setAudioError(true);
+      }
+    }
+  }
+
+  function toggleTimer() {
+    if (endsAt !== null) {
+      setSecondsLeft(Math.max(0, Math.ceil((endsAt - Date.now()) / 1000)));
+      setEndsAt(null);
+      return;
+    }
+
+    const duration = secondsLeft || RESPONSE_SECONDS;
+    setSecondsLeft(duration);
+    setEndsAt(Date.now() + duration * 1000);
+  }
+
+  const timerLabel =
+    endsAt !== null
+      ? spanish
+        ? "Pausar"
+        : "Pause"
+      : secondsLeft > 0 && secondsLeft < RESPONSE_SECONDS
+        ? spanish
+          ? "Continuar"
+          : "Resume"
+        : spanish
+          ? "Iniciar 60 s"
+          : "Start 60 sec";
+  const time =
+    secondsLeft === RESPONSE_SECONDS ? "1:00" : "0:" + String(secondsLeft).padStart(2, "0");
 
   return (
     <section
       id="practice"
       aria-labelledby="interview-practice-heading"
-      className="mb-10 scroll-mt-24 rounded-2xl border border-[#353040] bg-[#121016] p-5 text-zinc-100 sm:p-7"
+      className="mb-12 scroll-mt-24 overflow-hidden rounded-3xl border border-violet-300/25 bg-[#101018] text-zinc-100 shadow-[0_18px_65px_-40px_#8b5cf6]"
     >
-      <h2 id="interview-practice-heading" className="text-xl font-semibold">
-        {spanish ? "Practica una entrevista en inglés" : "Practice an interview in English"}
-      </h2>
-      <p className="mt-2 text-sm leading-relaxed text-zinc-300">
-        {spanish
-          ? "Elige una pregunta y responde en voz alta durante un minuto. Después, compara tu respuesta con el ejemplo. El ejercicio funciona sin cuenta y sin micrófono."
-          : "Choose a question and answer aloud for one minute. Then compare your answer with the example. No account or microphone is needed."}
-      </p>
+      <header className="border-b border-white/10 bg-gradient-to-br from-[#261a3f] to-[#14121d] p-5 sm:p-7">
+        <h2
+          id="interview-practice-heading"
+          className="font-display text-2xl font-semibold tracking-tight sm:text-3xl"
+        >
+          {spanish ? "Simulacro de entrevista en inglés" : "English interview practice"}
+        </h2>
+        <p className="mt-2 max-w-[54ch] text-sm leading-relaxed text-zinc-300">
+          {spanish
+            ? "Escucha la pregunta, responde en voz alta y compara con el ejemplo."
+            : "Listen to the question, answer aloud, and compare with the sample."}
+        </p>
+      </header>
 
-      <div className="mt-5 flex flex-wrap gap-2" aria-label={spanish ? "Preguntas" : "Questions"}>
-        {questions.map((item, index) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => selectQuestion(index)}
-            aria-pressed={index === questionIndex}
-            className="rounded-full border border-zinc-600 px-4 py-2 text-sm aria-pressed:border-violet-300 aria-pressed:bg-violet-300 aria-pressed:text-zinc-950"
+      <div className="space-y-5 p-5 sm:p-7">
+        <nav aria-label={spanish ? "Preguntas del simulacro" : "Interview questions"}>
+          <div className="grid grid-cols-3 gap-1 rounded-xl bg-black/30 p-1">
+            {questions.map((item, index) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => selectQuestion(index)}
+                aria-pressed={index === questionIndex}
+                className="min-h-11 cursor-pointer rounded-lg px-1 text-xs font-medium text-zinc-300 transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-violet-300 aria-pressed:bg-violet-300/20 aria-pressed:text-violet-100 sm:text-sm"
+              >
+                {spanish ? "Pregunta" : "Question"} {index + 1}
+              </button>
+            ))}
+          </div>
+        </nav>
+
+        <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-4 sm:p-5">
+          <p
+            className="font-display text-xl font-semibold leading-snug text-white sm:text-2xl"
+            lang="en"
+            aria-live="polite"
           >
-            {spanish ? "Pregunta" : "Question"} {index + 1}
+            {question.title}
+          </p>
+          <p className="mt-2 text-sm leading-relaxed text-zinc-300">{question.summary}</p>
+          <audio
+            key={question.id}
+            ref={audioRef}
+            src={"/audio/interview/question-" + (questionIndex + 1) + ".mp3"}
+            preload="none"
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            onEnded={() => setPlaying(false)}
+            onError={() => {
+              setPlaying(false);
+              setAudioError(true);
+            }}
+          />
+          <button
+            type="button"
+            onClick={toggleAudio}
+            className="mt-3 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-violet-300/25 px-3.5 text-sm text-violet-100 transition hover:bg-violet-300/10 focus-visible:outline-2 focus-visible:outline-violet-300"
+          >
+            {playing ? (
+              <Pause className="size-4" aria-hidden="true" />
+            ) : (
+              <Headphones className="size-4" aria-hidden="true" />
+            )}
+            {playing
+              ? spanish
+                ? "Pausar audio"
+                : "Pause audio"
+              : spanish
+                ? "Escuchar pregunta"
+                : "Play question"}
           </button>
-        ))}
-      </div>
+          {audioError && (
+            <p role="status" className="mt-2 text-sm text-amber-200">
+              {spanish
+                ? "No se pudo reproducir el audio. Inténtalo de nuevo o lee la pregunta arriba."
+                : "Audio could not play. Try again or read the question above."}
+            </p>
+          )}
+        </div>
 
-      <p className="my-4 text-xl font-medium" lang="en" aria-live="polite">
-        {question.title}
-      </p>
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 px-4 py-3">
+          <div className="flex items-center gap-2">
+            <Timer className="size-5 text-violet-300" aria-hidden="true" />
+            <span role="timer" className="font-mono text-xl font-semibold tabular-nums sm:text-2xl">
+              {time}
+            </span>
+          </div>
+          <div className="flex items-center">
+            <button
+              type="button"
+              onClick={toggleTimer}
+              className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg bg-violet-200 px-3 text-sm font-semibold text-[#1c102f] transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-300"
+            >
+              {endsAt !== null ? (
+                <Pause className="size-4" aria-hidden="true" />
+              ) : (
+                <Play className="size-4" aria-hidden="true" />
+              )}
+              {timerLabel}
+            </button>
+            <button
+              type="button"
+              onClick={resetTimer}
+              aria-label={spanish ? "Reiniciar temporizador" : "Reset timer"}
+              disabled={endsAt === null && secondsLeft === RESPONSE_SECONDS}
+              className="grid size-11 cursor-pointer place-items-center rounded-lg text-zinc-300 transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-violet-300 disabled:cursor-default disabled:opacity-35"
+            >
+              <RotateCcw className="size-4" aria-hidden="true" />
+            </button>
+          </div>
+          {secondsLeft === 0 && (
+            <p role="status" className="w-full text-sm text-violet-200">
+              {spanish
+                ? "Se acabó el tiempo. Compara tu respuesta con el ejemplo."
+                : "Time is up. Compare your answer with the sample."}
+            </p>
+          )}
+        </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
-        {canSpeak && (
-          <button type="button" onClick={playQuestion} className="text-sm underline underline-offset-4">
-            {spanish ? "Escuchar pregunta" : "Play question"}
+        <details key={question.id} className="rounded-xl border border-white/10 px-4">
+          <summary className="min-h-11 cursor-pointer py-3 text-sm font-medium text-violet-100 focus-visible:outline-2 focus-visible:outline-violet-300">
+            {spanish ? "Ver respuesta de ejemplo" : "See sample answer"}
+          </summary>
+          <p className="pb-4 text-sm leading-relaxed text-zinc-300">{question.example}</p>
+        </details>
+
+        {questionIndex + 1 < questions.length && (
+          <button
+            type="button"
+            onClick={() => selectQuestion(questionIndex + 1)}
+            className="ml-auto flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2 text-sm font-medium text-violet-200 transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-violet-300"
+          >
+            {spanish ? "Siguiente pregunta" : "Next question"}
+            <ArrowRight className="size-4" aria-hidden="true" />
           </button>
         )}
-        <button
-          type="button"
-          disabled={endsAt !== null}
-          onClick={() => {
-            setSecondsLeft(RESPONSE_SECONDS);
-            setEndsAt(Date.now() + RESPONSE_SECONDS * 1000);
-          }}
-          className="rounded-full bg-white px-4 py-2 text-sm font-medium text-zinc-950 disabled:opacity-60"
-        >
-          {secondsLeft === 0
-            ? spanish ? "Repetir 60 segundos" : "Try another 60 seconds"
-            : spanish ? "Iniciar 60 segundos" : "Start 60 seconds"}
-        </button>
-        <span role="timer" className="text-sm tabular-nums text-zinc-300">
-          {secondsLeft === 60 ? "1:00" : `0:${String(secondsLeft).padStart(2, "0")}`}
-        </span>
-        <a href={`#${question.id}`} className="text-sm underline underline-offset-4">
-          {spanish ? "Ver respuesta de ejemplo" : "See sample answer"}
-        </a>
       </div>
-      <span className="sr-only" role="status">
-        {secondsLeft === 0 && (spanish ? "Se acabó el tiempo." : "Time is up.")}
-      </span>
     </section>
   );
 }

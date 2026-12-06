@@ -116,7 +116,12 @@ export default async function GuideDetailPage({ params }: PageProps) {
         <div className="w-full">
           {guide.targetSolution === "lingua" && (
             <InterviewPractice
-              questions={content.sections.map(({ id, title }) => ({ id, title }))}
+              questions={content.sections.map(({ id, title, summary, paragraphs }) => ({
+                id,
+                title,
+                summary,
+                example: paragraphs[0],
+              }))}
               locale={locale}
             />
           )}
