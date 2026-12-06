@@ -10,9 +10,9 @@
     "getStarted": "Comenzar",
     "signUp": "Registrarse",
     "primaryNavAria": "Navegación principal del ecosistema CELAEST",
-    "sitelinkAutomation": "Catálogo de Automatizaciones",
+    "sitelinkAutomation": "Automatizar tareas con Excel y Python",
     "sitelinkAiMesh": "Gestión de IA · Malla IA",
-    "sitelinkLingua": "CELAEST Lingua",
+    "sitelinkLingua": "Practicar entrevistas en inglés",
     "sitelinkSolutions": "Soluciones y Proyectos de Software",
     "sitelinkGuides": "Guías Técnicas"
   },
@@ -475,7 +475,7 @@
         "items": [
           "Soluciones con IA",
           "CELAEST Lingua",
-          "Automatización & Scripts",
+          "Macros de Excel y scripts de Python",
           "Catálogo de Assets",
           "Planes & Precios"
         ]
@@ -1229,8 +1229,8 @@
     },
     "items": {
       "lingua": {
-        "seoTitle": "CELAEST Lingua: Inglés Profesional y Técnico con IA",
-        "seoDescription": "Domina inglés ejecutivo, técnico y de negocios con CELAEST Lingua: lectura inteligente con fonética IPA, simulador de entrevistas con IA y entrenamiento oral en tiempo real desde el navegador.",
+        "seoTitle": "Simulador de entrevistas de trabajo en inglés con IA",
+        "seoDescription": "Ensaya entrevistas de trabajo en inglés con el tutor de voz de CELAEST Lingua. Practica respuestas en voz alta desde tu navegador. Prueba de 15 días sin tarjeta.",
         "keywords": [
           "CELAEST Lingua",
           "aprender inglés profesional con IA",
@@ -1239,10 +1239,10 @@
           "fonética IPA y pronunciación con inteligencia artificial"
         ],
         "badge": "CELAEST LINGUA · 15 DÍAS GRATIS SIN TARJETA",
-        "title1": "Habla inglés en entrevistas y reuniones",
-        "title2": "con un tutor IA en vivo.",
+        "title1": "Practica tu entrevista de trabajo en inglés",
+        "title2": "con un tutor de IA en vivo.",
         "subtitle": "Practica entrevistas técnicas, reuniones laborales y pronunciación fonética IPA desde tu navegador. Al crear tu cuenta activamos tus 15 días gratis automáticamente y entras directo a practicar.",
-        "ctaPrimary": "Probar 15 días gratis ahora",
+        "ctaPrimary": "Empezar a practicar inglés",
         "ctaSecondary": "Ver demo (1 min)",
         "trialNote": "Sin tarjeta · Activación automática al iniciar sesión · Luego COP $28.000/mes ($7 USD)",
         "metricsBadge": "RESULTADOS REALES EN TU NAVEGADOR",
@@ -1398,8 +1398,8 @@
         ]
       },
       "automation": {
-        "seoTitle": "Catálogo y Tienda de Automatizaciones con IA",
-        "seoDescription": "Catálogo verificado de automatizaciones empresariales con IA: workflows listos para producción, scripts de Python ETL, macros de Excel y bots gestionados desde un único panel.",
+        "seoTitle": "Automatizaciones para empresas con Excel y Python",
+        "seoDescription": "Explora macros de Excel para conciliación contable e informes, scripts de Python para limpiar datos y conectores API. Consulta el catálogo y los planes de CELAEST.",
         "keywords": [
           "catálogo de automatizaciones con IA",
           "tienda de automatizaciones",
@@ -1411,8 +1411,8 @@
           "reducir deuda técnica automatización"
         ],
         "badge": "CATÁLOGO DE AUTOMATIZACIONES · WORKFLOWS B2B",
-        "title1": "Catálogo de Automatizaciones",
-        "title2": "& Workflows con IA.",
+        "title1": "Automatiza informes y tareas de empresa",
+        "title2": "con Excel y Python.",
         "subtitle": "Activos digitales auditados —scripts Python, macros Excel VBA, conectores API y flujos autónomos— incorporados progresivamente a tu espacio de trabajo para entregar ROI medible.",
         "ctaPrimary": "Explorar Catálogo",
         "ctaSecondary": "Ver Planes",
@@ -1523,7 +1523,7 @@
     ],
     "primaryCta": "Probar 15 días gratis",
     "emailCta": "o usar correo →",
-    "detailsCta": "Ver página completa →",
+    "detailsCta": "Ver el simulador de entrevistas en inglés →",
     "whisperIdle": "“Ready to speak English today?”",
     "whisperHover": "“¡Vamos! 15 días gratis sin tarjeta.”",
     "whisperClicks": [
