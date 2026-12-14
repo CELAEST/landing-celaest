@@ -184,20 +184,46 @@ export default async function RootLayout({ children, params }: RootLayoutProps) 
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('consent', 'default', {
-                'analytics_storage': (typeof window !== 'undefined' && localStorage.getItem('celaest_cookie_consent') === 'essential') ? 'denied' : 'granted',
-                'ad_storage': 'denied',
-                'ad_user_data': 'denied',
-                'ad_personalization': 'denied'
-              });
-              gtag('js', new Date());
-              gtag('config', '${GA_MEASUREMENT_ID}', {
-                anonymize_ip: true,
-                linker: { domains: ['celaest.com', 'dashboard.celaest.com', 'lingua.celaest.com'] }
-              });
-              gtag('config', '${GOOGLE_TAG_ID}');
+              (function () {
+                var host = (window.location.hostname || '').toLowerCase();
+                var isProd = host === 'celaest.com' || host.endsWith('.celaest.com');
+                var domainAttr = isProd ? '; domain=.celaest.com' : '';
+                try {
+                  var optParam = new URLSearchParams(window.location.search).get('owner_optout');
+                  if (optParam === '1' || optParam === 'true') {
+                    try { localStorage.setItem('celaest_ga_optout', '1'); } catch (e) {}
+                    document.cookie = 'celaest_ga_optout=1; path=/; max-age=31536000; SameSite=Lax' + domainAttr;
+                  } else if (optParam === '0' || optParam === 'false') {
+                    try { localStorage.removeItem('celaest_ga_optout'); } catch (e) {}
+                    document.cookie = 'celaest_ga_optout=; path=/; max-age=0; SameSite=Lax' + domainAttr;
+                  }
+                } catch (e) {}
+                var optedOut = false;
+                try {
+                  optedOut = localStorage.getItem('celaest_ga_optout') === '1' ||
+                    document.cookie.split('; ').indexOf('celaest_ga_optout=1') !== -1;
+                } catch (e) {}
+                if (!isProd || navigator.webdriver || optedOut) {
+                  window['ga-disable-${GA_MEASUREMENT_ID}'] = true;
+                  window['ga-disable-${GOOGLE_TAG_ID}'] = true;
+                  return;
+                }
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){window.dataLayer.push(arguments);}
+                window.gtag = window.gtag || gtag;
+                gtag('consent', 'default', {
+                  'analytics_storage': localStorage.getItem('celaest_cookie_consent') === 'essential' ? 'denied' : 'granted',
+                  'ad_storage': 'denied',
+                  'ad_user_data': 'denied',
+                  'ad_personalization': 'denied'
+                });
+                gtag('js', new Date());
+                gtag('config', '${GA_MEASUREMENT_ID}', {
+                  anonymize_ip: true,
+                  linker: { domains: ['celaest.com', 'dashboard.celaest.com', 'lingua.celaest.com'] }
+                });
+                gtag('config', '${GOOGLE_TAG_ID}');
+              })();
             `,
           }}
         />
