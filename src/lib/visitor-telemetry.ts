@@ -1,11 +1,17 @@
-import { isTelemetryBlocked } from "@/lib/telemetry-guard";
+import { isProductionHost, isTelemetryBlocked } from "@/lib/telemetry-guard";
 import { getUtmAttribution } from "@/lib/utm-attribution";
 
 const API_BASE_URL = (
   process.env.NEXT_PUBLIC_CELAEST_API_URL || "https://celaest-back.onrender.com"
 ).replace(/\/+$/, "");
 
-const INGEST_ENDPOINT = `${API_BASE_URL}/api/v1/public/telemetry/ingest`;
+function getIngestEndpoint(): string {
+  if (typeof window !== "undefined" && isProductionHost(window.location.hostname)) {
+    return "/api/telemetry/ingest";
+  }
+  return `${API_BASE_URL}/api/v1/public/telemetry/ingest`;
+}
+
 const SESSION_STORAGE_KEY = "celaest_vt_sid";
 const VISITOR_STORAGE_KEY = "celaest_vt_vid";
 
@@ -92,11 +98,12 @@ function getLocaleFromPath(pathname: string): string {
 
 function sendPayload(payload: TelemetryBatchPayload, preferBeacon: boolean): void {
   if (typeof window === "undefined" || isTelemetryBlocked()) return;
+  const endpoint = getIngestEndpoint();
   const serialized = JSON.stringify(payload);
   if (preferBeacon && typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
     try {
       const ok = navigator.sendBeacon(
-        INGEST_ENDPOINT,
+        endpoint,
         new Blob([serialized], { type: "text/plain;charset=UTF-8" }),
       );
       if (ok) return;
@@ -105,7 +112,7 @@ function sendPayload(payload: TelemetryBatchPayload, preferBeacon: boolean): voi
     }
   }
   try {
-    void fetch(INGEST_ENDPOINT, {
+    void fetch(endpoint, {
       method: "POST",
       body: serialized,
       keepalive: true,
@@ -119,7 +126,9 @@ function sendPayload(payload: TelemetryBatchPayload, preferBeacon: boolean): voi
 
 let activeTracker: {
   enqueueCta: (ctaName: string, metadata?: Record<string, string>) => void;
+  trackRoute: (pathname: string) => void;
 } | null = null;
+let lastTrackedPath = "";
 
 /**
  * Starts first-party section & funnel telemetry on landing-celaest.
@@ -189,21 +198,24 @@ export function startVisitorTelemetry(): () => void {
   };
 
   // Emit initial page view immediately so single-screen bounces are captured accurately.
+  const initialPath = window.location.pathname || "/";
+  lastTrackedPath = initialPath;
+  const initialSection = document.querySelector("section[id], #intent-hero")?.id || "page-top";
   sendPayload(
     buildPayload([
       {
         event_type: "page_view",
-        path: window.location.pathname || "/",
-        section_id: "intent-hero",
+        path: initialPath,
+        section_id: initialSection,
         section_order: 1,
         scroll_pct: maxScrollPct,
       },
     ]),
     false,
   );
-  seenSections.add("intent-hero");
-  sectionOrderMap.set("intent-hero", 1);
-  activeSectionId = "intent-hero";
+  seenSections.add(initialSection);
+  sectionOrderMap.set(initialSection, 1);
+  activeSectionId = initialSection;
   activeSectionEnteredAt = Date.now();
 
   const observedElements = new WeakSet<Element>();
@@ -319,6 +331,20 @@ export function startVisitorTelemetry(): () => void {
       });
       flush(false);
     },
+    trackRoute: (pathname: string) => {
+      if (isTelemetryBlocked() || !pathname || pathname === lastTrackedPath) return;
+      lastTrackedPath = pathname;
+      commitActiveDwell(true);
+      queue.push({
+        event_type: "page_view",
+        path: pathname,
+        section_id: document.querySelector("section[id], #intent-hero")?.id || "page-top",
+        section_order: 1,
+        scroll_pct: getCurrentScrollPct(),
+      });
+      flush(false);
+      window.setTimeout(scanSections, 150);
+    },
   };
 
   return () => {
@@ -338,4 +364,12 @@ export function startVisitorTelemetry(): () => void {
 export function trackVisitorCtaClick(ctaName: string, metadata?: Record<string, string>): void {
   if (typeof window === "undefined" || isTelemetryBlocked() || !ctaName) return;
   activeTracker?.enqueueCta(ctaName, metadata);
+}
+
+/**
+ * Records client-side route transitions across landing subpages and re-scans section landmarks.
+ */
+export function trackVisitorPageView(pathname: string): void {
+  if (typeof window === "undefined" || isTelemetryBlocked() || !pathname) return;
+  activeTracker?.trackRoute(pathname);
 }

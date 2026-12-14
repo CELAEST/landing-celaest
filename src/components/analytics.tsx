@@ -1,12 +1,17 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Clarity from "@microsoft/clarity";
 import { CLARITY_PROJECT_ID, GA_MEASUREMENT_ID, GOOGLE_TAG_ID } from "@/lib/constants";
 import { resolveClickConversionEvent } from "@/lib/analytics-events";
 import { captureUtmAttribution, getUtmAttribution } from "@/lib/utm-attribution";
 import { isTelemetryBlocked, syncOwnerOptOutFromUrl } from "@/lib/telemetry-guard";
-import { startVisitorTelemetry, trackVisitorCtaClick } from "@/lib/visitor-telemetry";
+import {
+  startVisitorTelemetry,
+  trackVisitorCtaClick,
+  trackVisitorPageView,
+} from "@/lib/visitor-telemetry";
 
 type GtagFn = (command: string, eventName: string, params?: Record<string, string>) => void;
 
@@ -47,6 +52,14 @@ function injectDeferredTelemetry() {
 }
 
 export function Analytics() {
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (pathname) {
+      trackVisitorPageView(pathname);
+    }
+  }, [pathname]);
+
   useEffect(() => {
     syncOwnerOptOutFromUrl();
     if (isTelemetryBlocked()) return;
