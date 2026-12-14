@@ -5,6 +5,8 @@ import Clarity from "@microsoft/clarity";
 import { CLARITY_PROJECT_ID, GA_MEASUREMENT_ID, GOOGLE_TAG_ID } from "@/lib/constants";
 import { resolveClickConversionEvent } from "@/lib/analytics-events";
 import { captureUtmAttribution, getUtmAttribution } from "@/lib/utm-attribution";
+import { isTelemetryBlocked, syncOwnerOptOutFromUrl } from "@/lib/telemetry-guard";
+import { startVisitorTelemetry, trackVisitorCtaClick } from "@/lib/visitor-telemetry";
 
 type GtagFn = (command: string, eventName: string, params?: Record<string, string>) => void;
 
@@ -12,7 +14,7 @@ let scriptsInjected = false;
 
 function injectDeferredTelemetry() {
   if (scriptsInjected || typeof document === "undefined") return;
-  if (localStorage.getItem("celaest_cookie_consent") === "essential") return;
+  if (isTelemetryBlocked()) return;
   scriptsInjected = true;
 
   if (!GOOGLE_TAG_ID && GA_MEASUREMENT_ID) {
@@ -46,7 +48,10 @@ function injectDeferredTelemetry() {
 
 export function Analytics() {
   useEffect(() => {
+    syncOwnerOptOutFromUrl();
+    if (isTelemetryBlocked()) return;
     captureUtmAttribution();
+    const stopVisitorTelemetry = startVisitorTelemetry();
 
     const triggerEvents = [
       "pointermove",
@@ -74,7 +79,7 @@ export function Analytics() {
     const fallbackTimer = window.setTimeout(onFirstInteraction, 1500);
 
     const handleDocumentClick = (event: MouseEvent) => {
-      if (localStorage.getItem("celaest_cookie_consent") === "essential") return;
+      if (isTelemetryBlocked()) return;
       injectDeferredTelemetry();
 
       const target = event.target as HTMLElement | null;
@@ -89,6 +94,8 @@ export function Analytics() {
         : resolveClickConversionEvent(href, window.location.pathname, label);
 
       if (!payload) return;
+
+      trackVisitorCtaClick(payload.name, payload.params);
 
       const gtag = (window as unknown as { gtag?: GtagFn }).gtag;
       if (typeof gtag === "function") {
@@ -109,6 +116,7 @@ export function Analytics() {
 
     document.addEventListener("click", handleDocumentClick, { passive: true });
     return () => {
+      stopVisitorTelemetry();
       window.clearTimeout(fallbackTimer);
       for (const evt of triggerEvents) {
         window.removeEventListener(evt, onFirstInteraction);
