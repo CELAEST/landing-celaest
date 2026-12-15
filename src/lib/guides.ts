@@ -10,6 +10,13 @@ export interface GuideSection {
   points?: string[];
 }
 
+export interface InterviewPracticeQuestion {
+  id: string;
+  title: string;
+  summary: string;
+  example: string;
+}
+
 export interface GuideLocalizedContent {
   category: string;
   title: string;
@@ -55,4 +62,16 @@ export function getLocalizedGuideContent(
   locale: string,
 ): GuideLocalizedContent {
   return locale === "en" ? guide.en : guide.es;
+}
+
+export function getInterviewPracticeQuestions(locale: string): InterviewPracticeQuestion[] {
+  const guide = getGuideBySlug("ingles-tecnico-entrevistas-ia");
+  if (!guide) return [];
+
+  return getLocalizedGuideContent(guide, locale).sections.map((section) => ({
+    id: section.id,
+    title: section.title,
+    summary: section.summary,
+    example: section.paragraphs[0] ?? "",
+  }));
 }

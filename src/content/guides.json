@@ -943,7 +943,7 @@
       "title": "Preguntas frecuentes en entrevista de trabajo en inglés",
       "titleHighlight": "(y cómo responderlas hoy)",
       "seoTitle": "Preguntas de entrevista de trabajo en inglés",
-      "description": "Las 7 preguntas reales más repetidas en entrevistas en inglés para tech y empresas remotas, guiones con método STAR y simulador con voz IA.",
+      "description": "Las 20 preguntas reales más repetidas en entrevistas de trabajo en inglés (y cómo responderlas con método STAR), guiones y práctica con voz IA.",
       "keywords": [
         "preguntas entrevista de trabajo en ingles",
         "preguntas frecuentes entrevista de trabajo en ingles",
@@ -970,19 +970,32 @@
         {
           "id": "top-preguntas-guiones",
           "number": "02",
-          "title": "Las 7 preguntas que casi siempre aparecen (con estructura ganadora)",
-          "summary": "Prepara respuestas flexibles para no sonar memorizado ni quedarte en blanco.",
+          "title": "Las 20 preguntas más frecuentes en una entrevista de trabajo en inglés",
+          "summary": "Las 10 preguntas clásicas de RR. HH. y las 10 técnicas o situacionales que más filtran candidatos en Colombia y LATAM.",
           "paragraphs": [
-            "Domina estos bloques clave antes de tu próxima llamada con un reclutador internacional:"
+            "Domina primero las 10 clásicas de apertura y encaje cultural, y luego prepara los 10 escenarios prácticos con el método STAR:"
           ],
           "points": [
-            "1. Tell me about yourself: pasado relevante + logro actual + por qué encajas en este rol.",
-            "2. Why do you want to work remotely / with our company?: conecta su producto con tu especialidad.",
-            "3. Tell me about a difficult bug or project challenge: usa STAR destacando cómo diagnosticaste el problema.",
-            "4. What is your biggest strength and weakness?: fortaleza comprobada + área de mejora real ya controlada.",
-            "5. How do you handle tight deadlines or disagreeing with a teammate?: foco en comunicación y datos.",
-            "6. Describe a process you improved or automated: ideal para mostrar iniciativa e impacto.",
-            "7. What are your salary expectations / questions for us?: investiga rango del mercado y haz 2 preguntas inteligentes al equipo."
+            "1. Tell me about yourself: presente profesional + logro relevante + por qué encajas en este rol.",
+            "2. Why do you want to work with us / remotely?: conecta su producto o cultura con tu especialidad.",
+            "3. What are your greatest strengths?: elige 2 fortalezas comprobadas con un ejemplo breve.",
+            "4. What is your biggest weakness?: hábito real en mejora + medidas concretas que aplicas hoy.",
+            "5. Why are you leaving your current job?: mantén foco positivo en crecimiento y nuevos retos.",
+            "6. Where do you see yourself in 3 to 5 years?: alinea tu meta con la evolución del puesto.",
+            "7. Why should we hire you?: resume en 30 segundos tu diferencial técnico y de comunicación.",
+            "8. What are your salary expectations?: da un rango investigado de mercado y apertura a evaluar compensación total.",
+            "9. How did you hear about this position?: demuestra interés genuino en el equipo.",
+            "10. Do you have any questions for us?: haz 2 preguntas sobre métricas del rol a 90 días o dinámica del equipo.",
+            "11. Tell me about a difficult bug or problem you solved: contexto breve + diagnóstico + solución medible.",
+            "12. Describe a process you improved or automated: ideal para mostrar impacto cuantificable.",
+            "13. Tell me about a time you disagreed with a teammate or manager: foco en datos y escucha activa.",
+            "14. How do you handle tight deadlines or pressure?: explica cómo priorizas y comunicas bloqueos temprano.",
+            "15. Tell me about a mistake you made and what you learned: asume responsabilidad rápida y muestra el cambio de proceso.",
+            "16. How would you handle an upset customer or stakeholder? (clave en soporte/call center): empatía + verificación + siguiente paso claro.",
+            "17. Describe a project you are most proud of: destaca tu rol directo usando verbos en primera persona.",
+            "18. How do you stay updated in your field?: menciona documentación oficial, práctica en proyectos reales o lecturas técnicas.",
+            "19. Tell me about a time you worked with a team across time zones: orden en documentación, async y claridad al hablar.",
+            "20. When could you start / how do you adapt to fast changes?: responde directo con disponibilidad y un ejemplo de adaptación."
           ]
         },
         {
@@ -998,16 +1011,16 @@
       ],
       "faqs": [
         {
+          "question": "¿Cuáles son las 10 preguntas más frecuentes en una entrevista en inglés?",
+          "answer": "Las 10 preguntas más repetidas son: Tell me about yourself, Why do you want to work here, Strengths, Weakness, Why are you leaving, Career goals (3–5 years), Why should we hire you, Salary expectations, Teamwork/conflict example y Do you have any questions for us."
+        },
+        {
+          "question": "¿Cuáles son 20 preguntas en inglés que se suelen hacer en una entrevista de trabajo?",
+          "answer": "Además de las 10 clásicas de RR. HH., los reclutadores suelen sumar 10 situacionales y técnicas con método STAR: resolución de un problema o bug complejo, automatización de procesos, manejo de fechas límite, desacuerdos en equipo, errores pasados, trato a clientes molestos, proyecto destacado, aprendizaje continuo, trabajo remoto asincrónico y disponibilidad."
+        },
+        {
           "question": "¿Necesito nivel C1 para pasar una entrevista de trabajo en inglés?",
           "answer": "No necesariamente. En roles técnicos y remotos, un nivel B2 funcional con buena pronunciación de términos clave, respuestas estructuradas (STAR) y capacidad de pedir aclaración cortés suele ser suficiente."
-        },
-        {
-          "question": "¿Qué hago si no entiendo una pregunta del reclutador en inglés?",
-          "answer": "No adivines ni respondas cualquier cosa. Usa frases naturales como: 'Could you please rephrase that question?' o 'Just to make sure I understood correctly, are you asking about...?'"
-        },
-        {
-          "question": "¿Cómo puedo practicar con feedback real de voz hoy mismo?",
-          "answer": "Puedes iniciar en CELAEST Lingua y usar nuestras guías interactivas de ensayo con cronómetro y audio para entrenar respuestas reales antes de tu entrevista."
         }
       ],
       "socialHooks": {
@@ -1025,7 +1038,7 @@
       "title": "Top English Job Interview Questions",
       "titleHighlight": "and Natural STAR Answers",
       "seoTitle": "English Job Interview Questions & STAR Answers",
-      "description": "Master the 7 most common English job interview questions with natural STAR-method frameworks, concise phrasing for international candidates, and AI voice practice.",
+      "description": "Master the 20 most common English job interview questions with natural STAR-method frameworks, concise phrasing for remote candidates, and AI voice practice.",
       "keywords": [
         "english interview questions and answers",
         "ai english interview practice",
@@ -1047,19 +1060,32 @@
         {
           "id": "seven-core-questions",
           "number": "02",
-          "title": "The 7 core interview prompts to prepare before every call",
-          "summary": "Build modular stories you can adapt across screening, technical, and culture interviews.",
+          "title": "The 20 most common English interview prompts to prepare",
+          "summary": "Build modular stories covering the 10 classic recruiter questions and 10 behavioral/technical scenarios.",
           "paragraphs": [
             "Prepare crisp, non-memorized outlines for these recurring questions:"
           ],
           "points": [
-            "1. Tell me about yourself (Present + Past impact + Why this role).",
-            "2. Tell me about a complex technical problem you solved.",
-            "3. Describe a time you improved a slow workflow or system.",
-            "4. How do you prioritize competing deadlines?",
-            "5. Tell me about a disagreement with a teammate and how you resolved it.",
-            "6. Why do you want to join our team?",
-            "7. What questions do you have for us?"
+            "1. Tell me about yourself (Present role + past impact + why this role).",
+            "2. Why do you want to work here / remotely?",
+            "3. What are your greatest strengths?",
+            "4. What is your biggest weakness?",
+            "5. Why are you leaving your current role?",
+            "6. Where do you see yourself in 3 to 5 years?",
+            "7. Why should we hire you?",
+            "8. What are your salary expectations?",
+            "9. How did you hear about this position?",
+            "10. What questions do you have for us?",
+            "11. Tell me about a complex bug or technical problem you solved.",
+            "12. Describe a time you automated or improved a slow workflow.",
+            "13. Tell me about a disagreement with a teammate and how you resolved it.",
+            "14. How do you prioritize competing deadlines under pressure?",
+            "15. Tell me about a mistake you made and what changed afterward.",
+            "16. How would you handle an upset customer or stakeholder?",
+            "17. What project are you most proud of delivering?",
+            "18. How do you stay current with tools and best practices?",
+            "19. Describe a time you collaborated across async or global time zones.",
+            "20. How do you adapt when priorities or requirements shift quickly?"
           ]
         },
         {
@@ -1074,12 +1100,12 @@
       ],
       "faqs": [
         {
-          "question": "How long should a behavioral interview answer be in English?",
-          "answer": "Aim for 60 to 90 seconds using the STAR framework. Pause cleanly after stating your result and invite follow-up questions."
+          "question": "What are the 10 most common questions in an English job interview?",
+          "answer": "They usually include Tell me about yourself, Why this company, Strengths, Weakness, Why you are leaving, 3–5 year goals, Why hire you, Salary expectations, Teamwork or problem-solving examples, and Your questions for the interviewer."
         },
         {
-          "question": "How do I sound natural rather than robotic or memorized?",
-          "answer": "Memorize a 3-bullet outline (context, action, metric) rather than a word-for-word script, and practice saying it aloud with slight variations."
+          "question": "What are 20 English questions recruiters ask across screening and technical calls?",
+          "answer": "Alongside the 10 core screening questions, interviewers add 10 STAR scenarios covering complex problem solving, process automation, teammate disagreements, tight deadlines, handling mistakes, angry customers, proudest projects, learning habits, remote collaboration, and adaptability."
         },
         {
           "question": "Can I practice role-specific English interviews with CELAEST Lingua?",
@@ -1158,12 +1184,12 @@
       ],
       "faqs": [
         {
-          "question": "¿Puedo practicar entrevistas de trabajo en inglés gratis antes de suscribirme?",
-          "answer": "Sí. CELAEST Lingua incluye prueba gratuita inicial y nuestras guías interactivas te permiten ensayar preguntas frecuentes en el navegador antes de iniciar sesión."
+          "question": "¿Cómo puedo simular una entrevista de trabajo en inglés?",
+          "answer": "Usa el simulador interactivo arriba en esta misma página sin registrarte para escuchar 3 preguntas reales, ensayar con cronómetro de 60 segundos y comparar respuestas. Para entrenar por voz en vivo con corrección IPA, activa la prueba gratis de 15 días en CELAEST Lingua."
         },
         {
-          "question": "¿En qué se diferencia CELAEST Lingua de un curso tradicional de inglés?",
-          "answer": "En lugar de lecciones genéricas por niveles gramaticales, CELAEST Lingua entrena entrevistas reales por rol, lectura técnica y pronunciación con fonética IPA."
+          "question": "¿Qué IA puedo usar para simular una entrevista en inglés?",
+          "answer": "Puedes usar asistentes generales en modo voz como ChatGPT o Gemini configurando prompts en cada sesión, o un simulador especializado en inglés laboral como CELAEST Lingua, que incluye escenarios por rol, transcripción fonética IPA y análisis directo de tu respuesta."
         },
         {
           "question": "¿Sirve para entrevistas de programación o call center desde Colombia/LATAM?",

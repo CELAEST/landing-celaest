@@ -10,6 +10,7 @@ import {
   getAllGuides,
   getAllGuideSlugs,
   getGuideBySlug,
+  getInterviewPracticeQuestions,
   getLocalizedGuideContent,
 } from "@/lib/guides";
 import {
@@ -81,8 +82,11 @@ export default async function GuideDetailPage({ params }: PageProps) {
   const otherSolutions = rotatedOthers.filter((g) => g.targetSolution !== guide.targetSolution);
   const relatedPlaybooks = [...sameSolution.slice(0, 2), ...otherSolutions].slice(0, 4);
 
-  const rehearsal = slug === "ingles-tecnico-entrevistas-ia";
+  const rehearsal =
+    slug === "ingles-tecnico-entrevistas-ia" ||
+    slug === "simuladores-entrevista-ingles-ia-comparativa";
   const callCenter = slug === "entrevista-call-center-ingles";
+  const practiceQuestions = rehearsal ? getInterviewPracticeQuestions(locale) : [];
   const tocSections = [
     ...(callCenter
       ? [
@@ -160,16 +164,8 @@ export default async function GuideDetailPage({ params }: PageProps) {
       <div className="legal-editorial-grid pt-4">
         <div className="w-full">
           {callCenter && <CallCenterPractice locale={locale} />}
-          {rehearsal && (
-            <InterviewPractice
-              questions={content.sections.map(({ id, title, summary, paragraphs }) => ({
-                id,
-                title,
-                summary,
-                example: paragraphs[0],
-              }))}
-              locale={locale}
-            />
+          {rehearsal && practiceQuestions.length > 0 && (
+            <InterviewPractice questions={practiceQuestions} locale={locale} />
           )}
           <div className="pb-12 border-b border-[#24242b]">
             {content.sections.map((section) => (
@@ -204,18 +200,24 @@ export default async function GuideDetailPage({ params }: PageProps) {
             <Link
               className="my-8 inline-flex items-center gap-3 text-violet-300 underline underline-offset-4 hover:text-white"
               href={
-                rehearsal
-                  ? "/guides/tell-me-about-yourself-sin-experiencia"
-                  : "/guides/ingles-tecnico-entrevistas-ia#practice"
+                slug === "simuladores-entrevista-ingles-ia-comparativa"
+                  ? "/guides/preguntas-entrevista-trabajo-ingles-respuestas"
+                  : rehearsal
+                    ? "/guides/tell-me-about-yourself-sin-experiencia"
+                    : "/guides/ingles-tecnico-entrevistas-ia#practice"
               }
             >
-              {rehearsal
+              {slug === "simuladores-entrevista-ingles-ia-comparativa"
                 ? locale === "es"
-                  ? "Cómo presentarte en inglés sin experiencia laboral"
-                  : "How to introduce yourself with no work experience"
-                : locale === "es"
-                  ? "Ensayar tres preguntas con audio y cronómetro"
-                  : "Rehearse three questions with audio and a timer"}
+                  ? "Ver las 20 preguntas más frecuentes en inglés"
+                  : "See the 20 most common English interview questions"
+                : rehearsal
+                  ? locale === "es"
+                    ? "Cómo presentarte en inglés sin experiencia laboral"
+                    : "How to introduce yourself with no work experience"
+                  : locale === "es"
+                    ? "Ensayar tres preguntas con audio y cronómetro"
+                    : "Rehearse three questions with audio and a timer"}
               <ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
             </Link>
           )}

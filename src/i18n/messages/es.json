@@ -1397,8 +1397,12 @@
         ],
         "faqs": [
           {
-            "question": "¿Cómo practicar una entrevista de trabajo en inglés gratis?",
-            "answer": "Empieza con las tres preguntas de la guía abierta. Puedes escuchar el audio, ensayar con cronómetro y consultar respuestas de ejemplo sin registrarte. Para recibir comentarios sobre tu respuesta, activa la prueba de Lingua y abre Entrevistas."
+            "question": "¿Cómo puedo simular una entrevista de trabajo en inglés?",
+            "answer": "Usa el simulador rápido en esta misma página sin registrarte para escuchar 3 preguntas frecuentes, responder con cronómetro de 60 segundos y comparar ejemplos. Si quieres retroalimentación en vivo sobre tu voz, pronunciación IPA y claridad, activa tu prueba gratis de 15 días en CELAEST Lingua con el código WELCOME."
+          },
+          {
+            "question": "¿Qué IA puedo usar para simular una entrevista en inglés?",
+            "answer": "Puedes improvisar con asistentes generales por voz como ChatGPT o Gemini configurando prompts en cada sesión, o usar un simulador especializado como CELAEST Lingua, diseñado para entrevistas en inglés por rol (programación, call center, finanzas o producto) con análisis fonético IPA y seguimiento estructurado."
           },
           {
             "question": "¿Qué puedo ensayar para una entrevista de call center en inglés?",

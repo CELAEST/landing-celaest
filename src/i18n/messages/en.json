@@ -1397,6 +1397,14 @@
         ],
         "faqs": [
           {
+            "question": "How can I simulate a job interview in English?",
+            "answer": "Run the interactive simulator right on this page without signing up to listen to 3 real screening questions, rehearse with a 60-second timer, and compare sample answers. To unlock live voice evaluation and IPA phonetics, start your 15-day free trial of CELAEST Lingua with code WELCOME."
+          },
+          {
+            "question": "What AI can I use to simulate an English job interview?",
+            "answer": "General voice chats like ChatGPT or Gemini work for ad-hoc prompts, while specialized interview simulators like CELAEST Lingua focus on role-specific technical and bilingual interviews, instant IPA pronunciation lookup, and structured fluency coaching."
+          },
+          {
             "question": "How is CELAEST Lingua different from casual apps like Duolingo?",
             "answer": "Casual apps focus on gamified beginner vocabulary. CELAEST Lingua is built for working professionals and enterprises—combining domain-specific reading, instant IPA phonetic lookup, real-time AI oral coaching, and realistic interview simulations."
           },

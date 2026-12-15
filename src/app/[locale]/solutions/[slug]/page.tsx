@@ -6,7 +6,11 @@ import { Link } from "@/i18n/navigation";
 import { routing } from "@/i18n/routing";
 import { SITE_URL, DASHBOARD_URL, LINGUA_INTERVIEW_URL } from "@/lib/constants";
 import { buildPageMetadata } from "@/lib/seo";
-import { getAllGuides, getLocalizedGuideContent } from "@/lib/guides";
+import {
+  getAllGuides,
+  getInterviewPracticeQuestions,
+  getLocalizedGuideContent,
+} from "@/lib/guides";
 import {
   generateAutomationCatalogSchema,
   generateBreadcrumbSchema,
@@ -20,6 +24,7 @@ import { SolutionMetricsBand } from "@/components/solutions/solution-metrics-ban
 import { SolutionVideoShowcase } from "@/components/solutions/solution-video-showcase";
 import { SolutionStickyIndex } from "@/components/solutions/solution-sticky-index";
 import { SolutionFaqList } from "@/components/solutions/solution-faq-list";
+import { InterviewPractice } from "@/components/solutions/interview-practice";
 import {
   LinguaQuickStartProvider,
   LinguaQuickStartTrigger,
@@ -100,6 +105,7 @@ export default async function SolutionDetailPage({ params }: PageProps) {
   const googleHref = `${DASHBOARD_URL}/?mode=signup&product=lingua&coupon=WELCOME&provider=google`;
   const useQuickModal = Boolean(isLingua && item.quickModal);
   const relatedGuides = getAllGuides().filter((g) => g.targetSolution === slug);
+  const practiceQuestions = isLingua ? getInterviewPracticeQuestions(locale) : [];
 
   const tabLabels = {
     overview: tNav("tabOverview"),
@@ -109,6 +115,15 @@ export default async function SolutionDetailPage({ params }: PageProps) {
   };
 
   const tocSections = [
+    ...(isLingua && practiceQuestions.length > 0
+      ? [
+          {
+            id: "practice",
+            number: "↗",
+            title: locale === "es" ? "Simulador rápido" : "Quick simulator",
+          },
+        ]
+      : []),
     ...item.capabilities.map((cap, idx) => ({
       id: `cap-${String(idx + 1).padStart(2, "0")}`,
       number: String(idx + 1).padStart(2, "0"),
@@ -209,14 +224,18 @@ export default async function SolutionDetailPage({ params }: PageProps) {
             href={LINGUA_INTERVIEW_URL}
             className="mt-4 text-sm text-violet-200 underline underline-offset-4 hover:text-white"
           >
-            {locale === "es" ? "Ya tengo acceso: abrir el evaluador" : "Already have access? Open the evaluator"}
+            {locale === "es"
+              ? "Ya tengo acceso: abrir el evaluador"
+              : "Already have access? Open the evaluator"}
           </a>
-          <Link
-            href="/guides/ingles-tecnico-entrevistas-ia#practice"
+          <a
+            href="#practice"
             className="mt-4 text-sm text-violet-200 underline underline-offset-4 hover:text-white"
           >
-            {locale === "es" ? "Ver 3 preguntas y respuestas de ejemplo" : "See 3 questions and sample answers"}
-          </Link>
+            {locale === "es"
+              ? "Probar simulador rápido ahora (sin registro)"
+              : "Try quick simulator now (no signup)"}
+          </a>
         </header>
       ) : (
         <header className="sol-editorial-header">
@@ -278,6 +297,9 @@ export default async function SolutionDetailPage({ params }: PageProps) {
 
       <div className="legal-editorial-grid pt-4">
         <div className="w-full">
+          {isLingua && practiceQuestions.length > 0 && (
+            <InterviewPractice questions={practiceQuestions} locale={locale} />
+          )}
           <h2 className="sol-section-heading mb-10">{item.capabilitiesTitle}</h2>
 
           <div className="pb-12 border-b border-[#24242b]">
