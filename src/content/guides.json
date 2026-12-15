@@ -8,7 +8,7 @@
       "category": "CATÁLOGO DE AUTOMATIZACIONES · WORKFLOWS",
       "title": "Cómo automatizar procesos con IA",
       "titleHighlight": "en ventas, finanzas y operaciones",
-      "seoTitle": "Automatización de procesos con IA y flujos sin código",
+      "seoTitle": "Automatizar procesos con IA y workflows B2B",
       "description": "Aprende a detectar solicitudes de compra, evitar duplicados en el CRM y calcular el tiempo que ahorras. Compara flujos sin código, macros de Excel y Python.",
       "keywords": [
         "catálogo de automatizaciones con IA",
@@ -94,7 +94,7 @@
       "category": "AI AUTOMATION CATALOG · WORKFLOWS",
       "title": "AI Automation Catalog & Workflow Store: What to Automate by Department and Real ROI",
       "titleHighlight": "(2026 Complete Guide)",
-      "seoTitle": "AI Automation Catalog & Workflow Store: Departmental ROI Playbook",
+      "seoTitle": "AI Workflow Automation Catalog for Teams",
       "description": "What an AI automation catalog and workflow store is, departmental automation map (Sales, Finance, Operations, HR), and measurable weekly hours saved globally.",
       "keywords": [
         "AI automation catalog",
@@ -176,7 +176,7 @@
       "category": "MALLA IA · SEGURIDAD",
       "title": "Cómo usar IA en tu empresa sin entrenar modelos con datos confidenciales",
       "titleHighlight": "(Zero-Training y BYOK)",
-      "seoTitle": "IA Privada para Empresas: Guía Zero-Training, BYOK y On-Premise",
+      "seoTitle": "IA Privada para Empresas: Zero-Training y BYOK",
       "description": "Aprende la diferencia real entre planes de consumo y APIs B2B con Cero-Entrenamiento, cómo configurar failover multi-modelo y cuándo elegir Cloud Mesh, BYOK u On-Premise.",
       "keywords": [
         "IA privada para empresas",
@@ -244,7 +244,7 @@
       "category": "AI MESH · SECURITY",
       "title": "How to Run Enterprise AI Without Training Public Models",
       "titleHighlight": "(Zero-Training & BYOK)",
-      "seoTitle": "Private Enterprise AI Guide: Zero-Training, BYOK & On-Premise",
+      "seoTitle": "Private Enterprise AI: Zero-Training & BYOK",
       "description": "Understand the real difference between consumer AI chats and binding B2B Zero-Training APIs, multi-model failover cascades, and Cloud Mesh vs BYOK vs On-Premise.",
       "keywords": [
         "private enterprise AI",
@@ -318,7 +318,7 @@
       "category": "CELAEST LINGUA · CARRERA",
       "title": "Entrevista de trabajo en inglés",
       "titleHighlight": "3 preguntas con respuestas de ejemplo",
-      "seoTitle": "Entrevista en inglés: 3 preguntas y respuestas",
+      "seoTitle": "Practicar entrevista en inglés con IA (3 guiones)",
       "description": "Ensaya tu presentación, explica un logro y defiende una decisión en inglés. Incluye respuestas de ejemplo para perfiles técnicos y un ejercicio oral de cinco minutos.",
       "keywords": [
         "inglés técnico con IA",
@@ -382,7 +382,7 @@
       "category": "CELAEST LINGUA · CAREER",
       "title": "Job interviews in English",
       "titleHighlight": "Three questions with sample answers",
-      "seoTitle": "Job Interview in English: 3 Practice Questions",
+      "seoTitle": "AI English Interview Practice: 3 Sample Answers",
       "description": "Practice introducing yourself, explaining a project and defending a decision in English. Try three sample answers and a five-minute speaking drill.",
       "keywords": [
         "technical English with AI",
@@ -447,19 +447,20 @@
   {
     "slug": "automatizacion-excel-python-empresas",
     "publishedAt": "2026-11-16",
-    "readMinutes": 5,
+    "readMinutes": 7,
     "targetSolution": "automation",
     "es": {
       "category": "AUTOMATIZACIÓN · ROI",
-      "title": "De Excel manual a Python y APIs: cómo reducir 70% de deuda técnica operativa",
-      "titleHighlight": "(Guía B2B)",
-      "seoTitle": "Automatización con Python, Macros Excel y APIs | Guía CELAEST",
-      "description": "Descubre cómo reemplazar tareas repetitivas y hojas frágiles por macros de Excel auditadas, scripts Python ETL y conectores API gobernados desde un solo panel.",
+      "title": "Automatizar Excel con Python, Pandas y OpenPyXL en empresas",
+      "titleHighlight": "(Guía práctica)",
+      "seoTitle": "Automatizar Excel con Python, Pandas y OpenPyXL",
+      "description": "Aprende cómo automatizar reportes de Excel con Python, Pandas y OpenPyXL paso a paso, cuándo usar macros VBA y cómo programar envíos automáticos.",
       "keywords": [
-        "automatización Excel y Python",
-        "scripts Python verificados empresas",
-        "reducir deuda técnica operativa",
-        "pipelines ETL y conectores API"
+        "automatizar excel con python",
+        "automatizar reportes de excel con python",
+        "pandas y openpyxl excel",
+        "scripts python empresas",
+        "enterprise automation with python"
       ],
       "sections": [
         {
@@ -495,6 +496,21 @@
             "Cada activo adquirido o habilitado en el Marketplace de CELAEST incluye licencia comercial perpetua para las operaciones internas de tu empresa, con libertad para auditar, adaptar y probar en entorno staging antes de llevarlo a producción.",
             "Con el plan Enterprise ($99/mes) recibes acceso automático e ilimitado a todas las nuevas herramientas verificadas que se suman al catálogo."
           ]
+        },
+        {
+          "id": "flujo-pandas-openpyxl",
+          "number": "04",
+          "title": "Arquitectura práctica: Pandas para transformar y OpenPyXL para diseñar",
+          "summary": "Un pipeline limpio separa la limpieza de datos (ETL) del formato visual del libro final.",
+          "paragraphs": [
+            "La combinación más estable en producción usa Pandas para leer CSV, XLSX o consultas SQL, limpiar nulos, agrupar ventas o conciliaciones por sucursal/cliente y validar totales en milisegundos.",
+            "Después, OpenPyXL aplica formatos numéricos, anchos de columna, pestañas múltiples, encabezados corporativos y envío programado por cron/Task Scheduler sin depender de abrir Excel manualmente."
+          ],
+          "points": [
+            "Extracción segura: lectura por chunks o Parquet/SQL evitando bloquear libros compartidos.",
+            "Validación previa: reglas de cuadre automático antes de enviar el reporte final por correo o Slack.",
+            "Ejecución desatendida: despliegue mediante Programador de Tareas, GitHub Actions o conectores CELAEST."
+          ]
         }
       ],
       "faqs": [
@@ -505,6 +521,10 @@
         {
           "question": "¿Con qué herramientas se integran los flujos automatizados?",
           "answer": "Incluyen webhooks (1 en Starter, 5 en Pro, 20 en Enterprise), integración con GitHub en Pro y Enterprise, puentes hacia Google Sheets y Slack, y exportación CSV de auditoría en Enterprise."
+        },
+        {
+          "question": "¿Conviene más usar Pandas + OpenPyXL o una Macro VBA para automatizar Excel?",
+          "answer": "Usa Macros VBA cuando el usuario interactúa dentro del propio libro de Excel en escritorio. Da el salto a Python (Pandas + OpenPyXL) cuando procesas miles de filas, cruzas APIs o SQL, o necesitas ejecutar reportes programados sin abrir Excel."
         }
       ],
       "socialHooks": {
@@ -519,15 +539,15 @@
     },
     "en": {
       "category": "AUTOMATION · ROI",
-      "title": "From Manual Excel to Python & APIs: Cutting 70% of Operational Debt",
-      "titleHighlight": "(B2B Playbook)",
-      "seoTitle": "Enterprise Automation with Python, Excel Macros & APIs | CELAEST",
-      "description": "Replace fragile spreadsheets and repetitive copy-pasting with audited Excel macros, Python ETL scripts, and API connectors governed in one control plane.",
+      "title": "Automate Excel Reports with Python, Pandas & OpenPyXL",
+      "titleHighlight": "(Practical Playbook)",
+      "seoTitle": "Automate Excel with Python, Pandas & OpenPyXL",
+      "description": "Learn how to automate Excel workflows with Python, Pandas, and OpenPyXL step by step, when VBA macros still win, and how to schedule delivery.",
       "keywords": [
-        "Python and Excel automation",
-        "verified enterprise Python scripts",
-        "cut operational technical debt",
-        "ETL pipelines and API connectors"
+        "automate excel with python",
+        "enterprise automation with python",
+        "python pandas openpyxl excel automation",
+        "verified python scripts for teams"
       ],
       "sections": [
         {
@@ -563,6 +583,21 @@
             "Assets acquired on CELAEST include clear perpetual internal commercial licensing, allowing your engineers to inspect, adapt, and validate every script inside staging before production rollout.",
             "Enterprise ($99/mo) unlocks automatic unlimited access to every new verified automation tool added to the catalog."
           ]
+        },
+        {
+          "id": "pandas-openpyxl-pipeline",
+          "number": "04",
+          "title": "Practical architecture: Pandas for ETL and OpenPyXL for executive formatting",
+          "summary": "Separating data transformation from workbook styling eliminates brittle spreadsheet formulas.",
+          "paragraphs": [
+            "In production reporting pipelines, Pandas handles CSV/XLSX/SQL ingestion, deduplication, currency normalization, and group-by rollups in milliseconds.",
+            "OpenPyXL then generates multi-tab workbooks with clean number formatting, frozen panes, column widths, and automated scheduled distribution via Task Scheduler, GitHub Actions, or CELAEST connectors."
+          ],
+          "points": [
+            "Safe ingestion: read-only extraction that never corrupts shared finance workbooks.",
+            "Automated reconciliation: row-count and balance assertions before emailing stakeholders.",
+            "Zero manual runs: triggered on a schedule or webhook with full audit logs."
+          ]
         }
       ],
       "faqs": [
@@ -573,6 +608,10 @@
         {
           "question": "Which integrations are included out of the box?",
           "answer": "Plans include webhooks (1 on Starter, 5 on Pro, 20 on Enterprise), GitHub integration on Pro and Enterprise, Slack and Google Sheets bridges, and CSV audit exports on Enterprise."
+        },
+        {
+          "question": "Should my team choose Python (Pandas + OpenPyXL) or Excel VBA macros?",
+          "answer": "Choose audited Excel VBA macros for lightweight in-workbook calculations. Choose Python when combining multiple files, querying APIs or SQL databases, or scheduling unattended reporting pipelines."
         }
       ],
       "socialHooks": {
@@ -584,7 +623,8 @@
         ],
         "cta": "Explore CELAEST automation assets and plans"
       }
-    }
+    },
+    "updatedAt": "2026-12-15"
   },
   {
     "slug": "tell-me-about-yourself-sin-experiencia",
@@ -595,7 +635,7 @@
       "category": "INGLÉS · PRIMER EMPLEO",
       "title": "Cómo responder “Tell me about yourself”",
       "titleHighlight": "sin experiencia laboral",
-      "seoTitle": "Tell me about yourself sin experiencia | 3 ejemplos",
+      "seoTitle": "Tell me about yourself sin experiencia (3 guiones)",
       "description": "Prepara tu primera entrevista en inglés con tres respuestas para atención al cliente, desarrollo y administración. Adapta una a tu experiencia y ensáyala en voz alta.",
       "keywords": [
         "cómo presentarme en inglés sin experiencia",
@@ -677,7 +717,7 @@
       "category": "ENGLISH · FIRST JOB",
       "title": "How to answer “Tell me about yourself”",
       "titleHighlight": "with no work experience",
-      "seoTitle": "Tell me about yourself with no experience | 3 answers",
+      "seoTitle": "Tell Me About Yourself With No Experience",
       "description": "Try three first-job interview answers for customer support, software development and office work. Build a short introduction from a real project and rehearse it.",
       "keywords": [
         "tell me about yourself no work experience",
@@ -765,7 +805,7 @@
       "category": "INGLÉS · SERVICIO AL CLIENTE",
       "title": "Entrevista de call center en inglés",
       "titleHighlight": "con una llamada de práctica",
-      "seoTitle": "Entrevista de call center en inglés | Práctica gratis",
+      "seoTitle": "Entrevista de call center en inglés: preguntas",
       "description": "Atiende a un cliente molesto en tres turnos sin registrarte. Elige tus respuestas en inglés, descubre cómo mejorarlas y ensaya dos preguntas de entrevista.",
       "keywords": [
         "entrevista de call center en inglés",
@@ -830,7 +870,7 @@
       "category": "ENGLISH · CUSTOMER SERVICE",
       "title": "Call center interview in English",
       "titleHighlight": "with a practice call",
-      "seoTitle": "Call center interview in English | Free practice call",
+      "seoTitle": "Call Center Interview in English: Practice Guide",
       "description": "Handle an upset customer in three turns without signing up. Choose your replies, get feedback and rehearse two common call center interview questions.",
       "keywords": [
         "call center interview in English",
@@ -889,6 +929,643 @@
           "Agree on a follow-up"
         ],
         "cta": "Practice your own answers with Lingua."
+      }
+    }
+  },
+  {
+    "slug": "preguntas-entrevista-trabajo-ingles-respuestas",
+    "publishedAt": "2026-12-15",
+    "updatedAt": "2026-12-15",
+    "readMinutes": 8,
+    "targetSolution": "lingua",
+    "es": {
+      "category": "CELAEST LINGUA · ENTREVISTAS",
+      "title": "Preguntas frecuentes en entrevista de trabajo en inglés",
+      "titleHighlight": "(y cómo responderlas hoy)",
+      "seoTitle": "Preguntas de entrevista de trabajo en inglés",
+      "description": "Las 7 preguntas reales más repetidas en entrevistas en inglés para tech y empresas remotas, guiones con método STAR y simulador con voz IA.",
+      "keywords": [
+        "preguntas entrevista de trabajo en ingles",
+        "preguntas frecuentes entrevista de trabajo en ingles",
+        "como practicar ingles para una entrevista",
+        "simulador de entrevistas en ingles",
+        "CELAEST Lingua"
+      ],
+      "sections": [
+        {
+          "id": "estructura-star-ingles",
+          "number": "01",
+          "title": "Por qué fallan candidatos capaces y cómo el método STAR ordena tu inglés",
+          "summary": "En una entrevista en inglés no te evalúan gramática académica: evalúan claridad bajo presión y orden en tus ideas.",
+          "paragraphs": [
+            "Cuando un profesional latinoamericano duda en inglés, suele ser porque intenta traducir oraciones largas desde cero mientras piensa qué historia contar.",
+            "Aplicar la estructura STAR (Situation, Task, Action, Result) con frases cortas de máximo 12–15 palabras reduce muletillas y proyecta seguridad inmediata."
+          ],
+          "points": [
+            "Situation & Task (15 seg): contexto concreto sin rodeos.",
+            "Action (30 seg): qué hiciste TÚ en primera persona ('I designed', 'I automated', 'I resolved').",
+            "Result (15 seg): impacto medible o aprendizaje claro."
+          ]
+        },
+        {
+          "id": "top-preguntas-guiones",
+          "number": "02",
+          "title": "Las 7 preguntas que casi siempre aparecen (con estructura ganadora)",
+          "summary": "Prepara respuestas flexibles para no sonar memorizado ni quedarte en blanco.",
+          "paragraphs": [
+            "Domina estos bloques clave antes de tu próxima llamada con un reclutador internacional:"
+          ],
+          "points": [
+            "1. Tell me about yourself: pasado relevante + logro actual + por qué encajas en este rol.",
+            "2. Why do you want to work remotely / with our company?: conecta su producto con tu especialidad.",
+            "3. Tell me about a difficult bug or project challenge: usa STAR destacando cómo diagnosticaste el problema.",
+            "4. What is your biggest strength and weakness?: fortaleza comprobada + área de mejora real ya controlada.",
+            "5. How do you handle tight deadlines or disagreeing with a teammate?: foco en comunicación y datos.",
+            "6. Describe a process you improved or automated: ideal para mostrar iniciativa e impacto.",
+            "7. What are your salary expectations / questions for us?: investiga rango del mercado y haz 2 preguntas inteligentes al equipo."
+          ]
+        },
+        {
+          "id": "practica-voz-tiempo-real",
+          "number": "03",
+          "title": "Cómo entrenar pronunciación, ritmo y fonética IPA antes de la llamada real",
+          "summary": "Leer guiones en silencio no entrena tu oído ni tu fluidez al responder en vivo.",
+          "paragraphs": [
+            "El error #1 al preparar una entrevista es leer preguntas en PDF sin hablar en voz alta. Tu cerebro necesita practicar la transición entre escuchar una pregunta natural y responder en tiempo real.",
+            "En CELAEST Lingua puedes ensayar simulaciones orales por rol (Backend, Soporte, Producto, Call Center), detectar palabras técnicas difíciles con transcripción IPA instantánea y medir claridad en sesiones cortas diarias."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿Necesito nivel C1 para pasar una entrevista de trabajo en inglés?",
+          "answer": "No necesariamente. En roles técnicos y remotos, un nivel B2 funcional con buena pronunciación de términos clave, respuestas estructuradas (STAR) y capacidad de pedir aclaración cortés suele ser suficiente."
+        },
+        {
+          "question": "¿Qué hago si no entiendo una pregunta del reclutador en inglés?",
+          "answer": "No adivines ni respondas cualquier cosa. Usa frases naturales como: 'Could you please rephrase that question?' o 'Just to make sure I understood correctly, are you asking about...?'"
+        },
+        {
+          "question": "¿Cómo puedo practicar con feedback real de voz hoy mismo?",
+          "answer": "Puedes iniciar en CELAEST Lingua y usar nuestras guías interactivas de ensayo con cronómetro y audio para entrenar respuestas reales antes de tu entrevista."
+        }
+      ],
+      "socialHooks": {
+        "hook": "Perder una oferta remota en USD por nervios al hablar inglés duele el doble cuando sí tienes la capacidad técnica.",
+        "takeaways": [
+          "Oraciones cortas + método STAR evitan bloqueos mentales.",
+          "Prepara los 7 bloques reales antes de tu primera llamada.",
+          "Ensaya hablando en voz alta con simulador IA y fonética IPA."
+        ],
+        "cta": "Practica entrevistas reales en inglés con CELAEST Lingua."
+      }
+    },
+    "en": {
+      "category": "CELAEST LINGUA · INTERVIEWS",
+      "title": "Top English Job Interview Questions",
+      "titleHighlight": "and Natural STAR Answers",
+      "seoTitle": "English Job Interview Questions & STAR Answers",
+      "description": "Master the 7 most common English job interview questions with natural STAR-method frameworks, concise phrasing for international candidates, and AI voice practice.",
+      "keywords": [
+        "english interview questions and answers",
+        "ai english interview practice",
+        "star method interview examples",
+        "job interview preparation",
+        "CELAEST Lingua"
+      ],
+      "sections": [
+        {
+          "id": "star-precision",
+          "number": "01",
+          "title": "Why concise 60-second STAR answers beat long explanations",
+          "summary": "Interviewers score clarity, ownership, and impact—especially for global remote teams working across accents.",
+          "paragraphs": [
+            "Even experienced professionals lose momentum when rambling past two minutes on behavioral prompts. Short sentences structured cleanly with Situation, Task, Action, and Result sound confident and senior.",
+            "Focus 60% of your speaking time on the Action and Result so recruiters clearly hear what you delivered."
+          ]
+        },
+        {
+          "id": "seven-core-questions",
+          "number": "02",
+          "title": "The 7 core interview prompts to prepare before every call",
+          "summary": "Build modular stories you can adapt across screening, technical, and culture interviews.",
+          "paragraphs": [
+            "Prepare crisp, non-memorized outlines for these recurring questions:"
+          ],
+          "points": [
+            "1. Tell me about yourself (Present + Past impact + Why this role).",
+            "2. Tell me about a complex technical problem you solved.",
+            "3. Describe a time you improved a slow workflow or system.",
+            "4. How do you prioritize competing deadlines?",
+            "5. Tell me about a disagreement with a teammate and how you resolved it.",
+            "6. Why do you want to join our team?",
+            "7. What questions do you have for us?"
+          ]
+        },
+        {
+          "id": "voice-rehearsal",
+          "number": "03",
+          "title": "Rehearse out loud with real-time voice coaching and IPA phonetics",
+          "summary": "Silent reading builds passive vocabulary; spoken simulation builds live interview confidence.",
+          "paragraphs": [
+            "Speaking aloud under a realistic timer exposes filler words and tricky technical pronunciations early. CELAEST Lingua combines live role-based voice interviews with IPA lexical analysis so you enter every call prepared."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How long should a behavioral interview answer be in English?",
+          "answer": "Aim for 60 to 90 seconds using the STAR framework. Pause cleanly after stating your result and invite follow-up questions."
+        },
+        {
+          "question": "How do I sound natural rather than robotic or memorized?",
+          "answer": "Memorize a 3-bullet outline (context, action, metric) rather than a word-for-word script, and practice saying it aloud with slight variations."
+        },
+        {
+          "question": "Can I practice role-specific English interviews with CELAEST Lingua?",
+          "answer": "Yes. CELAEST Lingua simulates screening and technical interviews with voice interaction, IPA phonetics, and actionable fluency feedback."
+        }
+      ],
+      "socialHooks": {
+        "hook": "Strong engineers fail global screens not from lack of skill—but from unstructured answers under spoken pressure.",
+        "takeaways": [
+          "Keep STAR responses to 60–90 seconds with clear ownership.",
+          "Prepare 7 adaptable stories covering tech wins and teamwork.",
+          "Practice out loud with real-time AI coaching on CELAEST Lingua."
+        ],
+        "cta": "Launch your live AI English interview session on CELAEST Lingua."
+      }
+    }
+  },
+  {
+    "slug": "simuladores-entrevista-ingles-ia-comparativa",
+    "publishedAt": "2026-12-15",
+    "updatedAt": "2026-12-15",
+    "readMinutes": 7,
+    "targetSolution": "lingua",
+    "es": {
+      "category": "CELAEST LINGUA · COMPARATIVA",
+      "title": "Simuladores de entrevistas en inglés con IA",
+      "titleHighlight": "(cuál elegir para practicar hoy)",
+      "seoTitle": "Simuladores de entrevistas en inglés con IA",
+      "description": "Compara opciones para practicar entrevistas de trabajo en inglés con IA gratis o de pago (SmallTalk2Me, Fluently, ChatGPT Voz y CELAEST Lingua).",
+      "keywords": [
+        "simulador de entrevistas en ingles",
+        "simulador de entrevistas de trabajo en ingles",
+        "practicar entrevistas en ingles con ia",
+        "practicar entrevistas en ingles gratis",
+        "CELAEST Lingua"
+      ],
+      "sections": [
+        {
+          "id": "criterios-simulador-real",
+          "number": "01",
+          "title": "Qué necesita un simulador real (y por qué leer guiones no basta)",
+          "summary": "Un buen simulador debe escuchar tu voz, seguir tu respuesta con repreguntas del rol y señalar errores exactos de pronunciación o ritmo.",
+          "paragraphs": [
+            "Quienes buscan un simulador de entrevistas de trabajo en inglés suelen caer en dos extremos: cursos lentos que enseñan vocabulario escolar, o chatbots de texto que no entrenan la presión de hablar en vivo.",
+            "Para convertir una llamada técnica o de RR. HH. en oferta laboral necesitas práctica oral cronometrada, vocabulario técnico de tu industria y retroalimentación fonética precisa (IPA)."
+          ],
+          "points": [
+            "Simulación hablada real en tiempo real, no solo ejercicios de lectura o selección múltiple.",
+            "Contexto de cargo e industria (desarrollo de software, soporte, finanzas, producto o call center).",
+            "Diagnóstico accionable: ritmo al hablar, muletillas frecuentes, gramática en contexto y transcripción fonética IPA."
+          ]
+        },
+        {
+          "id": "comparativa-mercado",
+          "number": "02",
+          "title": "Comparativa honesta: SmallTalk2Me, Fluently, ChatGPT Voz vs CELAEST Lingua",
+          "summary": "Cada herramienta resuelve una parte del entrenamiento; conoce en qué destaca cada una antes de elegir.",
+          "paragraphs": [
+            "Si ya estás postulando a vacantes remotas en Colombia o Latinoamérica, conviene revisar las diferencias concretas:"
+          ],
+          "points": [
+            "ChatGPT o Gemini en modo voz: muy flexible y gratuito para improvisar charlas, pero sin rutas progresivas por industria, sin fonética IPA y requiere configurar prompts manualmente en cada sesión.",
+            "SmallTalk2Me / Fluently: útiles para medir fluidez general, WPM y muletillas básicas al conversar en inglés cotidiano.",
+            "CELAEST Lingua: plataforma enfocada específicamente en inglés profesional y entrevistas laborales con IA, voz en tiempo real 24/7, análisis léxico con fonética IPA y prueba inicial gratuita."
+          ]
+        },
+        {
+          "id": "rutina-15-minutos",
+          "number": "03",
+          "title": "Cómo aprovechar 15 minutos diarios antes de tu llamada real",
+          "summary": "Repite sesiones cortas enfocadas en tus respuestas de mayor impacto y palabras técnicas clave.",
+          "paragraphs": [
+            "Elige 3 preguntas clave de tu rol objetivo, ensaya en voz alta dentro de ventanas de 60 a 90 segundos, revisa en IPA las palabras técnicas que tiendes a pronunciar en español y repite una segunda vuelta corrigiendo solo fluidez."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿Puedo practicar entrevistas de trabajo en inglés gratis antes de suscribirme?",
+          "answer": "Sí. CELAEST Lingua incluye prueba gratuita inicial y nuestras guías interactivas te permiten ensayar preguntas frecuentes en el navegador antes de iniciar sesión."
+        },
+        {
+          "question": "¿En qué se diferencia CELAEST Lingua de un curso tradicional de inglés?",
+          "answer": "En lugar de lecciones genéricas por niveles gramaticales, CELAEST Lingua entrena entrevistas reales por rol, lectura técnica y pronunciación con fonética IPA."
+        },
+        {
+          "question": "¿Sirve para entrevistas de programación o call center desde Colombia/LATAM?",
+          "answer": "Sí. Está diseñado precisamente para profesionales hispanohablantes que aplican a empresas globales o posiciones bilingües y necesitan seguridad al hablar en vivo."
+        }
+      ],
+      "socialHooks": {
+        "hook": "No necesitas meses de teoría para tu entrevista en inglés: necesitas practicar en voz alta escenarios reales del puesto que quieres.",
+        "takeaways": [
+          "Evalúa qué simulador entrena voz en tiempo real + vocabulario de tu industria.",
+          "Evita depender solo de prompts manuales o lecturas en silencio.",
+          "Usa CELAEST Lingua con fonética IPA y prueba gratuita desde el día uno."
+        ],
+        "cta": "Prueba el simulador de entrevistas con IA de CELAEST Lingua."
+      }
+    },
+    "en": {
+      "category": "CELAEST LINGUA · COMPARISON",
+      "title": "Best AI Mock Interview Tools for English",
+      "titleHighlight": "(How to Choose in 2026)",
+      "seoTitle": "Best AI Mock Interview Tools for English (2026)",
+      "description": "Compare AI job interview practice tools including ChatGPT Voice, Fluently, SmallTalk2Me, and CELAEST Lingua with real-time voice coaching and IPA phonetics.",
+      "keywords": [
+        "ai job interview practice",
+        "ai job interview practice free",
+        "mock interview ai free",
+        "ai english interview simulator",
+        "CELAEST Lingua"
+      ],
+      "sections": [
+        {
+          "id": "what-makes-a-good-simulator",
+          "number": "01",
+          "title": "What separates real AI voice coaching from generic chat prompts",
+          "summary": "To pass live interviews you need timed spoken rehearsal, domain-accurate follow-ups, and clear pronunciation feedback.",
+          "paragraphs": [
+            "Reading sample interview answers silently builds recognition, not spoken fluency. Effective AI interview tools replicate the pacing and pressure of a live screening call while catching recurring pronunciation and clarity slips."
+          ],
+          "points": [
+            "Real-time voice conversation with natural follow-up prompts.",
+            "Role-tailored vocabulary for tech, finance, product, and support interviews.",
+            "IPA pronunciation analysis alongside concise pacing and structure feedback."
+          ]
+        },
+        {
+          "id": "tool-comparison",
+          "number": "02",
+          "title": "How leading AI interview practice options compare",
+          "summary": "Choose between general voice assistants, fluency trackers, and role-focused interview simulators.",
+          "paragraphs": [
+            "Evaluate how each category fits your immediate goal:"
+          ],
+          "points": [
+            "General AI Voice (ChatGPT / Gemini): flexible and free for ad-hoc Q&A, though it requires manual prompt setup and lacks structured IPA phonetics or career progression.",
+            "Fluency Trackers (Fluently, SmallTalk2Me): helpful for filler-word metrics and general conversational pace.",
+            "CELAEST Lingua: dedicated professional English and job-interview simulator featuring real-time voice coaching, instant IPA lexical breakdown, and a free starter path."
+          ]
+        },
+        {
+          "id": "daily-rehearsal-loop",
+          "number": "03",
+          "title": "A 15-minute daily routine that actually improves call readiness",
+          "summary": "Short, timed spoken iterations beat marathon study weekends.",
+          "paragraphs": [
+            "Pick three recurring prompts, speak for 60–90 seconds per answer without reading from a script, review highlighted IPA pronunciations for role-specific vocabulary, and run one immediate retake."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I try AI English interview practice for free?",
+          "answer": "Yes. You can practice interactive prompts directly in CELAEST guides and start a free trial session inside CELAEST Lingua."
+        },
+        {
+          "question": "Why does IPA phonetics matter when preparing for interviews?",
+          "answer": "Seeing exact IPA transcriptions helps non-native speakers correct subtle sound swaps on key technical and business terms quickly."
+        },
+        {
+          "question": "Is CELAEST Lingua built for non-native professionals?",
+          "answer": "Yes. It is specifically designed for international professionals, engineers, and bilingual candidates interviewing with global companies."
+        }
+      ],
+      "socialHooks": {
+        "hook": "Silent prep leaves you freezing on live calls—15 minutes of timed AI voice practice changes your delivery fast.",
+        "takeaways": [
+          "Train spoken pacing instead of memorizing text paragraphs.",
+          "Target technical & domain pronunciation gaps with IPA feedback.",
+          "Start free with interactive practice and CELAEST Lingua."
+        ],
+        "cta": "Start practicing live English interviews on CELAEST Lingua."
+      }
+    }
+  },
+  {
+    "slug": "como-prepararse-entrevista-laboral-ingles",
+    "publishedAt": "2026-12-15",
+    "updatedAt": "2026-12-15",
+    "readMinutes": 8,
+    "targetSolution": "lingua",
+    "es": {
+      "category": "CELAEST LINGUA · PREPARACIÓN",
+      "title": "Cómo prepararse para una entrevista en inglés",
+      "titleHighlight": "(plan práctico en 7 días)",
+      "seoTitle": "Cómo prepararse para una entrevista en inglés",
+      "description": "Guía paso a paso para preparar una entrevista laboral o técnica en inglés para trabajo remoto: vocabulario clave, conectores y ensayo diario con IA.",
+      "keywords": [
+        "como prepararse para una entrevista en ingles",
+        "como prepararse para una entrevista laboral en ingles",
+        "ingles para trabajo remoto",
+        "vocabulario ingles para entrevista de trabajo",
+        "CELAEST Lingua"
+      ],
+      "sections": [
+        {
+          "id": "plan-7-dias",
+          "number": "01",
+          "title": "Ruta práctica de 7 días antes de tu entrevista laboral en inglés",
+          "summary": "Divide la preparación entre estructura de tus historias, vocabulario de tu rol y simulación oral con cronómetro.",
+          "paragraphs": [
+            "No intentes aprender gramática avanzada la semana antes de tu llamada. Concéntrate en dominar tus propios logros en inglés claro y directo."
+          ],
+          "points": [
+            "Días 1–2: escribe 5 viñetas reales de tu experiencia usando verbos fuertes en pasado ('built', 'led', 'reduced', 'automated').",
+            "Días 3–4: ensaya respuestas de 60 segundos para 'Tell me about yourself' y tus 2 proyectos más fuertes.",
+            "Días 5–6: practica en voz alta con simulador IA preguntando repreguntas técnicas y de trabajo en equipo.",
+            "Día 7: repasa pronunciación de términos clave con IPA y prepara 3 preguntas inteligentes para el entrevistador."
+          ]
+        },
+        {
+          "id": "conectores-y-vocabulario",
+          "number": "02",
+          "title": "Conectores y frases naturales para ganar tiempo sin quedarte en blanco",
+          "summary": "Tener frases puente preparadas evita el pánico si necesitas pensar 3 segundos antes de responder.",
+          "paragraphs": [
+            "Memoriza 5 conectores profesionales que suenan naturales en empresas globales y remotas:"
+          ],
+          "points": [
+            "Para ordenar ideas: 'To break it down into two parts...' / 'From a technical perspective...'",
+            "Para explicar tu impacto: 'As a result, we reduced...' / 'My direct contribution was...'",
+            "Si necesitas aclaración cortés: 'Just to make sure I cover what matters most, are you referring to...?'",
+            "Para cerrar limpio: 'To summarize, that experience taught me...' y detente con seguridad."
+          ]
+        },
+        {
+          "id": "simular-condiciones-reales",
+          "number": "03",
+          "title": "Entrena bajo presión real con CELAEST Lingua antes de la videollamada",
+          "summary": "Hablar solo frente a un espejo no genera repreguntas inesperadas; una conversación adaptativa con IA sí.",
+          "paragraphs": [
+            "Cuando simulas tu entrevista en CELAEST Lingua practicas escuchar acentos naturales, responder sin leer apuntes y recibir análisis inmediato de fonética IPA y fluidez para llegar confiado a entrevistas en USD."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿Qué hago si me pongo nervioso y hablo muy rápido en inglés?",
+          "answer": "Haz pausas cortas entre oraciones y responde con bloques de 3–4 frases concretas (STAR). Hablar un 15 % más lento mejora drásticamente tu claridad."
+        },
+        {
+          "question": "¿Debo traducir mentalmente todo del español al inglés durante la entrevista?",
+          "answer": "No. Practica bloques de ideas directos en inglés en sesiones cortas para automatizar conectores y verbos de acción sin traducir palabra por palabra."
+        },
+        {
+          "question": "¿Qué vocabulario técnico conviene ensayar primero?",
+          "answer": "Toma 15 términos exactos de la descripción de la vacante a la que aplicaste y repasa su pronunciación IPA en voz alta antes de la llamada."
+        }
+      ],
+      "socialHooks": {
+        "hook": "Preparar tu entrevista en inglés no consiste en memorizar un diccionario: es entrenar tus 5 historias reales con fluidez.",
+        "takeaways": [
+          "Sigue un plan enfocado de 7 días en bloques STAR cortos.",
+          "Domina conectores naturales y frases para pedir aclaración.",
+          "Entrena en vivo con voz IA y fonética IPA en CELAEST Lingua."
+        ],
+        "cta": "Empieza tu entrenamiento oral en CELAEST Lingua."
+      }
+    },
+    "en": {
+      "category": "CELAEST LINGUA · PREPARATION",
+      "title": "How to Prepare for a Job Interview in English",
+      "titleHighlight": "(7-Day Action Plan)",
+      "seoTitle": "How to Prepare for a Job Interview in English",
+      "description": "A focused 7-day plan to prepare for remote and global English job interviews: role-specific stories, clear phrasing, and timed AI voice rehearsal.",
+      "keywords": [
+        "how to prepare for a job interview in english",
+        "english interview preparation",
+        "remote job interview english",
+        "ai english interview practice",
+        "CELAEST Lingua"
+      ],
+      "sections": [
+        {
+          "id": "seven-day-roadmap",
+          "number": "01",
+          "title": "Your 7-day preparation sprint before interview day",
+          "summary": "Focus on structuring your real stories, drilling core vocabulary, and speaking out loud under realistic timing.",
+          "paragraphs": [
+            "Cramming grammar textbooks the week before a screening call creates hesitation. Prioritize crisp storytelling around your real projects and measurable impact."
+          ],
+          "points": [
+            "Days 1–2: Turn 5 real projects into concise bullet notes led by strong verbs ('built', 'scaled', 'reduced', 'automated').",
+            "Days 3–4: Practice 60-second versions of 'Tell me about yourself' and core behavioral wins.",
+            "Days 5–6: Run spoken AI mock interviews with unpredictable follow-up prompts.",
+            "Day 7: Audit key role terminology with IPA phonetics and prepare 3 thoughtful questions for your interviewer."
+          ]
+        },
+        {
+          "id": "bridging-phrases",
+          "number": "02",
+          "title": "Natural bridging phrases so you never freeze under pressure",
+          "summary": "Professional transition phrases buy clear thinking time without sounding hesitant.",
+          "paragraphs": [
+            "Keep these clean transition structures ready during live remote interviews:"
+          ],
+          "points": [
+            "Structuring complex answers: 'To break that down into two parts...'",
+            "Highlighting ownership: 'My direct contribution focused on...'",
+            "Clarifying politely: 'Just to be sure I address the most relevant angle, are you asking about...?'",
+            "Closing crisply: 'The key takeaway from that project was...' then pause cleanly."
+          ]
+        },
+        {
+          "id": "live-simulation",
+          "number": "03",
+          "title": "Simulate real call pressure on CELAEST Lingua before game day",
+          "summary": "Spoken simulation uncovers pacing and pronunciation gaps that silent prep hides.",
+          "paragraphs": [
+            "Practice out loud inside CELAEST Lingua with real-time AI responses and instant IPA feedback so your first high-stakes call feels like your tenth."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How long before an English interview should I start speaking practice?",
+          "answer": "Even 5 to 7 days of 15-minute daily spoken practice makes a measurable difference in fluency and pacing."
+        },
+        {
+          "question": "Should I memorize complete word-for-word scripts?",
+          "answer": "No. Memorize bullet outlines and key metrics so your answers sound natural and adaptable if the interviewer interrupts or pivots."
+        },
+        {
+          "question": "How can CELAEST Lingua speed up my interview readiness?",
+          "answer": "CELAEST Lingua combines interactive role interviews in real time with IPA lexical feedback tailored to technical and business English."
+        }
+      ],
+      "socialHooks": {
+        "hook": "You don't need months of English grammar review—you need a 7-day spoken drill built around your real wins.",
+        "takeaways": [
+          "Turn 5 real projects into crisp 60–90 second stories.",
+          "Use clean bridging phrases to stay calm during tough questions.",
+          "Rehearse live with CELAEST Lingua before your real call."
+        ],
+        "cta": "Explore CELAEST Lingua and start practicing today."
+      }
+    }
+  },
+  {
+    "slug": "mejorar-pronunciacion-fluidez-ingles-ia",
+    "publishedAt": "2026-12-15",
+    "updatedAt": "2026-12-15",
+    "readMinutes": 7,
+    "targetSolution": "lingua",
+    "es": {
+      "category": "CELAEST LINGUA · FONÉTICA IPA",
+      "title": "Cómo mejorar tu pronunciación y fluidez en inglés con IA",
+      "titleHighlight": "(y fonética IPA)",
+      "seoTitle": "Cómo mejorar pronunciación y fluidez en inglés",
+      "description": "Guía práctica para hispanohablantes: elimina errores típicos en inglés técnico, aplica técnica shadowing con fonética IPA y gana fluidez real con IA.",
+      "keywords": [
+        "como mejorar pronunciacion en ingles",
+        "mejorar pronunciacion en ingles con ia",
+        "como mejorar la pronunciacion y fluidez en ingles",
+        "fonetica ipa ingles",
+        "CELAEST Lingua"
+      ],
+      "sections": [
+        {
+          "id": "errores-hispanohablantes",
+          "number": "01",
+          "title": "Por qué tener acento no es el problema (y qué sí afecta la claridad)",
+          "summary": "Los equipos globales no esperan acento nativo, pero sí distinción clara de vocales clave, terminaciones y vocabulario técnico.",
+          "paragraphs": [
+            "Muchos profesionales en Colombia y LATAM evitan hablar en inglés por miedo al acento. En realidad, la claridad profesional depende de corregir un grupo pequeño de sonidos donde el español engaña al oído."
+          ],
+          "points": [
+            "Vocales cortas vs largas (/ɪ/ vs /iː/): 'live' vs 'leave', 'sheet' vs 'shit'.",
+            "Terminaciones en '-ed' de verbos regulares: /t/, /d/ o /ɪd/ ('worked', 'managed', 'deployed').",
+            "Términos de trabajo diarios mal calcados del español: 'cache' (/kæʃ/), 'queue' (/kjuː/), 'architecture' (/ˈɑːrkɪtɛktʃər/), 'schedule' (/ˈskɛdʒuːl/)."
+          ]
+        },
+        {
+          "id": "shadowing-con-ipa",
+          "number": "02",
+          "title": "El método Shadowing + IPA en 10 minutos diarios",
+          "summary": "Combinar escucha activa con lectura fonética IPA acelera la memoria muscular al hablar.",
+          "paragraphs": [
+            "En lugar de leer ortografía inglesa (que es inconsistente), lee el párrafo acompañado de su transcripción IPA exacta, escucha la cadencia natural y repite frase por frase imitando entonación y pausas."
+          ]
+        },
+        {
+          "id": "lectura-y-voz-lingua",
+          "number": "03",
+          "title": "Cómo integrarlo automáticamente con CELAEST Lingua",
+          "summary": "Convierte cualquier lectura técnica o práctica de entrevista en entrenamiento fonético instantáneo.",
+          "paragraphs": [
+            "CELAEST Lingua incorpora lectura contextual con análisis léxico e IPA bajo demanda junto con coaching de voz en tiempo real, evitando perder tiempo buscando diccionario por palabra."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "¿Necesito aprender todos los símbolos IPA antes de empezar?",
+          "answer": "No. Aprenderás los 6–8 contrastes clave de forma práctica al ver las palabras reales que usas en tu trabajo y entrevistas."
+        },
+        {
+          "question": "¿Cuántos minutos al día se necesitan para notar mejora en fluidez?",
+          "answer": "Sesiones enfocadas de 10 a 15 minutos diarios hablando en voz alta superan a estudiar dos horas una vez a la semana."
+        },
+        {
+          "question": "¿Puedo usar CELAEST Lingua para inglés de negocios y tecnología?",
+          "answer": "Sí. Tanto el motor de lectura con IPA como el simulador de entrevistas cubren vocabulario técnico, de producto, finanzas y atención al cliente."
+        }
+      ],
+      "socialHooks": {
+        "hook": "No te cuesta pronunciar inglés por falta de oído: nadie te mostró el mapa exacto de los sonidos que cambian el significado.",
+        "takeaways": [
+          "Enfócate en claridad (vocales clave, '-ed' y jerga técnica), no en imitar acento.",
+          "Usa Shadowing + fonética IPA en sesiones de 10 minutos diarios.",
+          "Entrena lectura técnica y habla en vivo dentro de CELAEST Lingua."
+        ],
+        "cta": "Descubre lectura IPA y simulador de voz en CELAEST Lingua."
+      }
+    },
+    "en": {
+      "category": "CELAEST LINGUA · IPA & FLUENCY",
+      "title": "Improve English Pronunciation & Fluency with AI",
+      "titleHighlight": "(Using IPA Phonetics)",
+      "seoTitle": "Improve English Pronunciation & Fluency with AI",
+      "description": "Practical fluency playbook for global professionals: fix high-impact sound contrasts with IPA phonetics, 10-minute shadowing, and AI voice practice.",
+      "keywords": [
+        "improve english pronunciation with ai",
+        "english fluency practice ai",
+        "ipa phonetics for english learners",
+        "technical english pronunciation",
+        "CELAEST Lingua"
+      ],
+      "sections": [
+        {
+          "id": "clarity-over-accent",
+          "number": "01",
+          "title": "Clarity beats chasing a native accent in global teams",
+          "summary": "International hiring teams prioritize clear pacing and accurate sound contrasts on high-frequency words.",
+          "paragraphs": [
+            "You do not need to erase your accent to thrive in remote global roles. Focusing on a handful of vowel contrasts, past-tense endings, and tricky industry terms dramatically boosts comprehension."
+          ],
+          "points": [
+            "Short vs tense vowel pairs (/ɪ/ vs /iː/): 'live' vs 'leave', 'fill' vs 'feel'.",
+            "Regular past endings ('-ed' pronounced /t/, /d/, or /ɪd/ in 'deployed', 'worked', 'created').",
+            "Frequently mispronounced workplace terms: 'cache', 'queue', 'architecture', 'schedule'."
+          ]
+        },
+        {
+          "id": "ipa-shadowing-routine",
+          "number": "02",
+          "title": "10-minute daily IPA + shadowing routine",
+          "summary": "Pairing visual IPA cues with spoken imitation retrains muscle memory faster than spelling rules.",
+          "paragraphs": [
+            "English spelling rarely predicts pronunciation cleanly. Reading industry paragraphs paired with instant IPA breakdowns lets you isolate exact stress patterns and repeat them cleanly out loud."
+          ]
+        },
+        {
+          "id": "lingua-ipa-workflow",
+          "number": "03",
+          "title": "Practice both IPA reading and spoken coaching in CELAEST Lingua",
+          "summary": "Turn real workplace articles and interview drills into immediate speaking reps.",
+          "paragraphs": [
+            "CELAEST Lingua pairs contextual reading with instant IPA phonetics alongside real-time conversational AI coaching so clarity carries directly into live meetings and interviews."
+          ]
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do I need to memorize the entire IPA chart first?",
+          "answer": "No. You absorb the most useful symbols naturally while reviewing real technical and business words in context."
+        },
+        {
+          "question": "How quickly does 10-minute shadowing improve speaking flow?",
+          "answer": "Consistent daily 10–15 minute spoken sessions reduce hesitation and self-monitoring noticeably within a couple of weeks."
+        },
+        {
+          "question": "Can I combine pronunciation training with interview practice on CELAEST Lingua?",
+          "answer": "Yes. CELAEST Lingua includes both IPA lexical reading support and live AI voice interview simulations."
+        }
+      ],
+      "socialHooks": {
+        "hook": "Global teams don't reject accents—they struggle when key vowels and technical terms blur together.",
+        "takeaways": [
+          "Fix the top vowel contrasts and '-ed' endings for immediate clarity.",
+          "Pair 10-minute daily shadowing with instant IPA lookup.",
+          "Combine IPA reading and live AI interview practice in CELAEST Lingua."
+        ],
+        "cta": "Train pronunciation & interview fluency on CELAEST Lingua."
       }
     }
   }

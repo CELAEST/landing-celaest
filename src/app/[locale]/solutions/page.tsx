@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { SITE_URL, DASHBOARD_URL } from "@/lib/constants";
+import { getAllGuides, getLocalizedGuideContent } from "@/lib/guides";
 import { buildPageMetadata } from "@/lib/seo";
 import {
   generateAutomationCatalogSchema,
@@ -45,7 +46,9 @@ export default async function SolutionsHubPage({ params }: PageProps) {
   const tNav = await getTranslations({ locale, namespace: "solutions.nav" });
   const tGlobalNav = await getTranslations({ locale, namespace: "nav" });
   const tHub = await getTranslations({ locale, namespace: "solutions.hub" });
+  const tGuides = await getTranslations({ locale, namespace: "solutions.guides" });
   const tFaq = await getTranslations({ locale, namespace: "faq" });
+  const featuredPlaybooks = getAllGuides();
 
   const cards = tHub.raw("cards") as SolutionCardItem[];
   const intents = tHub.raw("intents") as IntentRouteItem[];
@@ -146,6 +149,49 @@ export default async function SolutionsHubPage({ params }: PageProps) {
         questionPrefix={tNav("faqPrefix")}
         faqs={faqs}
       />
+
+      <section className="mt-14 pt-10 border-t border-[#24242b]">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <h2 className="sol-section-heading">
+            {tGuides("title1")} <em>{tGuides("title2")}</em>
+          </h2>
+          <Link
+            href="/guides"
+            className="inline-flex items-center gap-2 text-xs font-medium text-purple-300 hover:text-white transition-colors"
+          >
+            <span>{tGuides("allGuides")}</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {featuredPlaybooks.map((guide) => {
+            const guideContent = getLocalizedGuideContent(guide, locale);
+            return (
+              <Link
+                key={guide.slug}
+                href={`/guides/${guide.slug}`}
+                className="group flex flex-col justify-between rounded-2xl border border-[#24242b] bg-[#0a0a0e]/70 p-5 transition-colors hover:border-purple-400/50"
+              >
+                <div>
+                  <span className="font-mono text-[11px] uppercase tracking-widest text-[#a855f7] block mb-2">
+                    {guideContent.category} · {tGuides("minRead", { minutes: guide.readMinutes })}
+                  </span>
+                  <h3 className="text-base font-medium text-white group-hover:text-purple-300 transition-colors mb-2">
+                    {guideContent.title} {guideContent.titleHighlight}
+                  </h3>
+                  <p className="text-sm text-[#a9a8b5] line-clamp-2 mb-4">
+                    {guideContent.description}
+                  </p>
+                </div>
+                <span className="inline-flex items-center gap-2 text-xs font-medium text-white group-hover:text-purple-300">
+                  <span>{tGuides("readGuide")}</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
     </SolutionShell>
   );
 }

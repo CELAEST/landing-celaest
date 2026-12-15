@@ -56,13 +56,13 @@ export async function generateMetadata({
   const baseUrl = SITE_URL;
 
   const titles = {
-    en: "CELAEST — AI Automation Catalog, AI Management & Software",
-    es: "CELAEST — Catálogo de Automatizaciones, Gestión de IA y Software",
+    en: "AI English Interview Simulator & Enterprise AI | CELAEST",
+    es: "Simulador de Entrevistas en Inglés con IA y Lingua | CELAEST",
   };
 
   const descriptions = {
-    en: "CELAEST: enterprise software and AI company with a verified automation catalog, private AI Mesh management, software projects, and CELAEST Lingua.",
-    es: "CELAEST: compañía de software e IA con catálogo de automatizaciones empresariales, gestión de IA privada (Malla IA), proyectos de software y Lingua.",
+    en: "Practice job interviews in English with real-time AI voice coaching and IPA phonetics on CELAEST Lingua, plus enterprise AI automation.",
+    es: "Practica entrevistas de trabajo en inglés con voz IA y fonética IPA en CELAEST Lingua. Automatización con IA y software empresarial.",
   };
 
   const title = titles[locale as keyof typeof titles] ?? titles.es;

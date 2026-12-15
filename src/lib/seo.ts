@@ -88,7 +88,7 @@ export function buildPageMetadata({
 
   const cleanRawTitle = title
     .replace(/(\s*\|\s*CELAEST(?:\s+Lingua)?)+$/i, "")
-    .replace(/\s*\|\s*Guía$/i, "")
+    .replace(/\s*\|\s*(?:Guía|Guide)(?:\s+CELAEST)?$/i, "")
     .trim();
   const maxBaseLen = useAbsoluteTitle ? 65 : 54;
   const boundedTitle =
@@ -97,6 +97,7 @@ export function buildPageMetadata({
       : cleanRawTitle
           .slice(0, maxBaseLen)
           .replace(/\s+\S*$/, "")
+          .replace(/(?:\s+(?:y|e|o|de|en|con|para|&|and|or|for|with|to|of))+$/i, "")
           .replace(/[|,:;—–-]\s*$/, "")
           .trim();
 

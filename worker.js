@@ -373,6 +373,17 @@ const worker = {
     }
 
     const assetResponse = await env.ASSETS.fetch(request);
+    if (/^\/(es|en)\/lab(\/|$)/.test(normalizedPath)) {
+      const headers = new Headers(assetResponse.headers);
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+      return withSecurityHeaders(
+        new Response(assetResponse.body, {
+          status: assetResponse.status,
+          statusText: assetResponse.statusText,
+          headers,
+        }),
+      );
+    }
     if (assetResponse.status === 404) {
       const headers = new Headers(assetResponse.headers);
       headers.set("X-Robots-Tag", "noindex, nofollow");

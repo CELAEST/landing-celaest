@@ -58,11 +58,11 @@ export async function generateMetadata({ params }: PageProps) {
     path: "",
     useAbsoluteTitle: true,
     title: isEn
-      ? "CELAEST — AI Automation Catalog, AI Management & Software"
-      : "CELAEST — Catálogo de Automatizaciones, Gestión de IA y Software",
+      ? "AI English Interview Simulator & Enterprise AI | CELAEST"
+      : "Simulador de Entrevistas en Inglés con IA y Lingua | CELAEST",
     description: isEn
-      ? "CELAEST: enterprise software and AI company with a verified automation catalog, private AI Mesh management, software projects, and CELAEST Lingua."
-      : "CELAEST: compañía de software e IA con catálogo de automatizaciones empresariales, gestión de IA privada (Malla IA), proyectos de software y Lingua.",
+      ? "Practice job interviews in English with real-time AI voice coaching and IPA phonetics on CELAEST Lingua, plus enterprise AI automation."
+      : "Practica entrevistas de trabajo en inglés con voz IA y fonética IPA en CELAEST Lingua. Automatización con IA y software empresarial.",
   });
 }
 

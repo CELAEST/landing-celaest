@@ -3,9 +3,9 @@ import { redirect } from "next/navigation";
 import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "CELAEST — Catálogo de Automatizaciones, Gestión de IA y Software",
+  title: "Simulador de Entrevistas en Inglés con IA y Lingua | CELAEST",
   description:
-    "CELAEST (celaest.com): compañía de software e IA con catálogo de automatizaciones empresariales, gestión de IA privada (Malla IA), proyectos de software y CELAEST Lingua.",
+    "Practica entrevistas de trabajo en inglés con voz IA y fonética IPA en CELAEST Lingua. Automatización con IA y software empresarial.",
   metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: `${SITE_URL}/es`,
@@ -16,9 +16,9 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "CELAEST — Catálogo de Automatizaciones, Gestión de IA y Software",
+    title: "Simulador de Entrevistas en Inglés con IA y Lingua | CELAEST",
     description:
-      "CELAEST: compañía de software e IA con catálogo de automatizaciones empresariales, gestión de IA privada (Malla IA), proyectos de software y Lingua.",
+      "Practica entrevistas de trabajo en inglés con voz IA y fonética IPA en CELAEST Lingua. Automatización con IA y software empresarial.",
     url: `${SITE_URL}/es`,
     siteName: "CELAEST",
     locale: "es_CO",

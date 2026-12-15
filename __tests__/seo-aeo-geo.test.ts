@@ -85,12 +85,26 @@ describe("SEO, AEO & GEO Enterprise Suite", () => {
       expect(urls).toContain("https://celaest.com/es/guides/ia-privada-zero-training-empresas");
       expect(urls).toContain("https://celaest.com/en/guides/ingles-tecnico-entrevistas-ia");
       expect(urls).toContain("https://celaest.com/es/faq");
-      expect(urls).toHaveLength(36);
+      expect(urls).toHaveLength(44);
       for (const lang of ["es", "en"]) {
-        expect(urls).toContain(`https://celaest.com/${lang}/guides/tell-me-about-yourself-sin-experiencia`);
+        expect(urls).toContain(
+          `https://celaest.com/${lang}/guides/tell-me-about-yourself-sin-experiencia`,
+        );
         expect(urls).toContain(`https://celaest.com/${lang}/guides/entrevista-call-center-ingles`);
+        expect(urls).toContain(
+          `https://celaest.com/${lang}/guides/preguntas-entrevista-trabajo-ingles-respuestas`,
+        );
+        expect(urls).toContain(
+          `https://celaest.com/${lang}/guides/simuladores-entrevista-ingles-ia-comparativa`,
+        );
+        expect(urls).toContain(
+          `https://celaest.com/${lang}/guides/como-prepararse-entrevista-laboral-ingles`,
+        );
+        expect(urls).toContain(
+          `https://celaest.com/${lang}/guides/mejorar-pronunciacion-fluidez-ingles-ia`,
+        );
       }
-      expect(entries.find(e => e.url === "https://celaest.com/es")?.lastModified).toBeUndefined();
+      expect(entries.find((e) => e.url === "https://celaest.com/es")?.lastModified).toBeUndefined();
       expect(urls).toContain("https://celaest.com/en/faq");
       expect(urls).not.toContain("https://celaest.com/llms.txt");
       expect(urls).not.toContain("https://celaest.com/llms-full.txt");
@@ -475,6 +489,18 @@ describe("SEO, AEO & GEO Enterprise Suite", () => {
         mockEnv,
       );
       expect(res.status).toBe(404);
+      expect(res.headers.get("x-robots-tag")).toBe("noindex, nofollow");
+    });
+
+    it("marks internal /lab/ routes with X-Robots-Tag: noindex, nofollow", async () => {
+      const worker = (await import("../worker.js")).default;
+      const okEnv = {
+        ASSETS: {
+          fetch: async () => new Response("<html></html>", { status: 200 }),
+        },
+      };
+      const res = await worker.fetch(new Request("https://celaest.com/es/lab/growth"), okEnv);
+      expect(res.status).toBe(200);
       expect(res.headers.get("x-robots-tag")).toBe("noindex, nofollow");
     });
   });

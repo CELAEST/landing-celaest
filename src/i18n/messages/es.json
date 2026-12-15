@@ -35,7 +35,7 @@
       "titleMain": "INTENCIÓN",
       "titleConnector": "AL",
       "titleResult": "RESULTADO",
-      "titleAria": "CELAEST — Catálogo de Automatizaciones con IA, Gestión de IA y Proyectos de Software: De la intención al resultado",
+      "titleAria": "CELAEST Lingua: Simulador de Entrevistas en Inglés con IA, Automatización e IA Privada",
       "description": "Automatizaciones con IA, gestión multi-modelo y software empresarial que convierten procesos en resultados reales.",
       "cta": "¿CÓMO FUNCIONA?",
       "ctaAria": "Ver video de cómo funciona el ecosistema CELAEST",
@@ -1079,8 +1079,8 @@
       "linguaVideoWatchExternal": "Ver en YouTube"
     },
     "guides": {
-      "seoTitle": "Guías Técnicas de IA, Automatización e Inglés Profesional",
-      "seoDescription": "Playbooks prácticos de CELAEST sobre IA privada Zero-Training, Malla IA multi-modelo, inglés técnico con fonética IPA y automatización en Python y Excel.",
+      "seoTitle": "Guías: Entrevistas en Inglés, Python y Malla IA",
+      "seoDescription": "Guías prácticas de CELAEST para superar entrevistas laborales en inglés con IA, mejorar pronunciación IPA y automatizar procesos con Python.",
       "keywords": [
         "guías inteligencia artificial empresarial",
         "Zero-Training AI BYOK",
@@ -1099,8 +1099,8 @@
       "relatedSolutionCta": "Explorar esta solución"
     },
     "hub": {
-      "seoTitle": "Soluciones con IA: Workflows, Malla IA y Lingua",
-      "seoDescription": "Explora el catálogo y tienda de automatizaciones con IA de CELAEST: workflows listos para producción, scripts de Python, macros de Excel, CELAEST Lingua y Malla IA privada en Colombia y LATAM.",
+      "seoTitle": "Soluciones de IA: CELAEST Lingua y Automatización",
+      "seoDescription": "Practica entrevistas de trabajo en inglés con voz IA y fonética IPA en CELAEST Lingua, más automatización con Python y Malla IA privada.",
       "keywords": [
         "catálogo de automatizaciones con IA",
         "tienda de automatizaciones",
@@ -1118,13 +1118,43 @@
       "departments": {
         "title1": "Automatizaciones y workflows",
         "title2": "por departamento.",
-        "columns": ["Departamento", "Qué Automatiza (Workflows & IA)", "Ahorro Estimado", "Solución CELAEST"],
+        "columns": [
+          "Departamento",
+          "Qué Automatiza (Workflows & IA)",
+          "Ahorro Estimado",
+          "Solución CELAEST"
+        ],
         "rows": [
-          ["Comercial, Ventas & Soporte", "Bots WhatsApp/Telegram, alertas de leads, conectores CRM y Slack", "12–18 h / semana", "Automatización & Workflows"],
-          ["Finanzas, Contabilidad & Admin", "Macros Excel VBA de conciliación, cierres contables y reportes automáticos", "10–20 h / semana", "Macros & Scripts Verificados"],
-          ["Operaciones, Datos & TI", "Pipelines ETL en Python, extracción de datos, Google Sheets y GitHub Webhooks", "15–25 h / semana", "Pipelines & Conectores API"],
-          ["RRHH, Talento & Equipos Globales", "Inglés técnico y ejecutivo con IA, fonética IPA y simulador de entrevistas", "Fluidez laboral 24/7", "CELAEST Lingua"],
-          ["Gerencia, Legal & Ciberseguridad", "Uso corporativo de OpenAI, Claude y Gemini sin entrenar modelos públicos (BYOK / On-Premise)", "0% filtración de datos", "Malla IA (AI Mesh)"]
+          [
+            "Comercial, Ventas & Soporte",
+            "Bots WhatsApp/Telegram, alertas de leads, conectores CRM y Slack",
+            "12–18 h / semana",
+            "Automatización & Workflows"
+          ],
+          [
+            "Finanzas, Contabilidad & Admin",
+            "Macros Excel VBA de conciliación, cierres contables y reportes automáticos",
+            "10–20 h / semana",
+            "Macros & Scripts Verificados"
+          ],
+          [
+            "Operaciones, Datos & TI",
+            "Pipelines ETL en Python, extracción de datos, Google Sheets y GitHub Webhooks",
+            "15–25 h / semana",
+            "Pipelines & Conectores API"
+          ],
+          [
+            "RRHH, Talento & Equipos Globales",
+            "Inglés técnico y ejecutivo con IA, fonética IPA y simulador de entrevistas",
+            "Fluidez laboral 24/7",
+            "CELAEST Lingua"
+          ],
+          [
+            "Gerencia, Legal & Ciberseguridad",
+            "Uso corporativo de OpenAI, Claude y Gemini sin entrenar modelos públicos (BYOK / On-Premise)",
+            "0% filtración de datos",
+            "Malla IA (AI Mesh)"
+          ]
         ]
       },
       "cards": [
@@ -1203,13 +1233,43 @@
       "comparison": {
         "title1": "Por qué CELAEST",
         "title2": "supera soluciones aisladas.",
-        "columns": ["Capacidad Crítica", "CELAEST Plataforma", "IA Pública de Consumo", "Scripts / Herramientas Sueltas"],
+        "columns": [
+          "Capacidad Crítica",
+          "CELAEST Plataforma",
+          "IA Pública de Consumo",
+          "Scripts / Herramientas Sueltas"
+        ],
         "rows": [
-          ["Garantía de Cero-Entrenamiento en IA", "Sí, vinculante (B2B / BYOK / On-Premise)", "No en planes gratuitos o estándar", "No aplica"],
-          ["Orquestación Multi-Modelo con Failover", "Sí (OpenAI, Anthropic, Vertex y más)", "Un solo proveedor", "Manual y frágil"],
-          ["Aprendizaje Profesional + Productividad", "Sí (CELAEST Lingua + Malla IA + Activos)", "Solo chat genérico", "Sin ecosistema unificado"],
-          ["Gobernanza, Licencias y Auditoría 365 días", "Centralizada desde 1 panel", "Sin control corporativo unificado", "Sin trazabilidad ni SLA"],
-          ["Inicio desde", "Starter $0/mes · Pro desde $29 USD/mes (15 miembros)", "$20+ USD por cada usuario aislado", "Alto costo de desarrollo a medida"]
+          [
+            "Garantía de Cero-Entrenamiento en IA",
+            "Sí, vinculante (B2B / BYOK / On-Premise)",
+            "No en planes gratuitos o estándar",
+            "No aplica"
+          ],
+          [
+            "Orquestación Multi-Modelo con Failover",
+            "Sí (OpenAI, Anthropic, Vertex y más)",
+            "Un solo proveedor",
+            "Manual y frágil"
+          ],
+          [
+            "Aprendizaje Profesional + Productividad",
+            "Sí (CELAEST Lingua + Malla IA + Activos)",
+            "Solo chat genérico",
+            "Sin ecosistema unificado"
+          ],
+          [
+            "Gobernanza, Licencias y Auditoría 365 días",
+            "Centralizada desde 1 panel",
+            "Sin control corporativo unificado",
+            "Sin trazabilidad ni SLA"
+          ],
+          [
+            "Inicio desde",
+            "Starter $0/mes · Pro desde $29 USD/mes (15 miembros)",
+            "$20+ USD por cada usuario aislado",
+            "Alto costo de desarrollo a medida"
+          ]
         ]
       },
       "faqs": [
@@ -1229,7 +1289,7 @@
     },
     "items": {
       "lingua": {
-        "seoTitle": "Simulador de entrevistas de trabajo en inglés con IA",
+        "seoTitle": "Simulador de Entrevistas de Trabajo en Inglés IA",
         "seoDescription": "Ensaya entrevistas de trabajo en inglés con el tutor de voz de CELAEST Lingua. Practica respuestas en voz alta desde tu navegador. Prueba de 15 días sin tarjeta.",
         "keywords": [
           "CELAEST Lingua",
@@ -1300,9 +1360,21 @@
           ]
         },
         "metrics": [
-          { "value": "100%", "label": "En Navegador", "desc": "Windows, macOS, Linux, iOS y Android sin instalaciones." },
-          { "value": "IPA", "label": "Fonética Precisa", "desc": "Transcripción fonética y traducción contextual instantánea." },
-          { "value": "24/7", "label": "Coaching Oral IA", "desc": "Práctica conversacional y entrevistas simuladas bajo demanda." }
+          {
+            "value": "100%",
+            "label": "En Navegador",
+            "desc": "Windows, macOS, Linux, iOS y Android sin instalaciones."
+          },
+          {
+            "value": "IPA",
+            "label": "Fonética Precisa",
+            "desc": "Transcripción fonética y traducción contextual instantánea."
+          },
+          {
+            "value": "24/7",
+            "label": "Coaching Oral IA",
+            "desc": "Práctica conversacional y entrevistas simuladas bajo demanda."
+          }
         ],
         "capabilitiesTitle": "Diseñado para uso profesional real",
         "capabilities": [
@@ -1351,7 +1423,7 @@
         ]
       },
       "ai-mesh": {
-        "seoTitle": "Malla IA para empresas y gestión de modelos de IA",
+        "seoTitle": "IA Privada para Empresas y Gestión Multi-Modelo",
         "seoDescription": "Evalúa Malla IA para tus procesos de empresa. Compara modelos con un caso de soporte y elige entre API empresarial, claves propias o despliegue en tu red.",
         "keywords": [
           "Malla IA",
@@ -1367,9 +1439,21 @@
         "ctaPrimary": "Desplegar Malla IA",
         "ctaSecondary": "Hablar con Ventas Enterprise",
         "metrics": [
-          { "value": "99.99%", "label": "Disponibilidad", "desc": "Cascadas de fallback multi-proveedor sin caídas." },
-          { "value": "0%", "label": "Entrenamiento Público", "desc": "Tus prompts y código nunca entrenan modelos externos." },
-          { "value": "3", "label": "Niveles de Aislamiento", "desc": "Cloud Mesh B2B, BYOK y On-Premise Air-Gapped." }
+          {
+            "value": "99.99%",
+            "label": "Disponibilidad",
+            "desc": "Cascadas de fallback multi-proveedor sin caídas."
+          },
+          {
+            "value": "0%",
+            "label": "Entrenamiento Público",
+            "desc": "Tus prompts y código nunca entrenan modelos externos."
+          },
+          {
+            "value": "3",
+            "label": "Niveles de Aislamiento",
+            "desc": "Cloud Mesh B2B, BYOK y On-Premise Air-Gapped."
+          }
         ],
         "capabilitiesTitle": "Tres niveles de aislamiento empresarial",
         "capabilities": [
@@ -1414,7 +1498,7 @@
         ]
       },
       "automation": {
-        "seoTitle": "Automatizaciones para empresas con Excel y Python",
+        "seoTitle": "Automatizar Procesos con IA, Excel y Python",
         "seoDescription": "Explora macros de Excel para conciliación contable e informes, scripts de Python para limpiar datos y conectores API. Consulta el catálogo y los planes de CELAEST.",
         "keywords": [
           "catálogo de automatizaciones con IA",
@@ -1433,9 +1517,21 @@
         "ctaPrimary": "Explorar Catálogo",
         "ctaSecondary": "Ver Planes",
         "metrics": [
-          { "value": "-70%", "label": "Deuda Técnica", "desc": "De herramientas dispersas a un solo ecosistema." },
-          { "value": "3x", "label": "Eficiencia Operativa", "desc": "De semanas de trabajo manual a minutos." },
-          { "value": "10x", "label": "Escalabilidad", "desc": "Acceso progresivo a nuevos lanzamientos verificados." }
+          {
+            "value": "-70%",
+            "label": "Deuda Técnica",
+            "desc": "De herramientas dispersas a un solo ecosistema."
+          },
+          {
+            "value": "3x",
+            "label": "Eficiencia Operativa",
+            "desc": "De semanas de trabajo manual a minutos."
+          },
+          {
+            "value": "10x",
+            "label": "Escalabilidad",
+            "desc": "Acceso progresivo a nuevos lanzamientos verificados."
+          }
         ],
         "capabilitiesTitle": "Qué automatizamos en tu operación",
         "capabilities": [

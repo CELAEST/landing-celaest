@@ -35,7 +35,7 @@
       "titleMain": "INTENTION",
       "titleConnector": "TO",
       "titleResult": "RESULTS",
-      "titleAria": "CELAEST — AI Automation Catalog, Enterprise AI Management & Software Projects: From intention to results",
+      "titleAria": "CELAEST Lingua: AI English Interview Simulator, Private AI Mesh & Enterprise Automation",
       "description": "AI automations, multi-model AI management, and enterprise software engineered to turn workflows into real results.",
       "cta": "HOW IT WORKS?",
       "ctaAria": "Watch how the CELAEST ecosystem works",
@@ -1079,8 +1079,8 @@
       "linguaVideoWatchExternal": "Watch on YouTube"
     },
     "guides": {
-      "seoTitle": "Enterprise AI, Automation & Professional English Playbooks",
-      "seoDescription": "Practical CELAEST technical guides covering Zero-Training AI orchestration, technical English with IPA phonetics, and Python & Excel enterprise automation.",
+      "seoTitle": "Guides: English Interviews, IPA & AI Automation",
+      "seoDescription": "Practical CELAEST playbooks on English job interview coaching, IPA pronunciation, Zero-Training enterprise AI, and Python/Excel workflows.",
       "keywords": [
         "enterprise AI playbooks",
         "Zero-Training AI BYOK guide",
@@ -1099,8 +1099,8 @@
       "relatedSolutionCta": "Explore this solution"
     },
     "hub": {
-      "seoTitle": "AI Automation Catalog, Workflows Store & Enterprise AI Solutions",
-      "seoDescription": "Explore CELAEST's AI automation catalog and workflow store: production-ready Python scripts, Excel macros, CELAEST Lingua for technical English, and Zero-Training AI Mesh across Colombia, LATAM, and globally.",
+      "seoTitle": "AI English Interviews, Private LLMs & Automation",
+      "seoDescription": "Master English job interviews with real-time AI voice coaching and IPA phonetics on CELAEST Lingua, plus Python automation and private AI Mesh.",
       "keywords": [
         "AI automation catalog",
         "AI automation store",
@@ -1118,13 +1118,43 @@
       "departments": {
         "title1": "Automations and workflows",
         "title2": "by department.",
-        "columns": ["Department", "What It Automates (Workflows & AI)", "Estimated Savings", "CELAEST Solution"],
+        "columns": [
+          "Department",
+          "What It Automates (Workflows & AI)",
+          "Estimated Savings",
+          "CELAEST Solution"
+        ],
         "rows": [
-          ["Commercial, Sales & Support", "WhatsApp/Telegram AI bots, lead scoring alerts, CRM and Slack connectors", "12–18 hrs / week", "Automation & Workflows"],
-          ["Finance, Accounting & Admin", "Verified Excel VBA reconciliation macros, financial closes, automated reporting", "10–20 hrs / week", "Verified Macros & Scripts"],
-          ["Operations, Data & IT", "Python ETL pipelines, structured scraping, Google Sheets & GitHub Webhooks", "15–25 hrs / week", "Pipelines & API Connectors"],
-          ["HR, Talent & Global Teams", "Technical and executive English with AI, IPA phonetics, and 24/7 mock interviews", "24/7 workplace fluency", "CELAEST Lingua"],
-          ["Leadership, Legal & Security", "Enterprise OpenAI, Claude & Gemini routing with Zero-Training, BYOK, On-Premise", "0% data leakage", "AI Mesh (Malla IA)"]
+          [
+            "Commercial, Sales & Support",
+            "WhatsApp/Telegram AI bots, lead scoring alerts, CRM and Slack connectors",
+            "12–18 hrs / week",
+            "Automation & Workflows"
+          ],
+          [
+            "Finance, Accounting & Admin",
+            "Verified Excel VBA reconciliation macros, financial closes, automated reporting",
+            "10–20 hrs / week",
+            "Verified Macros & Scripts"
+          ],
+          [
+            "Operations, Data & IT",
+            "Python ETL pipelines, structured scraping, Google Sheets & GitHub Webhooks",
+            "15–25 hrs / week",
+            "Pipelines & API Connectors"
+          ],
+          [
+            "HR, Talent & Global Teams",
+            "Technical and executive English with AI, IPA phonetics, and 24/7 mock interviews",
+            "24/7 workplace fluency",
+            "CELAEST Lingua"
+          ],
+          [
+            "Leadership, Legal & Security",
+            "Enterprise OpenAI, Claude & Gemini routing with Zero-Training, BYOK, On-Premise",
+            "0% data leakage",
+            "AI Mesh (Malla IA)"
+          ]
         ]
       },
       "cards": [
@@ -1203,13 +1233,43 @@
       "comparison": {
         "title1": "Why CELAEST",
         "title2": "outperforms fragmented tools.",
-        "columns": ["Critical Capability", "CELAEST Platform", "Consumer AI Chats", "Standalone Scripts / Tools"],
+        "columns": [
+          "Critical Capability",
+          "CELAEST Platform",
+          "Consumer AI Chats",
+          "Standalone Scripts / Tools"
+        ],
         "rows": [
-          ["Binding Zero-Training AI Guarantee", "Yes (B2B API / BYOK / On-Premise)", "No on consumer free/basic tiers", "Not applicable"],
-          ["Multi-Model Orchestration & Failover", "Yes (OpenAI, Anthropic, Vertex & more)", "Single vendor lock-in", "Manual & brittle"],
-          ["Professional Learning + Productivity", "Yes (CELAEST Lingua + AI Mesh + Assets)", "Generic chat only", "No unified workspace"],
-          ["Governance, Licenses & 365-Day Audit", "Centralized in 1 control plane", "No unified org governance", "No traceability or SLA"],
-          ["Starting Price", "Starter $0/mo · Pro from $29 USD/mo (15 seats)", "$20+ USD per isolated user", "High custom dev cost"]
+          [
+            "Binding Zero-Training AI Guarantee",
+            "Yes (B2B API / BYOK / On-Premise)",
+            "No on consumer free/basic tiers",
+            "Not applicable"
+          ],
+          [
+            "Multi-Model Orchestration & Failover",
+            "Yes (OpenAI, Anthropic, Vertex & more)",
+            "Single vendor lock-in",
+            "Manual & brittle"
+          ],
+          [
+            "Professional Learning + Productivity",
+            "Yes (CELAEST Lingua + AI Mesh + Assets)",
+            "Generic chat only",
+            "No unified workspace"
+          ],
+          [
+            "Governance, Licenses & 365-Day Audit",
+            "Centralized in 1 control plane",
+            "No unified org governance",
+            "No traceability or SLA"
+          ],
+          [
+            "Starting Price",
+            "Starter $0/mo · Pro from $29 USD/mo (15 seats)",
+            "$20+ USD per isolated user",
+            "High custom dev cost"
+          ]
         ]
       },
       "faqs": [
@@ -1229,7 +1289,7 @@
     },
     "items": {
       "lingua": {
-        "seoTitle": "CELAEST Lingua: AI-Assisted Professional & Technical English",
+        "seoTitle": "AI English Job Interview Simulator & Voice Coach",
         "seoDescription": "Master executive and technical English with CELAEST Lingua: adaptive reading with IPA phonetics, AI interview simulator, and real-time voice coaching directly in your browser.",
         "keywords": [
           "CELAEST Lingua",
@@ -1300,9 +1360,21 @@
           ]
         },
         "metrics": [
-          { "value": "100%", "label": "Browser-Ready", "desc": "Runs on Windows, macOS, Linux, iOS, and Android." },
-          { "value": "IPA", "label": "Phonetic Precision", "desc": "Instant IPA transcription and contextual definitions." },
-          { "value": "24/7", "label": "AI Voice Coaching", "desc": "Real-time conversational drills and mock interviews." }
+          {
+            "value": "100%",
+            "label": "Browser-Ready",
+            "desc": "Runs on Windows, macOS, Linux, iOS, and Android."
+          },
+          {
+            "value": "IPA",
+            "label": "Phonetic Precision",
+            "desc": "Instant IPA transcription and contextual definitions."
+          },
+          {
+            "value": "24/7",
+            "label": "AI Voice Coaching",
+            "desc": "Real-time conversational drills and mock interviews."
+          }
         ],
         "capabilitiesTitle": "Engineered for real workplace English",
         "capabilities": [
@@ -1343,7 +1415,7 @@
         ]
       },
       "ai-mesh": {
-        "seoTitle": "AI Mesh (Malla IA): Private Multi-Model LLM Orchestration for Business",
+        "seoTitle": "Private Enterprise AI Platform (Zero-Training)",
         "seoDescription": "Orchestrate OpenAI, Anthropic, and Google Vertex in one enterprise gateway with automatic failover, Zero-Training guarantees, BYOK mode, and air-gapped On-Premise options.",
         "keywords": [
           "AI Mesh",
@@ -1359,9 +1431,21 @@
         "ctaPrimary": "Deploy AI Mesh",
         "ctaSecondary": "Contact Enterprise Sales",
         "metrics": [
-          { "value": "99.99%", "label": "Availability", "desc": "Multi-provider fallback cascades with zero single point of failure." },
-          { "value": "0%", "label": "Public Training", "desc": "Your prompts and source code never train public models." },
-          { "value": "3", "label": "Isolation Tiers", "desc": "Cloud Mesh B2B, BYOK, and Air-Gapped On-Premise." }
+          {
+            "value": "99.99%",
+            "label": "Availability",
+            "desc": "Multi-provider fallback cascades with zero single point of failure."
+          },
+          {
+            "value": "0%",
+            "label": "Public Training",
+            "desc": "Your prompts and source code never train public models."
+          },
+          {
+            "value": "3",
+            "label": "Isolation Tiers",
+            "desc": "Cloud Mesh B2B, BYOK, and Air-Gapped On-Premise."
+          }
         ],
         "capabilitiesTitle": "Three enterprise isolation architectures",
         "capabilities": [
@@ -1398,7 +1482,7 @@
         ]
       },
       "automation": {
-        "seoTitle": "AI Automation Store & Catalog: Workflows, Python Scripts & Excel Macros",
+        "seoTitle": "Automate Excel with Python & AI Workflows",
         "seoDescription": "Audited enterprise AI automation catalog: production workflows, verified Python ETL scripts, Excel macros, and API bots governed from one centralized platform.",
         "keywords": [
           "AI automation catalog",
@@ -1417,9 +1501,21 @@
         "ctaPrimary": "Explore Catalog",
         "ctaSecondary": "View Pricing",
         "metrics": [
-          { "value": "-70%", "label": "Technical Debt", "desc": "Consolidate scattered scripts into one platform." },
-          { "value": "3x", "label": "Operational Speed", "desc": "Turn weeks of manual reporting into minutes." },
-          { "value": "10x", "label": "Scalability", "desc": "Progressive access to verified upcoming releases." }
+          {
+            "value": "-70%",
+            "label": "Technical Debt",
+            "desc": "Consolidate scattered scripts into one platform."
+          },
+          {
+            "value": "3x",
+            "label": "Operational Speed",
+            "desc": "Turn weeks of manual reporting into minutes."
+          },
+          {
+            "value": "10x",
+            "label": "Scalability",
+            "desc": "Progressive access to verified upcoming releases."
+          }
         ],
         "capabilitiesTitle": "What we automate across your workflows",
         "capabilities": [
