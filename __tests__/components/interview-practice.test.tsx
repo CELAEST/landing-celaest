@@ -30,7 +30,7 @@ describe("InterviewPractice", () => {
       fireEvent.click(screen.getByRole("button", { name: "Iniciar 60 s" }));
       act(() => vi.advanceTimersByTime(5000));
       expect(screen.getByRole("timer")).toHaveTextContent("0:55");
-      fireEvent.click(screen.getByRole("button", { name: "Pausar", exact: true }));
+      fireEvent.click(screen.getByRole("button", { name: /^Pausar$/ }));
       act(() => vi.advanceTimersByTime(5000));
       expect(screen.getByRole("timer")).toHaveTextContent("0:55");
       fireEvent.click(screen.getByRole("button", { name: "Continuar" }));

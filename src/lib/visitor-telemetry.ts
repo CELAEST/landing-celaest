@@ -12,6 +12,7 @@ function getIngestEndpoint(): string {
   return `${API_BASE_URL}/api/v1/public/telemetry/ingest`;
 }
 
+const IDLE_MS = 30_000;
 const SESSION_STORAGE_KEY = "celaest_vt_sid";
 const VISITOR_STORAGE_KEY = "celaest_vt_vid";
 
@@ -74,7 +75,10 @@ function getReferrerHost(): string {
   if (typeof document === "undefined" || !document.referrer) return "";
   try {
     const host = new URL(document.referrer).hostname.toLowerCase().replace(/^www\./, "");
-    if (typeof window !== "undefined" && host === window.location.hostname.toLowerCase().replace(/^www\./, "")) {
+    if (
+      typeof window !== "undefined" &&
+      host === window.location.hostname.toLowerCase().replace(/^www\./, "")
+    ) {
       return "";
     }
     return host;
@@ -87,8 +91,11 @@ function getCurrentScrollPct(): number {
   if (typeof window === "undefined" || typeof document === "undefined") return 0;
   const doc = document.documentElement;
   const maxScrollable = Math.max(0, doc.scrollHeight - window.innerHeight);
-  if (maxScrollable <= 0) return 100;
-  return Math.max(0, Math.min(100, Math.round(((window.scrollY || doc.scrollTop) / maxScrollable) * 100)));
+  if (maxScrollable <= 0) return 0;
+  return Math.max(
+    0,
+    Math.min(100, Math.round(((window.scrollY || doc.scrollTop) / maxScrollable) * 100)),
+  );
 }
 
 function getLocaleFromPath(pathname: string): string {
@@ -100,7 +107,11 @@ function sendPayload(payload: TelemetryBatchPayload, preferBeacon: boolean): voi
   if (typeof window === "undefined" || isTelemetryBlocked()) return;
   const endpoint = getIngestEndpoint();
   const serialized = JSON.stringify(payload);
-  if (preferBeacon && typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+  if (
+    preferBeacon &&
+    typeof navigator !== "undefined" &&
+    typeof navigator.sendBeacon === "function"
+  ) {
     try {
       const ok = navigator.sendBeacon(
         endpoint,
@@ -141,20 +152,24 @@ export function startVisitorTelemetry(): () => void {
 
   const sessionId = getOrCreateStorageId(window.sessionStorage, SESSION_STORAGE_KEY, "s");
   const visitorId = getOrCreateStorageId(window.localStorage, VISITOR_STORAGE_KEY, "v");
-  const startedAt = Date.now();
+  let activeMs = 0;
   const seenSections = new Set<string>();
   const sectionOrderMap = new Map<string, number>();
   const queue: TelemetryEventPayload[] = [];
 
   let maxScrollPct = getCurrentScrollPct();
   let activeSectionId = "";
-  let activeSectionEnteredAt = 0;
+  let activeSince = document.visibilityState === "visible" ? Date.now() : null;
 
-  const commitActiveDwell = (emitDwellEvent: boolean): void => {
-    if (!activeSectionId || !activeSectionEnteredAt) return;
-    const elapsed = Math.max(0, Date.now() - activeSectionEnteredAt);
-    activeSectionEnteredAt = document.visibilityState === "visible" ? Date.now() : 0;
-    if (emitDwellEvent && elapsed >= 500) {
+  let lastActivity = Date.now();
+
+  const commitActiveDwell = (): void => {
+    if (activeSince === null) return;
+    const now = Date.now();
+    const elapsed = Math.max(0, Math.min(now, lastActivity + IDLE_MS) - activeSince);
+    activeMs += elapsed;
+    activeSince = document.visibilityState === "visible" ? now : null;
+    if (activeSectionId && elapsed >= 500) {
       queue.push({
         event_type: "section_dwell",
         path: window.location.pathname,
@@ -181,17 +196,21 @@ export function startVisitorTelemetry(): () => void {
       utm_campaign: utm.utm_campaign,
       device_type: getDeviceType(),
       max_scroll_pct: maxScrollPct,
-      dwell_seconds: Math.max(0, Math.round((Date.now() - startedAt) / 1000)),
+      dwell_seconds: Math.round(activeMs / 1000),
       events,
     };
   };
 
+  const canTrack = (): boolean => {
+    if (!isTelemetryBlocked()) return true;
+    queue.length = 0;
+    activeSince = null;
+    return false;
+  };
+
   const flush = (preferBeacon: boolean): void => {
-    if (isTelemetryBlocked()) {
-      queue.length = 0;
-      return;
-    }
-    commitActiveDwell(true);
+    if (!canTrack()) return;
+    commitActiveDwell();
     if (queue.length === 0) return;
     const batch = queue.splice(0, 25);
     sendPayload(buildPayload(batch), preferBeacon);
@@ -216,28 +235,25 @@ export function startVisitorTelemetry(): () => void {
   seenSections.add(initialSection);
   sectionOrderMap.set(initialSection, 1);
   activeSectionId = initialSection;
-  activeSectionEnteredAt = Date.now();
 
   const observedElements = new WeakSet<Element>();
   const intersectionObserver =
     typeof IntersectionObserver !== "undefined"
       ? new IntersectionObserver(
           (entries) => {
-            if (document.visibilityState !== "visible") return;
+            if (document.visibilityState !== "visible" || !canTrack()) return;
             for (const entry of entries) {
               if (!entry.isIntersecting) continue;
               const target = entry.target as HTMLElement;
-              const sectionId =
-                target.getAttribute("data-telemetry-section") || target.id || "";
+              const sectionId = target.getAttribute("data-telemetry-section") || target.id || "";
               if (!sectionId) continue;
 
               const order = sectionOrderMap.get(sectionId) ?? 0;
               maxScrollPct = Math.max(maxScrollPct, getCurrentScrollPct());
 
               if (activeSectionId !== sectionId) {
-                commitActiveDwell(true);
+                commitActiveDwell();
                 activeSectionId = sectionId;
-                activeSectionEnteredAt = Date.now();
               }
 
               if (!seenSections.has(sectionId)) {
@@ -274,19 +290,27 @@ export function startVisitorTelemetry(): () => void {
   scanSections();
   const mainNode = document.querySelector("main") || document.body;
   const mutationObserver =
-    typeof MutationObserver !== "undefined"
-      ? new MutationObserver(() => scanSections())
-      : null;
+    typeof MutationObserver !== "undefined" ? new MutationObserver(() => scanSections()) : null;
   mutationObserver?.observe(mainNode, { childList: true, subtree: true });
 
-  const onScroll = (): void => {
-    maxScrollPct = Math.max(maxScrollPct, getCurrentScrollPct());
+  const onActivity = (event?: Event): void => {
+    if (document.visibilityState !== "visible" || !canTrack()) return;
+    const now = Date.now();
+    // Settle the previous window before extending it, even if timers were throttled.
+    if (now > lastActivity + IDLE_MS) commitActiveDwell();
+    activeSince ??= now;
+    lastActivity = now;
+    if (event?.type === "scroll") maxScrollPct = Math.max(maxScrollPct, getCurrentScrollPct());
   };
-  window.addEventListener("scroll", onScroll, { passive: true });
+  const activityEvents = ["scroll", "pointermove", "pointerdown", "keydown", "touchstart", "click"];
+  for (const event of activityEvents) {
+    window.addEventListener(event, onActivity, { passive: true });
+  }
 
   const onVisibilityChange = (): void => {
+    if (!canTrack()) return;
     if (document.visibilityState === "hidden") {
-      commitActiveDwell(true);
+      commitActiveDwell();
       queue.push({
         event_type: "page_exit",
         path: window.location.pathname || "/",
@@ -295,14 +319,16 @@ export function startVisitorTelemetry(): () => void {
         scroll_pct: maxScrollPct,
       });
       flush(true);
-    } else if (!activeSectionEnteredAt && activeSectionId) {
-      activeSectionEnteredAt = Date.now();
+    } else if (activeSince === null) {
+      activeSince = Date.now();
+      lastActivity = activeSince;
     }
   };
   document.addEventListener("visibilitychange", onVisibilityChange);
 
   const onPageHide = (): void => {
-    commitActiveDwell(true);
+    if (!canTrack()) return;
+    commitActiveDwell();
     queue.push({
       event_type: "page_exit",
       path: window.location.pathname || "/",
@@ -318,7 +344,8 @@ export function startVisitorTelemetry(): () => void {
 
   activeTracker = {
     enqueueCta: (ctaName: string, metadata?: Record<string, string>) => {
-      if (isTelemetryBlocked()) return;
+      if (!canTrack()) return;
+      onActivity();
       maxScrollPct = Math.max(maxScrollPct, getCurrentScrollPct());
       queue.push({
         event_type: "cta_click",
@@ -332,9 +359,9 @@ export function startVisitorTelemetry(): () => void {
       flush(false);
     },
     trackRoute: (pathname: string) => {
-      if (isTelemetryBlocked() || !pathname || pathname === lastTrackedPath) return;
+      if (!canTrack() || !pathname || pathname === lastTrackedPath) return;
       lastTrackedPath = pathname;
-      commitActiveDwell(true);
+      commitActiveDwell();
       queue.push({
         event_type: "page_view",
         path: pathname,
@@ -350,7 +377,7 @@ export function startVisitorTelemetry(): () => void {
   return () => {
     activeTracker = null;
     window.clearInterval(flushInterval);
-    window.removeEventListener("scroll", onScroll);
+    for (const event of activityEvents) window.removeEventListener(event, onActivity);
     document.removeEventListener("visibilitychange", onVisibilityChange);
     window.removeEventListener("pagehide", onPageHide);
     mutationObserver?.disconnect();
@@ -362,7 +389,7 @@ export function startVisitorTelemetry(): () => void {
  * Records a first-party CTA click along with the currently active landing section.
  */
 export function trackVisitorCtaClick(ctaName: string, metadata?: Record<string, string>): void {
-  if (typeof window === "undefined" || isTelemetryBlocked() || !ctaName) return;
+  if (typeof window === "undefined" || !ctaName) return;
   activeTracker?.enqueueCta(ctaName, metadata);
 }
 
@@ -370,6 +397,6 @@ export function trackVisitorCtaClick(ctaName: string, metadata?: Record<string, 
  * Records client-side route transitions across landing subpages and re-scans section landmarks.
  */
 export function trackVisitorPageView(pathname: string): void {
-  if (typeof window === "undefined" || isTelemetryBlocked() || !pathname) return;
+  if (typeof window === "undefined" || !pathname) return;
   activeTracker?.trackRoute(pathname);
 }

@@ -28,7 +28,8 @@ const nextConfig: NextConfig = {
   // Experimental features para mejor performance
   experimental: {
     inlineCss: true,
-    optimizeCss: true,
+    // Keep native inlineCss; the separate Critters pass requires an undeclared package.
+    optimizeCss: false,
     optimizePackageImports: [
       "next-intl",
       "@radix-ui/react-accordion",

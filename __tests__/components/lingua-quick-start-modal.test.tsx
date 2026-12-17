@@ -1,3 +1,4 @@
+// @vitest-environment-options {"url":"https://celaest.com/es/solutions/lingua"}
 import React from "react";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -7,6 +8,12 @@ import {
 } from "@/components/solutions/lingua-quick-start-modal";
 
 import { Analytics } from "@/components/analytics";
+
+vi.mock("@/lib/visitor-telemetry", () => ({
+  startVisitorTelemetry: () => () => {},
+  trackVisitorPageView: vi.fn(),
+  trackVisitorCtaClick: vi.fn(),
+}));
 
 vi.mock("@microsoft/clarity", () => ({ default: { init: vi.fn(), event: vi.fn() } }));
 afterEach(() => vi.unstubAllGlobals());

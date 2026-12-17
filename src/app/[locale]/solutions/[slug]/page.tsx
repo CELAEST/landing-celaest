@@ -174,7 +174,10 @@ export default async function SolutionDetailPage({ params }: PageProps) {
     >
       {isLingua ? (
         <header className="-mt-6 sm:-mt-10 mx-auto max-w-3xl text-center flex flex-col items-center pb-14 border-b border-white/[0.08]">
-          <div className="relative h-60 w-60 sm:h-72 sm:w-72 lg:h-80 lg:w-80 flex items-center justify-center mb-3">
+          <div
+            className="relative flex items-center justify-center mb-3"
+            style={{ width: "clamp(6rem, 40vw - 3rem, 20rem)", aspectRatio: "1" }}
+          >
             <div className="absolute inset-4 rounded-full bg-[radial-gradient(circle,rgba(167,139,250,0.24),transparent_70%)] blur-2xl" />
             <img
               src="/images/lingua-robot.webp"
@@ -187,10 +190,23 @@ export default async function SolutionDetailPage({ params }: PageProps) {
             {item.badge}
           </span>
 
-          <h1 className="font-display text-4xl sm:text-6xl font-semibold tracking-[-0.03em] leading-[1.06] text-white">
+          <h1 className="font-display text-3xl sm:text-6xl font-semibold tracking-[-0.03em] leading-[1.06] text-white">
             <span>{item.title1} </span>
             <span className="font-normal text-zinc-400">{item.title2}</span>
           </h1>
+
+          <Link
+            href="/guides/entrevista-call-center-ingles#practice"
+            className="mt-6 inline-flex flex-col items-center rounded-3xl bg-white px-6 py-3 text-sm font-semibold text-zinc-950 transition-colors hover:bg-zinc-200"
+          >
+            <span className="inline-flex items-center gap-2">
+              {locale === "es" ? "Probar llamada de 3 turnos" : "Try a 3-turn call"}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </span>
+            <span className="text-xs font-normal text-zinc-700">
+              {locale === "es" ? "Sin cuenta" : "No account needed"}
+            </span>
+          </Link>
 
           <p className="mt-5 text-base sm:text-lg text-zinc-300 max-w-xl leading-relaxed">
             {item.subtitle}
@@ -198,16 +214,16 @@ export default async function SolutionDetailPage({ params }: PageProps) {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             {useQuickModal ? (
-              <LinguaQuickStartTrigger className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors cursor-pointer">
-                <span>{item.ctaPrimary}</span>
+              <LinguaQuickStartTrigger className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors cursor-pointer">
+                <span>{locale === "es" ? "Probar Lingua gratis 15 días" : item.ctaPrimary}</span>
                 <ArrowRight className="w-4 h-4" />
               </LinguaQuickStartTrigger>
             ) : (
               <a
                 href={primaryHref}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-semibold text-zinc-950 hover:bg-zinc-200 transition-colors"
+                className="inline-flex items-center gap-2 rounded-full border border-white/30 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
               >
-                <span>{item.ctaPrimary}</span>
+                <span>{locale === "es" ? "Probar Lingua gratis 15 días" : item.ctaPrimary}</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
             )}

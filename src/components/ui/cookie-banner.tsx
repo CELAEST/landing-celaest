@@ -2,12 +2,15 @@
 
 import React, { useEffect, useState } from "react";
 import { useLocale } from "next-intl";
-import { Link } from "@/i18n/navigation";
+import { createPortal } from "react-dom";
+import { Link, usePathname } from "@/i18n/navigation";
 import { Cookie, X } from "lucide-react";
 
 export function CookieBanner() {
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
+  const pathname = usePathname();
+  const [slot, setSlot] = useState<HTMLElement | null>(null);
   const locale = useLocale();
   const isEn = locale === "en";
 
@@ -47,6 +50,16 @@ export function CookieBanner() {
     };
   }, []);
 
+  // Keep the notice in the reading flow on small screens, even on client navigation.
+  useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 639px)");
+    const update = () =>
+      setSlot(mobile.matches ? document.getElementById("call-cookie-slot") : null);
+    update();
+    mobile.addEventListener("change", update);
+    return () => mobile.removeEventListener("change", update);
+  }, [pathname, visible]);
+
   const handleAcceptAll = () => {
     localStorage.setItem("celaest_cookie_consent", "accepted");
     if (
@@ -75,11 +88,11 @@ export function CookieBanner() {
 
   if (!mounted || !visible) return null;
 
-  return (
+  const banner = (
     <aside
       role="region"
       aria-label={isEn ? "Cookie consent notification" : "Aviso de consentimiento de cookies"}
-      className="fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-md z-[44] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0c0d18]/95 p-4 sm:p-5 backdrop-blur-xl shadow-[0_16px_48px_rgba(0,0,0,0.65)] animate-in fade-in slide-in-from-bottom-4 duration-300"
+      className={`${slot ? "mb-12" : "fixed bottom-4 right-4 left-4 sm:left-auto sm:max-w-md z-[44]"} overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0c0d18]/95 p-4 sm:p-5 backdrop-blur-xl shadow-[0_16px_48px_rgba(0,0,0,0.65)] animate-in fade-in slide-in-from-bottom-4 duration-300`}
     >
       <div className="flex items-start gap-3">
         <div className="rounded-lg bg-purple-500/10 p-2 text-purple-400 border border-purple-500/20 shrink-0">
@@ -150,4 +163,5 @@ export function CookieBanner() {
       </div>
     </aside>
   );
+  return slot ? createPortal(banner, slot) : banner;
 }
