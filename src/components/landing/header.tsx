@@ -37,6 +37,8 @@ export function Header() {
 
   const handleHomeLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
+    if (["#soluciones", "#lingua-demo"].includes(window.location.hash))
+      window.location.hash = "intent-hero";
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
@@ -48,7 +50,7 @@ export function Header() {
       <span className="inline-flex w-[16px] sm:w-[21px] h-[21px] sm:h-[27px] flex-shrink-0 filter drop-shadow-[0_0_12px_rgba(167,139,250,0.45)] transition-transform duration-300 group-hover:scale-105">
         <Logo color="#f8f7fb" />
       </span>
-      <span>CELAEST</span>
+      <span className="max-[365px]:sr-only">CELAEST</span>
     </>
   );
 

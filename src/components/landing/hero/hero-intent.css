@@ -1,3 +1,4 @@
+@media (width > 760px) and (orientation: landscape), (width > 1024px) {
 .intent-hero {
   --intent-purple: #a78bfa;
   --px: 0;
@@ -727,3 +728,4 @@
   }
 }
 
+}

@@ -84,7 +84,13 @@ async function decodeBlobsWithConcurrency(
     while (nextIdx < blobs.length) {
       const i = nextIdx++;
       try {
-        const bmp = await createImageBitmap(blobs[i]);
+        const bmp = window.matchMedia("(max-width: 760px)").matches
+          ? await createImageBitmap(blobs[i], {
+              resizeWidth: 640,
+              resizeHeight: 360,
+              resizeQuality: "medium",
+            })
+          : await createImageBitmap(blobs[i]);
         targetArray[startIndex + i] = bmp;
       } catch {
         // Continue decoding subsequent frames even if an individual frame fails
@@ -100,7 +106,7 @@ async function decodeBlobsWithConcurrency(
   await Promise.all(workers);
 }
 
-export function useRobotSequenceCanvas() {
+export function useRobotSequenceCanvas(autoGreet = false) {
   const robotCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const robotCtxRef = useRef<CanvasRenderingContext2D | null>(null);
   const robotImgRef = useRef<HTMLImageElement | null>(null);
@@ -411,15 +417,25 @@ export function useRobotSequenceCanvas() {
       }
     };
 
-    for (const evt of triggerEvents) {
-      window.addEventListener(evt, startGreetingSequence, {
-        once: true,
-        passive: true,
-      });
-    }
+    let frame = 0;
+    if (autoGreet) {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        modeRef.current = "gaze";
+        setCurrentScene("gaze");
+      } else {
+        frame = requestAnimationFrame(startGreetingSequence);
+      }
+    } else
+      for (const evt of triggerEvents) {
+        window.addEventListener(evt, startGreetingSequence, {
+          once: true,
+          passive: true,
+        });
+      }
 
     return () => {
       cancelled = true;
+      if (frame) cancelAnimationFrame(frame);
       for (const evt of triggerEvents) {
         window.removeEventListener(evt, startGreetingSequence);
       }
@@ -427,7 +443,7 @@ export function useRobotSequenceCanvas() {
       animRafRef.current = 0;
       robotCtxRef.current = null;
     };
-  }, [drawSequenceFrame, loadSaludoBundle, startLoopIfNeeded]);
+  }, [autoGreet, drawSequenceFrame, loadSaludoBundle, startLoopIfNeeded]);
 
   // Set explicit scene
   const setScene = useCallback(
@@ -455,10 +471,22 @@ export function useRobotSequenceCanvas() {
   );
 
   const handleRobotClick = useCallback(() => {
+    if (autoGreet) {
+      if (modeRef.current === "saludo") {
+        saludoStartTimeRef.current = performance.now();
+        return;
+      }
+      if (!saludoBitmapsRef.current[0]) {
+        void prefetchSaludo().then(() => {
+          if (robotCanvasRef.current) setScene("saludo");
+        });
+        return;
+      }
+    }
     void prefetchSaludo();
     if (modeRef.current === "saludo" || modeRef.current === "align_to_saludo") return;
     setScene("saludo");
-  }, [prefetchSaludo, setScene]);
+  }, [autoGreet, prefetchSaludo, setScene]);
 
   const updateGazeFromUV = useCallback(
     (u: number, v: number) => {

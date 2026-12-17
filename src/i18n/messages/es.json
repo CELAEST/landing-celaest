@@ -36,7 +36,80 @@
       "titleConnector": "AL",
       "titleResult": "RESULTADO",
       "titleAria": "CELAEST Lingua: Simulador de Entrevistas en Inglés con IA, Automatización e IA Privada",
+      "mobileTitleAria": "CELAEST: entrevistas en inglés, modelos de IA y automatización",
       "description": "Automatizaciones con IA, gestión multi-modelo y software empresarial que convierten procesos en resultados reales.",
+      "mobileDescription": "Practica entrevistas en inglés y compara modelos de IA. Pronto podrás automatizar tus informes de Excel.",
+      "explore": "Explorar soluciones",
+      "wave": "Salúdame",
+      "backHome": "Inicio",
+      "back": "Soluciones",
+      "picker": "Herramientas de IA",
+      "ask": "¿QUÉ QUIERES",
+      "verb": "HACER",
+      "today": "HOY?",
+      "replay": "Repetir animación de CELAEST",
+      "practice": "Practicar inglés",
+      "practiceHint": "Ensaya una entrevista con Lingua",
+      "compare": "Comparar modelos de IA",
+      "compareHint": "Una pregunta, dos respuestas",
+      "excel": "Automatizar Excel",
+      "soon": "Próximamente en la tienda",
+      "intro": "Practica tu entrevista",
+      "accent": "en inglés.",
+      "explain": "Escucha la pregunta y elige una respuesta. Verás cuál funciona mejor y por qué.",
+      "question": "Pregunta",
+      "of": "de",
+      "guest": "Sin registro",
+      "listen": "Escuchar",
+      "pause": "Pausar",
+      "audioFail": "No se pudo reproducir el audio. Inténtalo de nuevo.",
+      "hint": "Dame una pista",
+      "hide": "Ocultar pista",
+      "correct": "¡Buena elección!",
+      "better": "Una opción más concreta",
+      "next": "Siguiente pregunta",
+      "result": "Ver mi resultado",
+      "restart": "Reiniciar",
+      "complete": "Entrevista completada",
+      "continue": "Practica con tu propia experiencia. En Lingua puedes responder por voz o texto y recibir correcciones de la IA.",
+      "trial": "Consultar mis 15 días gratis",
+      "terms": "Una vez por cuenta elegible · Sin tarjeta",
+      "access": "Ya tengo acceso a Lingua",
+      "questions": [
+        {
+          "question": "Tell me about yourself.",
+          "choices": [
+            "I help customers track orders and fix delivery problems.",
+            "I’m very responsible and I really like learning new things."
+          ],
+          "answer": 0,
+          "reason": "Empieza con una tarea concreta. «Responsible» es una cualidad, pero no muestra qué haces.",
+          "hint": "Habla de tu puesto, un ejemplo y lo que buscas.",
+          "prompt": "¿Qué respuesta muestra tu experiencia?"
+        },
+        {
+          "question": "Tell me about a problem you solved.",
+          "choices": [
+            "We had a busy week, but everything worked out.",
+            "A customer got the wrong item. I arranged a replacement and confirmed delivery."
+          ],
+          "answer": 1,
+          "reason": "Describe el problema, lo que hiciste y cómo verificaste el resultado. Así se entiende tu aporte.",
+          "hint": "Cuenta qué pasó, qué hiciste y qué cambió.",
+          "prompt": "¿Qué respuesta explica cómo lo resolviste?"
+        },
+        {
+          "question": "Why did you choose that approach?",
+          "choices": [
+            "A refund was faster, but the customer needed the item. I sent a replacement instead.",
+            "It was the best option for that situation."
+          ],
+          "answer": 0,
+          "reason": "Menciona una alternativa y explica por qué la descartaste. Así muestras cómo tomas decisiones.",
+          "hint": "Compara dos opciones y explica tu decisión.",
+          "prompt": "¿Qué respuesta justifica la decisión?"
+        }
+      ],
       "cta": "¿CÓMO FUNCIONA?",
       "ctaAria": "Ver video de cómo funciona el ecosistema CELAEST",
       "cinema": {

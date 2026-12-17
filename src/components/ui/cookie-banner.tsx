@@ -1,5 +1,7 @@
 "use client";
 
+import { useMobileHero } from "../landing/hero/useMobileHero";
+
 import React, { useEffect, useState } from "react";
 import { useLocale } from "next-intl";
 import { createPortal } from "react-dom";
@@ -50,15 +52,19 @@ export function CookieBanner() {
     };
   }, []);
 
+  const compactHero = useMobileHero();
   // Keep the notice in the reading flow on small screens, even on client navigation.
   useEffect(() => {
     const mobile = window.matchMedia("(max-width: 639px)");
     const update = () =>
-      setSlot(mobile.matches ? document.getElementById("call-cookie-slot") : null);
+      setSlot(
+        (compactHero ? document.getElementById("home-cookie-slot") : null) ??
+          (mobile.matches ? document.getElementById("call-cookie-slot") : null),
+      );
     update();
     mobile.addEventListener("change", update);
     return () => mobile.removeEventListener("change", update);
-  }, [pathname, visible]);
+  }, [pathname, visible, compactHero]);
 
   const handleAcceptAll = () => {
     localStorage.setItem("celaest_cookie_consent", "accepted");

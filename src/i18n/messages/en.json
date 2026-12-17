@@ -36,7 +36,80 @@
       "titleConnector": "TO",
       "titleResult": "RESULTS",
       "titleAria": "CELAEST Lingua: AI English Interview Simulator, Private AI Mesh & Enterprise Automation",
+      "mobileTitleAria": "CELAEST: English interviews, AI models and automation",
       "description": "AI automations, multi-model AI management, and enterprise software engineered to turn workflows into real results.",
+      "mobileDescription": "Practice interviews in English and compare AI models. Excel report automation is coming soon.",
+      "explore": "Explore solutions",
+      "wave": "Say hello",
+      "backHome": "Home",
+      "back": "Solutions",
+      "picker": "AI tools",
+      "ask": "WHAT DO YOU",
+      "verb": "WANT TO",
+      "today": "DO?",
+      "replay": "Replay CELAEST animation",
+      "practice": "Practice English",
+      "practiceHint": "Rehearse an interview with Lingua",
+      "compare": "Compare AI models",
+      "compareHint": "One question, two answers",
+      "excel": "Automate Excel",
+      "soon": "Coming soon to the store",
+      "intro": "Practice your interview",
+      "accent": "in English.",
+      "explain": "Listen to the question and pick an answer. See which one works better and why.",
+      "question": "Question",
+      "of": "of",
+      "guest": "No sign-up",
+      "listen": "Listen",
+      "pause": "Pause",
+      "audioFail": "Could not play the audio. Try again.",
+      "hint": "Give me a hint",
+      "hide": "Hide hint",
+      "correct": "Good choice!",
+      "better": "A more specific answer",
+      "next": "Next question",
+      "result": "See my results",
+      "restart": "Start over",
+      "complete": "Interview complete",
+      "continue": "Practice using your own experience. Answer by voice or text in Lingua and get AI feedback.",
+      "trial": "Check my 15-day trial",
+      "terms": "Once per eligible account · No card needed",
+      "access": "I already have access to Lingua",
+      "questions": [
+        {
+          "question": "Tell me about yourself.",
+          "choices": [
+            "I help customers track orders and fix delivery problems.",
+            "I’m very responsible and I really like learning new things."
+          ],
+          "answer": 0,
+          "reason": "Start with a task. A quality like “responsible” does not explain what you do.",
+          "hint": "Talk about your role, one example and what you want next.",
+          "prompt": "Which answer shows your experience?"
+        },
+        {
+          "question": "Tell me about a problem you solved.",
+          "choices": [
+            "We had a busy week, but everything worked out.",
+            "A customer got the wrong item. I arranged a replacement and confirmed delivery."
+          ],
+          "answer": 1,
+          "reason": "Describe the problem, your action and how you checked the result.",
+          "hint": "Explain what happened, what you did and what changed.",
+          "prompt": "Which answer explains how you solved it?"
+        },
+        {
+          "question": "Why did you choose that approach?",
+          "choices": [
+            "A refund was faster, but the customer needed the item. I sent a replacement instead.",
+            "It was the best option for that situation."
+          ],
+          "answer": 0,
+          "reason": "Mention the alternative and why you decided against it.",
+          "hint": "Compare two options and explain your decision.",
+          "prompt": "Which answer explains the decision?"
+        }
+      ],
       "cta": "HOW IT WORKS?",
       "ctaAria": "Watch how the CELAEST ecosystem works",
       "cinema": {
